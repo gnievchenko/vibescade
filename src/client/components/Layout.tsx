@@ -83,7 +83,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </Link>
             {HAS_SCORES && (
               <Link to="/rankings" className={navLinkClass("/rankings")}>
-                Rankings
+                Game rankings
               </Link>
             )}
             <Link to="/creators" className={navLinkClass("/creators")}>
@@ -136,7 +136,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             {IS_DEMO && " Games open on their creators’ own sites."}
           </span>
           {[
-            ...(HAS_SCORES ? [["/rankings", "Rankings"]] : []),
+            ...(HAS_SCORES ? [["/rankings", "Game rankings"]] : []),
             ["/creators", "Creators"],
             ["/submit", "Submit"],
             ...(IS_DEMO ? [] : [["/admin", "Admin"]]),

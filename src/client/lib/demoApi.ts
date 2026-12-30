@@ -37,7 +37,7 @@ function saveUpvotes(upvotes: Set<string>) {
 
 const upvotes = loadUpvotes();
 
-type Creator = (typeof catalog.creators)[number] & { avatarUrl: string };
+type Creator = (typeof catalog.creators)[number];
 type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt"> & {
   addedAt: number;
   creator: Creator;
@@ -52,7 +52,7 @@ async function listGames(): Promise<ListedGame[]> {
   const creators = new Map<string, Creator>(
     catalog.creators.map((creator) => [
       creator.handle.toLowerCase(),
-      { ...creator, avatarUrl: "" },
+      creator,
     ]),
   );
   // Oldest first, so a creator who sends several games keeps their first details
