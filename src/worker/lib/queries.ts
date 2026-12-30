@@ -288,10 +288,13 @@ export async function getHomeData(
     listTopCreators(db, 10),
   ]);
 
+  const featured = allGames.filter((game) => game.isFeatured);
+
   const totalPlays = allGames.reduce((acc, g) => acc + g.playCount, 0);
 
   return {
-    spotlight: allGames[0] ?? null,
+    // With nothing featured yet, the hottest game stands in
+    curated: featured.length > 0 ? featured : allGames.slice(0, 1),
     hottest: allGames.slice(0, 12),
     mostPlayed: rankGames(allGames, "most-played").slice(0, 10),
     mostUpvoted: rankGames(allGames, "most-upvoted").slice(0, 10),

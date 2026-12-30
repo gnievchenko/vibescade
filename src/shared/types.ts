@@ -127,7 +127,8 @@ export interface GameScore {
 }
 
 export interface HomePayload {
-  spotlight: GameItem | null;
+  /** Hand-picked games for the carousel at the top of the homepage, in order. */
+  curated: GameItem[];
   hottest: GameItem[];
   mostPlayed: GameItem[];
   mostUpvoted: GameItem[];

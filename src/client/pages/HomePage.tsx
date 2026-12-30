@@ -11,7 +11,7 @@ import { HAS_SCORES, IS_DEMO, TAKES_SUBMISSIONS } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
-import { HeroSpotlight } from "../components/HeroSpotlight";
+import { HeroCarousel } from "../components/HeroCarousel";
 import { RankingsPanel } from "../components/RankingsPanel";
 import { TapeCard } from "../components/TapeCard";
 
@@ -210,7 +210,7 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <HeroSpotlight game={homeData?.spotlight ?? null} />
+      <HeroCarousel games={homeData?.curated ?? []} />
 
       {homeData && homeData.newest.length > 0 && (
         <section className="bg-peach">
