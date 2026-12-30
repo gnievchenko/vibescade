@@ -119,7 +119,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             )}
           </form>
 
-          <Link to="/submit" className="btn btn-block btn-sun">
+          <Link to="/submit" className="btn btn-sun">
             Submit a game
           </Link>
         </div>

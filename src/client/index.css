@@ -51,8 +51,9 @@
     line-height: 1;
   }
 
-  /* Slanted call-to-action buttons */
+  /* Call-to-action buttons: straight, with a hard drop shadow that presses in */
   .btn {
+    --btn-shadow: var(--color-ink);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -60,20 +61,29 @@
     min-height: 44px;
     padding: 0.4rem 1.25rem;
     font-weight: 700;
-    font-style: italic;
-    transform: skewX(-10deg);
-    transition: filter 0.15s;
+    box-shadow: 4px 4px 0 var(--btn-shadow);
+    transition:
+      filter 0.15s,
+      transform 0.1s,
+      box-shadow 0.1s;
   }
 
   .btn:hover:not(:disabled) {
     filter: brightness(1.12);
   }
 
+  .btn:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--btn-shadow);
+  }
+
   .btn:disabled {
     opacity: 0.5;
   }
 
+  /* Pink and purple buttons mostly sit on near-black panels, so their shadows are tinted */
   .btn-hot {
+    --btn-shadow: #97195a;
     background: var(--color-hot);
     color: var(--color-night);
   }
@@ -84,23 +94,9 @@
   }
 
   .btn-dark {
+    --btn-shadow: #6f35ab;
     background: var(--color-panel);
     color: #fff;
-  }
-
-  /* Straight button with a hard drop shadow, for submitting games */
-  .btn-block {
-    font-style: normal;
-    transform: none;
-    box-shadow: 4px 4px 0 var(--color-ink);
-    transition:
-      transform 0.1s,
-      box-shadow 0.1s;
-  }
-
-  .btn-block:active:not(:disabled) {
-    transform: translate(3px, 3px);
-    box-shadow: 1px 1px 0 var(--color-ink);
   }
 
   .panel {

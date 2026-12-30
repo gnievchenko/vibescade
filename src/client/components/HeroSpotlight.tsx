@@ -59,7 +59,7 @@ export const HeroSpotlight: React.FC<{
               </Link>
               . {formatCompactNumber(game.playCount)} plays.
             </p>
-            <div className="mt-5 flex flex-wrap gap-3 pl-1">
+            <div className="mt-5 flex flex-wrap gap-4">
               <a
                 href={getPlayUrl(game.slug)}
                 target={PLAY_LINK_TARGET}
@@ -71,7 +71,7 @@ export const HeroSpotlight: React.FC<{
               <UpvoteButton
                 game={game}
                 onUpvoteChange={onUpvoteChange}
-                className="min-h-[50px] -skew-x-10 px-5"
+                className="min-h-[50px] px-5"
               />
             </div>
           </div>
