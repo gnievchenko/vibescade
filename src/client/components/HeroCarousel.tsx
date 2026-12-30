@@ -7,7 +7,8 @@ import { PlayLink } from "./PlayLink";
 import { SunsetScene } from "./SunsetScene";
 import { UpvoteButton } from "./UpvoteButton";
 
-const SLIDE_MS = 8000;
+/** How long a game stays up when its clip is missing or will not play. */
+const STALLED_MS = 8000;
 
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -33,9 +34,8 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
   // Where the carousel is headed, which runs ahead of `active` while it scrolls
   const target = useRef(0);
   const settle = useRef<number | undefined>(undefined);
-  // Turns by itself until the visitor pauses it or picks a game
-  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
-  const [hovered, setHovered] = useState(false);
+  // Moves on each time a clip ends, until the visitor pauses it
+  const [playing, setPlaying] = useState(true);
   const [focused, setFocused] = useState(false);
   const many = games.length > 1;
 
@@ -49,16 +49,19 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
     });
   };
 
-  const pick = (index: number) => {
-    setPlaying(false);
-    goTo(index);
-  };
+  const turning = many && playing && !focused;
 
+  // The clip on show moves the carousel on when it ends. This covers one that never plays.
+  const lastProgress = useRef(0);
   useEffect(() => {
-    if (!many || !playing || hovered || focused) return;
-    const timer = window.setTimeout(() => goTo(target.current + 1), SLIDE_MS);
-    return () => window.clearTimeout(timer);
-  });
+    lastProgress.current = Date.now();
+    if (!turning) return;
+    const timer = window.setInterval(() => {
+      if (document.hidden) lastProgress.current = Date.now();
+      else if (Date.now() - lastProgress.current >= STALLED_MS) goTo(target.current + 1);
+    }, 500);
+    return () => window.clearInterval(timer);
+  }, [active, turning]);
 
   // A resize changes the slide width, so line the current game up again
   useEffect(() => {
@@ -77,8 +80,6 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
       aria-roledescription="carousel"
       aria-label="Our picks"
       className="mt-9 sm:mt-12"
-      onPointerEnter={(e) => e.pointerType === "mouse" && setHovered(true)}
-      onPointerLeave={() => setHovered(false)}
       onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
     >
@@ -95,7 +96,6 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
             target.current = nearest;
           }, 150);
         }}
-        onTouchMove={() => setPlaying(false)}
       >
         {games.map((game, index) => (
           <Slide
@@ -103,6 +103,13 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
             game={game}
             active={index === active}
             label={`${index + 1} of ${games.length}`}
+            onClipProgress={() => {
+              lastProgress.current = Date.now();
+            }}
+            onClipEnd={(clip) => {
+              if (turning) goTo(target.current + 1);
+              else void clip.play();
+            }}
           />
         ))}
       </div>
@@ -111,7 +118,7 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
         <div className="mt-8 flex items-center justify-center gap-3">
           <button
             type="button"
-            onClick={() => pick(target.current - 1)}
+            onClick={() => goTo(target.current - 1)}
             aria-label="Previous game"
             className="btn btn-sun w-12 px-0"
           >
@@ -122,7 +129,7 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
               <button
                 key={game.slug}
                 type="button"
-                onClick={() => pick(index)}
+                onClick={() => goTo(index)}
                 aria-label={`Show ${game.title}`}
                 aria-current={index === active}
                 className="group flex h-11 items-center px-1.5"
@@ -139,7 +146,7 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
           </div>
           <button
             type="button"
-            onClick={() => pick(target.current + 1)}
+            onClick={() => goTo(target.current + 1)}
             aria-label="Next game"
             className="btn btn-sun w-12 px-0"
           >
@@ -163,11 +170,13 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
   );
 };
 
-const Slide: React.FC<{ game: GameItem; active: boolean; label: string }> = ({
-  game,
-  active,
-  label,
-}) => (
+const Slide: React.FC<{
+  game: GameItem;
+  active: boolean;
+  label: string;
+  onClipProgress: () => void;
+  onClipEnd: (clip: HTMLVideoElement) => void;
+}> = ({ game, active, label, onClipProgress, onClipEnd }) => (
   <div
     role="group"
     aria-roledescription="slide"
@@ -187,8 +196,9 @@ const Slide: React.FC<{ game: GameItem; active: boolean; label: string }> = ({
           poster={game.thumbnailUrl}
           autoPlay
           muted
-          loop
           playsInline
+          onTimeUpdate={onClipProgress}
+          onEnded={(e) => onClipEnd(e.currentTarget)}
           className="h-full w-full object-cover"
         />
       ) : (
