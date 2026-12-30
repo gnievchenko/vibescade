@@ -44,6 +44,8 @@ export interface GameItem {
   category: GameCategoryId;
   /** Further categories the game is also listed under. */
   moreCategories?: GameCategoryId[];
+  /** Words people might search for that the text does not say. */
+  tags?: string[];
   thumbnailUrl: string;
   /** CSS object-position that keeps the subject in view when box art is cropped. */
   thumbnailPosition?: string;
