@@ -25,11 +25,11 @@
       "websiteUrl": "https://lethalreflex.com/en"
     },
     {
-      "id": "opensurgery",
-      "handle": "opensurgery",
-      "displayName": "OpenSurgery",
-      "bio": "A keyhole surgery simulator that runs in the browser.",
-      "socialUrl": "",
+      "id": "samaralihussain",
+      "handle": "SamarAliHussain",
+      "displayName": "Samar Ali Hussain",
+      "bio": "Resident surgeon who made OpenSurgery with Aamal Abbas Hussain.",
+      "socialUrl": "https://x.com/SamarAliHussain",
       "websiteUrl": "https://www.opensurgery.com/"
     }
   ],
@@ -92,7 +92,7 @@
       "description": "A keyhole surgery simulator. The trial covers the first three phases of the operation with no account. A free account opens all seven, plus hand tracking through your webcam and voice control.\n\nBest on a computer with a mouse.",
       "gameUrl": "https://www.opensurgery.com/try",
       "category": "simulation",
-      "creatorId": "opensurgery",
+      "creatorId": "samaralihussain",
       "thumbnailUrl": "https://www.opensurgery.com/opensurgery-browser.png",
       "videoUrl": "",
       "addedAt": "2026-12-30"
