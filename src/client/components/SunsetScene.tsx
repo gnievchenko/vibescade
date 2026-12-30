@@ -21,8 +21,19 @@ export const SunsetScene: React.FC = () => (
               <stop offset="0" stopColor="#fff0a0" />
               <stop offset="1" stopColor="#ff5a6e" />
             </linearGradient>
+            {/* The gaps stay clear of the logo's top and bottom edges at every window size,
+                or a gap and the letters would read as one line */}
+            <clipPath id="sunset-stripes">
+              <path d="M0 0h470V209H0zM0 221h470V286H0zM0 302h470V316H0zM0 334h470V374H0zM0 396h470V470H0z" />
+            </clipPath>
           </defs>
-          <circle cx="235" cy="235" r="235" fill="url(#sunset-sun)" />
+          <circle
+            cx="235"
+            cy="235"
+            r="235"
+            fill="url(#sunset-sun)"
+            clipPath="url(#sunset-stripes)"
+          />
         </svg>
       </div>
       <svg
