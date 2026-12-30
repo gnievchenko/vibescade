@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { ArrowUp } from "lucide-react";
 import { formatCompactNumber, type CreatorSummary } from "../../shared/types";
 import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
@@ -58,18 +59,21 @@ export const CreatorsPage: React.FC = () => {
 
                 {creator.bio && <p className="mt-4 line-clamp-2">{creator.bio}</p>}
 
-                <p className="mt-auto pt-5 text-lilac">
-                  {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"}
+                <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                  <span className="text-lilac">
+                    {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"}
+                  </span>
+                  {/* Same arrow and number as the games' upvote button, but only a total */}
                   {HAS_SCORES && (
-                    <>
-                      ,{" "}
-                      <strong className="font-semibold text-aqua">
-                        {formatCompactNumber(creator.totalUpvotes)}{" "}
+                    <span className="inline-flex items-center gap-1 font-semibold">
+                      <ArrowUp aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
+                      {formatCompactNumber(creator.totalUpvotes)}
+                      <span className="sr-only">
                         {creator.totalUpvotes === 1 ? "upvote" : "upvotes"}
-                      </strong>
-                    </>
+                      </span>
+                    </span>
                   )}
-                </p>
+                </div>
               </Link>
             ))}
       </div>
