@@ -474,7 +474,7 @@ export const AdminPage: React.FC = () => {
                           `Approved "${game.title}"!`,
                         )
                       }
-                      className="btn bg-aqua text-night"
+                      className="btn bg-aqua text-night [--btn-shadow:#147a7a]"
                     >
                       <Check className="h-3.5 w-3.5" />
                       Approve

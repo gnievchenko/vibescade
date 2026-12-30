@@ -43,8 +43,8 @@ export const UpvoteButton: React.FC<{
       onClick={handleUpvote}
       aria-pressed={upvoted}
       aria-label={`Upvote ${game.title}, ${upvoteCount} upvotes`}
-      className={`inline-flex min-h-11 shrink-0 items-center justify-center gap-1 px-3 font-semibold transition hover:brightness-125 ${
-        upvoted ? "bg-hot text-night" : "bg-panel text-white"
+      className={`btn shrink-0 gap-1 px-3 ${
+        upvoted ? "btn-hot" : "btn-dark"
       } ${className}`}
     >
       <ArrowUp aria-hidden="true" className="h-4 w-4" strokeWidth={3} />

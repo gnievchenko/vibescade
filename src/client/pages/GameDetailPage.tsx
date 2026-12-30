@@ -166,7 +166,7 @@ export const GameDetailPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleCopyShare}
-                className="inline-flex min-h-11 items-center justify-center gap-2 bg-panel font-semibold transition hover:brightness-125"
+                className="btn btn-dark"
               >
                 {copied ? (
                   <>
