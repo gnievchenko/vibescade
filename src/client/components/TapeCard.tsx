@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { getCategoryMeta, type GameItem } from "../../shared/types";
+import { getCategoryLabels, type GameItem } from "../../shared/types";
 
 function timeAgo(timestamp: number): string {
   const hours = Math.max(1, Math.round((Date.now() - timestamp) / 3_600_000));
@@ -25,7 +25,7 @@ export const TapeCard: React.FC<{ game: GameItem }> = ({ game }) => (
       <strong className="block truncate text-[19px] font-semibold leading-tight">
         {game.title}
       </strong>
-      <span className="block text-[15px]">{getCategoryMeta(game.category).label}</span>
+      <span className="block text-[15px]">{getCategoryLabels(game)}</span>
       <span className="block text-[15px]">
         Added {timeAgo(game.publishedAt ?? game.createdAt)}
       </span>

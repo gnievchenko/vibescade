@@ -140,7 +140,10 @@
       "tagline": "One-hit sword duels where everyone has the same six skills.",
       "description": "No health bars and nothing to unlock: land one clean hit to score. Play a stranger 1v1, set up a lobby of up to 5v5 with friends, or practise against six levels of computer opponent.\n\nControls: choose click-to-move or WASD when you start. Runs on a phone held sideways. You only need to sign in for rankings and cosmetic skins.",
       "gameUrl": "https://lethalreflex.com/en",
-      "category": "multiplayer",
+      "category": "fighting",
+      "moreCategories": [
+        "multiplayer"
+      ],
       "creatorId": "ganma_cat",
       "thumbnailUrl": "https://lethalreflex.com/card.jpg",
       "thumbnailPosition": "10% 50%",
@@ -154,6 +157,9 @@
       "description": "Drive through sixteen worlds, each one hanging upside down over the last. Dodge the traffic, find the ramp and fall up into the next.\n\nControls: arrow keys or A and D to steer, or drag on a phone.",
       "gameUrl": "https://kerem-turhan.github.io/fall-up/",
       "category": "arcade",
+      "moreCategories": [
+        "racing"
+      ],
       "creatorId": "mkeremturhan",
       "thumbnailUrl": "https://kerem-turhan.github.io/fall-up/card.jpg",
       "thumbnailPosition": "38% 50%",
@@ -166,7 +172,7 @@
       "tagline": "Man the guns of an AC-130 and stop the convoy from above.",
       "description": "Circle the target and pick off vehicles through a black-and-white thermal camera. Its missions start with Convoy.\n\nControls: mouse to aim, click to fire, scroll to zoom, 1, 2 and 3 to switch guns. Plays by touch on a phone.",
       "gameUrl": "https://coldbore.alexmichael.net/gunship/?ac130",
-      "category": "3d-flight",
+      "category": "action",
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/gunship-1400.webp",
       "videoUrl": "https://coldbore.alexmichael.net/media/gunship.mp4",
@@ -179,6 +185,9 @@
       "description": "Urban downhill seen from the handlebars, dropping 72 metres between stone walls. Pick Manual to work the brakes yourself, or Assisted to have the game brake into turns. Best times go on a worldwide board.\n\nControls: arrow keys or WASD to steer, pedal and brake, R to retry, C for a steadier camera, Esc to pause. Plays by touch on a phone. The download is about 210 MB.",
       "gameUrl": "https://split82.itch.io/no-flat-ground",
       "category": "racing",
+      "moreCategories": [
+        "sports"
+      ],
       "creatorId": "split82",
       "thumbnailUrl": "https://img.itch.zone/aW1nLzM0MDUxODY0LnBuZw==/original/zeHOvp.png",
       "videoUrl": "videos/no-flat-ground.mp4",
@@ -241,7 +250,10 @@
       "tagline": "Fly an attack helicopter through a blizzard and destroy the convoy.",
       "description": "Mission seven of the Cold Bore campaign, playable on its own.\n\nControls: mouse to aim and fire, 1 for the cannon, 2 for rockets, Space to drop. Plays by touch on a phone.",
       "gameUrl": "https://coldbore.alexmichael.net/apache/",
-      "category": "3d-flight",
+      "category": "action",
+      "moreCategories": [
+        "3d-flight"
+      ],
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-apache-1920.webp",
       "videoUrl": "https://coldbore.alexmichael.net/media/clip-apache.mp4",

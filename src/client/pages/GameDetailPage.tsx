@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Check, ExternalLink, Share2 } from "lucide-react";
 import {
   getCategoryMeta,
+  getGameCategories,
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
@@ -81,7 +82,6 @@ export const GameDetailPage: React.FC = () => {
     );
   }
 
-  const category = getCategoryMeta(game.category);
   let gameHost = "";
   try {
     gameHost = new URL(game.gameUrl).hostname.replace(/^www\./, "");
@@ -127,13 +127,16 @@ export const GameDetailPage: React.FC = () => {
         <aside className="space-y-7 lg:col-span-4 lg:row-span-2">
           <div className="panel p-6">
             <div className="flex flex-wrap gap-2">
-              <Link
-                to={`/?category=${game.category}`}
-                className={`inline-flex items-center gap-2 px-3 py-1 font-semibold text-night hover:brightness-110 ${getCategoryColor(game.category)}`}
-              >
-                <CategoryIcon category={game.category} className="h-4 w-4" />
-                {category.label}
-              </Link>
+              {getGameCategories(game).map((id) => (
+                <Link
+                  key={id}
+                  to={`/?category=${id}`}
+                  className={`inline-flex items-center gap-2 px-3 py-1 font-semibold text-night hover:brightness-110 ${getCategoryColor(id)}`}
+                >
+                  <CategoryIcon category={id} className="h-4 w-4" />
+                  {getCategoryMeta(id).label}
+                </Link>
+              ))}
               {game.isFeatured && (
                 <span className="bg-panel px-3 py-1 font-semibold text-sun">Featured</span>
               )}
@@ -238,7 +241,7 @@ export const GameDetailPage: React.FC = () => {
       {related.length > 0 && (
         <section className="mt-14">
           <h2 className="heading mb-6 text-[clamp(30px,4vw,42px)]">
-            More {category.label.toLowerCase()} games
+            More like this
           </h2>
           <div className="shelf-grid">
             {related.map((item) => (

@@ -1,5 +1,10 @@
 import catalog from "../../../catalog/games.json";
-import type { CreatorSummary, GameItem } from "../../shared/types";
+import {
+  getGameCategories,
+  type CreatorSummary,
+  type GameCategoryId,
+  type GameItem,
+} from "../../shared/types";
 import type { Api } from "./api";
 
 const STORAGE_KEY = "vibescade-demo-upvotes";
@@ -35,7 +40,8 @@ function buildGames(): GameItem[] {
       tagline: game.tagline,
       description: game.description,
       gameUrl: game.gameUrl,
-      category: game.category as GameItem["category"],
+      category: game.category as GameCategoryId,
+      moreCategories: game.moreCategories as GameCategoryId[] | undefined,
       thumbnailUrl: game.thumbnailUrl,
       thumbnailPosition: game.thumbnailPosition,
       videoUrl: game.videoUrl,
@@ -98,7 +104,7 @@ export const demoApi: Api = {
     const query = q?.trim().toLowerCase();
     const games = buildGames().filter(
       (game) =>
-        (!category || game.category === category) &&
+        (!category || getGameCategories(game).some((id) => id === category)) &&
         (!query ||
           [
             game.title,
@@ -116,10 +122,15 @@ export const demoApi: Api = {
     const games = buildGames();
     const game = games.find((item) => item.slug === slug);
     if (!game) throw new Error("Game not found");
+    const own = getGameCategories(game);
     return {
       game,
       related: games
-        .filter((item) => item.category === game.category && item.slug !== slug)
+        .filter(
+          (item) =>
+            item.slug !== slug &&
+            getGameCategories(item).some((id) => own.includes(id)),
+        )
         .slice(0, 4),
     };
   },

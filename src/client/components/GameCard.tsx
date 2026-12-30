@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import {
   formatCompactNumber,
-  getCategoryMeta,
+  getCategoryLabels,
   type GameItem,
 } from "../../shared/types";
 import { IS_DEMO } from "../lib/demoMode";
@@ -57,7 +57,7 @@ export const GameCard: React.FC<GameCardProps> = ({
         <span
           className={`flex rotate-180 items-center justify-between overflow-hidden whitespace-nowrap border-l-[3px] border-ink/30 pb-3 pt-3 text-[13px] font-semibold [writing-mode:vertical-rl] ${color}`}
         >
-          <span>{getCategoryMeta(game.category).label}</span>
+          <span>{getCategoryLabels(game)}</span>
           {rank !== undefined && <span>No. {rank}</span>}
         </span>
 

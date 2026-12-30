@@ -1,5 +1,6 @@
 import React from "react";
 import {
+  Crown,
   Flag,
   Joystick,
   Plane,
@@ -17,9 +18,10 @@ const CATEGORY_ICONS: Record<GameCategoryId, LucideIcon> = {
   arcade: Joystick,
   action: Zap,
   "3d-flight": Plane,
+  fighting: Swords,
   racing: Flag,
   puzzle: Puzzle,
-  strategy: Swords,
+  strategy: Crown,
   multiplayer: Users,
   sports: Volleyball,
   simulation: Stethoscope,
@@ -30,6 +32,7 @@ const CATEGORY_COLORS: Record<GameCategoryId, string> = {
   arcade: "bg-aqua",
   action: "bg-paper",
   "3d-flight": "bg-hot",
+  fighting: "bg-peach",
   racing: "bg-sun",
   puzzle: "bg-peach",
   strategy: "bg-hot",
