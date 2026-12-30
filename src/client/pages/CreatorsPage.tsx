@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUp } from "lucide-react";
+import { ThumbsUp } from "lucide-react";
 import { formatCompactNumber, type CreatorSummary } from "../../shared/types";
 import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
@@ -63,10 +63,10 @@ export const CreatorsPage: React.FC = () => {
                   <span className="text-lilac">
                     {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"}
                   </span>
-                  {/* Same arrow and number as the games' upvote button, but only a total */}
+                  {/* Same thumbs up and number as the games' upvote button, but only a total */}
                   {HAS_SCORES && creator.totalUpvotes > 0 && (
-                    <span className="inline-flex items-center gap-1 font-semibold">
-                      <ArrowUp aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
+                    <span className="inline-flex items-center gap-1.5 font-semibold">
+                      <ThumbsUp aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.5} />
                       {formatCompactNumber(creator.totalUpvotes)}
                       <span className="sr-only">
                         {creator.totalUpvotes === 1 ? "upvote" : "upvotes"}
