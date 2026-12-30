@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ThumbsUp } from "lucide-react";
 import { formatCompactNumber, type GameItem } from "../../shared/types";
 import { api } from "../lib/api";
 
@@ -8,7 +8,7 @@ export const UpvoteButton: React.FC<{
   game: GameItem;
   onUpvoteChange?: (slug: string, upvoted: boolean, upvoteCount: number) => void;
   className?: string;
-  /** Spells out "Upvote" next to the arrow. */
+  /** Spells out "Upvote" next to the thumbs up. */
   labelled?: boolean;
 }> = ({ game, onUpvoteChange, className = "", labelled = false }) => {
   const [upvoted, setUpvoted] = useState(Boolean(game.upvotedByMe));
@@ -45,13 +45,13 @@ export const UpvoteButton: React.FC<{
       onClick={handleUpvote}
       aria-pressed={upvoted}
       aria-label={`Upvote ${game.title}${upvoteCount > 0 ? `, ${upvoteCount} ${upvoteCount === 1 ? "upvote" : "upvotes"}` : ""}`}
-      className={`btn shrink-0 gap-1 px-3 ${
+      className={`btn shrink-0 gap-1.5 px-3 ${
         upvoted ? "btn-hot" : "btn-dark"
       } ${className}`}
     >
-      <ArrowUp aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
-      {labelled && "Upvote"}
-      {upvoteCount > 0 && formatCompactNumber(upvoteCount)}
+      <ThumbsUp aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.5} />
+      {labelled && <span>Upvote</span>}
+      {upvoteCount > 0 && <span>{formatCompactNumber(upvoteCount)}</span>}
     </button>
   );
 };
