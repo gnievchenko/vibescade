@@ -304,7 +304,7 @@ export const HomePage: React.FC = () => {
             to="/submit"
             className="btn btn-sun px-8 text-[22px]"
           >
-            Submit it!
+            Submit
           </Link>
         </div>
       </section>
