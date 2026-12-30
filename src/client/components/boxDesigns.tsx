@@ -409,6 +409,37 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // Barcelona's flower paving under a ride past the Arc de Triomf
+  volta: {
+    spine: "bg-[#d3142c] text-white",
+    front: "bg-[#d3142c] text-white",
+    art: { top: 0, height: 88, crop: { x: 52.6, y: 9, w: 41 } },
+    print: () => (
+      <>
+        <Print top={91.5} left={5.5} size={24.4} className="font-extrabold">
+          VOLTA
+        </Print>
+        <svg
+          viewBox="0 0 86 14.4"
+          className="absolute left-0"
+          style={areaStyle({ top: 119, height: 14.4 })}
+        >
+          <path d="M0 0H86V14.4H0Z" fill="#efe6d6" />
+          {[0, 1, 2, 3, 4, 5].map((tile) => (
+            <g key={tile} transform={`translate(${tile * 14.4} 0)`} fill="#d3142c">
+              <path d="M14.1 0H14.4V14.4H14.1Z" fill="#c9bda6" />
+              <circle cx="7.2" cy="3.9" r="2.5" />
+              <circle cx="7.2" cy="10.5" r="2.5" />
+              <circle cx="3.9" cy="7.2" r="2.5" />
+              <circle cx="10.5" cy="7.2" r="2.5" />
+              <circle cx="7.2" cy="7.2" r="2.1" stroke="#efe6d6" strokeWidth="0.6" />
+            </g>
+          ))}
+        </svg>
+      </>
+    ),
+  },
+
   // A gold box, the way the big adventures used to be sold
   "dust-crown": {
     spine: "box-gold text-[#3b2005]",
@@ -475,6 +506,24 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
           style={{ clipPath: "polygon(0 60%, 100% 44%, 100% 110%, 0 110%)" }}
         >
           FISH!
+        </Print>
+      </>
+    ),
+  },
+
+  // A wartime poster on yellowed paper
+  "theater-of-operations": {
+    spine: "bg-[#4b5232] text-[#efe3c4]",
+    front: "bg-[#e9dcba] text-[#2c2f1d]",
+    art: { top: 45, left: 6, width: 74, height: 82, crop: { x: 42, y: 19, w: 38 } },
+    stickerTop: 49,
+    print: () => (
+      <>
+        <Print top={6.5} left={6} size={16.6} className="font-poster">
+          THEATER OF
+        </Print>
+        <Print top={24.5} left={6} size={16.6} className="font-poster text-[#b3261e]">
+          OPERATIONS
         </Print>
       </>
     ),
