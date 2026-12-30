@@ -1,0 +1,28 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Takes game submissions for the static site. Separate from the full site in ../wrangler.jsonc.
+  // Needs one secret, REVIEW_PASSWORD (12 characters or more), which opens the review page.
+  "name": "vibescade-submissions",
+  "main": "../src/submissions/index.ts",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "submissions.vibescade.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vibescade-submissions",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "MEDIA", "id": "00000000000000000000000000000000" }
+  ],
+  "vars": {
+    // The http addresses can send games in, but reviewing works over HTTPS only.
+    "ALLOWED_ORIGINS": "https://vibescade.com,https://www.vibescade.com,http://vibescade.com,http://www.vibescade.com,https://gnievchenko.github.io",
+    // Hand-picked games, so a submission never takes the address of one of them.
+    "CATALOG_URL": "https://raw.githubusercontent.com/gnievchenko/vibescade/main/catalog/games.json"
+  }
+}

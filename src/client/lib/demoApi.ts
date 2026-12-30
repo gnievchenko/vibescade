@@ -13,6 +13,7 @@ import {
   sortGames,
 } from "../../shared/ranking";
 import { fetchScores, SCORES_URL, sendVote } from "./scores";
+import { fetchSubmittedGames } from "./submissions";
 import type { Api } from "./api";
 
 // Votes under the older "vibescade-demo-upvotes" key were never counted anywhere
@@ -36,12 +37,54 @@ function saveUpvotes(upvotes: Set<string>) {
 
 const upvotes = loadUpvotes();
 
-/** Games in the order catalog/games.json lists them; the first is the spotlight. */
+type Creator = (typeof catalog.creators)[number] & { avatarUrl: string };
+type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt"> & {
+  addedAt: number;
+  creator: Creator;
+};
+
+/**
+ * Games in the order catalog/games.json lists them, then approved submissions.
+ * The first is the spotlight.
+ */
+async function listGames(): Promise<ListedGame[]> {
+  const submitted = await fetchSubmittedGames();
+  const creators = new Map<string, Creator>(
+    catalog.creators.map((creator) => [
+      creator.handle.toLowerCase(),
+      { ...creator, avatarUrl: "" },
+    ]),
+  );
+  // Oldest first, so a creator who sends several games keeps their first details
+  // and shows their newest picture
+  for (const { creator } of [...submitted].reverse()) {
+    const known = creators.get(creator.handle);
+    creators.set(creator.handle, {
+      ...(known ?? { ...creator, id: creator.handle, bio: "", websiteUrl: "" }),
+      avatarUrl: creator.avatarUrl || known?.avatarUrl || "",
+    });
+  }
+  return [
+    ...catalog.games.map(({ creatorId, ...game }) => ({
+      ...game,
+      addedAt: Date.parse(game.addedAt),
+      creator: creators.get(
+        catalog.creators.find((c) => c.id === creatorId)!.handle.toLowerCase(),
+      )!,
+    })),
+    ...submitted.map(({ creator, publishedAt, ...game }) => ({
+      ...game,
+      addedAt: publishedAt,
+      creator: creators.get(creator.handle)!,
+    })),
+  ];
+}
+
 async function buildGames(): Promise<GameItem[]> {
-  const scores: Record<string, GameScore> = (await fetchScores()) ?? {};
-  return catalog.games.map((game, index) => {
-    const creator = catalog.creators.find((c) => c.id === game.creatorId)!;
-    const addedAt = Date.parse(game.addedAt);
+  const [games, fetchedScores] = await Promise.all([listGames(), fetchScores()]);
+  const scores: Record<string, GameScore> = fetchedScores ?? {};
+  return games.map((game, index) => {
+    const { addedAt, creator } = game;
     const upvotedByMe = upvotes.has(game.slug);
     const score = scores[game.slug] ?? {
       plays: 0,
@@ -79,19 +122,19 @@ async function buildGames(): Promise<GameItem[]> {
       upvotedByMe,
       publishedAt: addedAt,
       createdAt: addedAt,
-      creator: { ...creator, avatarUrl: "" },
+      creator,
     };
   });
 }
 
 function buildCreators(games: GameItem[]): CreatorSummary[] {
-  return catalog.creators.map((creator) => {
+  const creators = new Map(games.map((game) => [game.creator.id, game.creator as Creator]));
+  return [...creators.values()].map((creator) => {
     const own = games.filter((game) => game.creator.id === creator.id);
     const totalPlays = own.reduce((sum, game) => sum + game.playCount, 0);
     const totalUpvotes = own.reduce((sum, game) => sum + game.upvoteCount, 0);
     return {
       ...creator,
-      avatarUrl: "",
       gameCount: own.length,
       totalPlays,
       totalUpvotes,

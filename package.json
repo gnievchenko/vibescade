@@ -16,7 +16,9 @@
     "dev:demo": "vite --mode demo",
     "build:demo": "vite build --mode demo",
     "dev:scores": "wrangler d1 migrations apply vibescade-scores --local -c scores/wrangler.jsonc && wrangler dev -c scores/wrangler.jsonc --port 8788 --var ALLOWED_ORIGINS:http://localhost:5173",
-    "deploy:scores": "wrangler deploy -c scores/wrangler.jsonc"
+    "deploy:scores": "wrangler deploy -c scores/wrangler.jsonc",
+    "dev:submissions": "wrangler d1 migrations apply vibescade-submissions --local -c submissions/wrangler.jsonc && wrangler dev -c submissions/wrangler.jsonc --port 8789 --local-upstream localhost:8789 --upstream-protocol http --var ALLOWED_ORIGINS:http://localhost:5173 --var REVIEW_PASSWORD:vibescade-review",
+    "deploy:submissions": "wrangler deploy -c submissions/wrangler.jsonc"
   },
   "dependencies": {
     "hono": "^4.7.0",
