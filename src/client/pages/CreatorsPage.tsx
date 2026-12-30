@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { formatCompactNumber, type CreatorSummary } from "../../shared/types";
-import { IS_DEMO } from "../lib/demoMode";
+import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { PageHeader } from "../components/PageHeader";
@@ -23,8 +23,8 @@ export const CreatorsPage: React.FC = () => {
         title={IS_DEMO ? "Creators" : "Top creators"}
         intro={
           IS_DEMO
-            ? "The people behind the games on the shelves."
-            : "Ranked by plays and upvotes across everything they have on the shelves."
+            ? "The people behind the games, ordered by upvotes across everything they have made."
+            : "Ranked by upvotes across everything they have on the shelves."
         }
       />
 
@@ -60,13 +60,13 @@ export const CreatorsPage: React.FC = () => {
 
                 <p className="mt-auto pt-5 text-lilac">
                   {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"}
-                  {!IS_DEMO && (
+                  {HAS_SCORES && (
                     <>
                       ,{" "}
                       <strong className="font-semibold text-aqua">
-                        {formatCompactNumber(creator.totalPlays)} plays
+                        {formatCompactNumber(creator.totalUpvotes)}{" "}
+                        {creator.totalUpvotes === 1 ? "upvote" : "upvotes"}
                       </strong>
-                      , {formatCompactNumber(creator.totalUpvotes)} upvotes
                     </>
                   )}
                 </p>

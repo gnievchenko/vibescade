@@ -138,7 +138,6 @@ function buildCreators(games: GameItem[]): CreatorSummary[] {
       gameCount: own.length,
       totalPlays,
       totalUpvotes,
-      score: totalPlays + totalUpvotes * 4,
     };
   });
 }
@@ -216,7 +215,13 @@ export const demoApi: Api = {
   },
 
   getCreators: async () => ({
-    creators: buildCreators(await buildGames()).sort((a, b) => b.score - a.score),
+    creators: buildCreators(await buildGames()).sort(
+      // Ties go to the more played creator, then by name so the order holds still
+      (a, b) =>
+        b.totalUpvotes - a.totalUpvotes ||
+        b.totalPlays - a.totalPlays ||
+        a.displayName.localeCompare(b.displayName),
+    ),
   }),
 
   getCreator: async (handle) => {
