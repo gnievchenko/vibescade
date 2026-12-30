@@ -42,7 +42,7 @@ npm run dev:scores                                          # counter on http://
 VITE_SCORES_URL=http://localhost:8788 npm run dev:demo      # site that uses it
 ```
 
-First deployment: run `npx wrangler d1 create vibescade-scores`, put the id in `scores/wrangler.jsonc`, run `npx wrangler d1 migrations apply vibescade-scores --remote -c scores/wrangler.jsonc`, then `npm run deploy:scores`. `.env.demo` holds its public address.
+To deploy a change: `npx wrangler d1 migrations apply vibescade-scores --remote -c scores/wrangler.jsonc` if there is a new migration, then `npm run deploy:scores`. `.env.demo` holds its public address.
 
 `.github/workflows/demo.yml` deploys it on every push to `main` once **Settings > Pages > Source** is set to **GitHub Actions**. Pages needs a public repository on the GitHub Free plan.
 

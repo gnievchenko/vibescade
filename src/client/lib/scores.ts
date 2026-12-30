@@ -6,17 +6,25 @@ export const SCORES_URL = import.meta.env.VITE_SCORES_URL ?? "";
 const VISITOR_KEY = "vibescade-visitor";
 let visitor = "";
 
+/** crypto.randomUUID exists only on HTTPS pages, and the site may still be opened over HTTP. */
+function createId(): string {
+  const hex = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) =>
+    b.toString(16).padStart(2, "0"),
+  ).join("");
+  return hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, "$1-$2-$3-$4-$5");
+}
+
 function getVisitor(): string {
   if (visitor) return visitor;
   try {
     visitor = localStorage.getItem(VISITOR_KEY) ?? "";
     if (!visitor) {
-      visitor = crypto.randomUUID();
+      visitor = createId();
       localStorage.setItem(VISITOR_KEY, visitor);
     }
   } catch {
     // Private browsing: a new visitor each time the page loads
-    visitor ||= crypto.randomUUID();
+    visitor ||= createId();
   }
   return visitor;
 }
