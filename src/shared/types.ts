@@ -1,7 +1,8 @@
 export const GAME_CATEGORIES = [
   { id: "arcade", label: "Arcade", emoji: "🕹️" },
   { id: "action", label: "Action", emoji: "⚡" },
-  { id: "3d-flight", label: "3D & Flight", emoji: "✈️" },
+  { id: "3d-flight", label: "Flight", emoji: "✈️" },
+  { id: "fighting", label: "Fighting", emoji: "⚔️" },
   { id: "racing", label: "Racing", emoji: "🏎️" },
   { id: "puzzle", label: "Puzzle", emoji: "🧩" },
   { id: "strategy", label: "Strategy", emoji: "♟️" },
@@ -40,6 +41,8 @@ export interface GameItem {
   description: string;
   gameUrl: string;
   category: GameCategoryId;
+  /** Further categories the game is also listed under. */
+  moreCategories?: GameCategoryId[];
   thumbnailUrl: string;
   /** CSS object-position that keeps the subject in view when box art is cropped. */
   thumbnailPosition?: string;
@@ -97,6 +100,21 @@ export function getCategoryMeta(id: string) {
       emoji: "🕹️",
     }
   );
+}
+
+/** Every category a game is listed under, main one first. */
+export function getGameCategories(
+  game: Pick<GameItem, "category" | "moreCategories">,
+): GameCategoryId[] {
+  return [game.category, ...(game.moreCategories ?? [])];
+}
+
+export function getCategoryLabels(
+  game: Pick<GameItem, "category" | "moreCategories">,
+): string {
+  return getGameCategories(game)
+    .map((id) => getCategoryMeta(id).label)
+    .join(", ");
 }
 
 export function formatCompactNumber(value: number): string {

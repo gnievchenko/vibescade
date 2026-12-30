@@ -31,6 +31,54 @@
       "bio": "Resident surgeon who made OpenSurgery with Aamal Abbas Hussain.",
       "socialUrl": "https://x.com/SamarAliHussain",
       "websiteUrl": "https://www.opensurgery.com/"
+    },
+    {
+      "id": "higgsfield_ai",
+      "handle": "higgsfield_ai",
+      "displayName": "Higgsfield AI",
+      "bio": "AI video and game studio. Made Downhill SF.",
+      "socialUrl": "https://x.com/higgsfield_ai",
+      "websiteUrl": "https://downhill-sf.pages.dev/"
+    },
+    {
+      "id": "danielmagill_",
+      "handle": "danielmagill_",
+      "displayName": "Daniel Magill",
+      "bio": "Made Thirty Floors Up, a paper airplane flight over Manhattan.",
+      "socialUrl": "https://x.com/danielmagill_",
+      "websiteUrl": "https://claude.ai/artifact/7oqt7kpFXbzUNrziLSJQ9C"
+    },
+    {
+      "id": "mddevad",
+      "handle": "MDdevaD",
+      "displayName": "Dev",
+      "bio": "Made Real Formula Racing.",
+      "socialUrl": "https://x.com/MDdevaD",
+      "websiteUrl": "https://f1-race-theta.vercel.app/"
+    },
+    {
+      "id": "casualisaiah",
+      "handle": "casualisaiah",
+      "displayName": "Isaiah Macadam",
+      "bio": "Building True Scale Earth, an open source copy of real cities at full size.",
+      "socialUrl": "https://x.com/casualisaiah",
+      "websiteUrl": "https://truescale.earth/"
+    },
+    {
+      "id": "mkeremturhan",
+      "handle": "mkeremturhan",
+      "displayName": "Kerem Turhan",
+      "bio": "Made Fall Up.",
+      "socialUrl": "https://x.com/mkeremturhan",
+      "websiteUrl": "https://kerem-turhan.github.io/fall-up/"
+    },
+    {
+      "id": "split82",
+      "handle": "split82",
+      "displayName": "Split82",
+      "bio": "Made No Flat Ground.",
+      "socialUrl": "https://x.com/split82",
+      "websiteUrl": "https://split82.itch.io/no-flat-ground"
     }
   ],
   "games": [
@@ -48,6 +96,19 @@
       "addedAt": "2026-12-30"
     },
     {
+      "slug": "downhill-sf",
+      "title": "Downhill SF",
+      "tagline": "Skate down San Francisco, flower beds and all.",
+      "description": "Bomb the crooked brick bends of Lombard Street and the hills below it, landing tricks on the way to the finish.\n\nControls: W to push, S to brake, A and D to steer, Space to jump, J to flip, K to grab or grind, J and K together to spin. Backspace restarts. Needs a keyboard, and a fairly strong computer.",
+      "gameUrl": "https://downhill-sf.pages.dev/",
+      "category": "sports",
+      "creatorId": "higgsfield_ai",
+      "thumbnailUrl": "https://downhill-sf.pages.dev/preview.jpg",
+      "thumbnailPosition": "45% 50%",
+      "videoUrl": "videos/downhill-sf.mp4",
+      "addedAt": "2026-12-30T19:00:00Z"
+    },
+    {
       "slug": "sanki-90",
       "title": "Sanki ’90",
       "tagline": "Grab a sled and hit the hill behind the flats in 1990s Poland.",
@@ -57,8 +118,21 @@
       "creatorId": "wyzga",
       "thumbnailUrl": "thumbnails/sanki-90.jpg",
       "thumbnailPosition": "2% 50%",
-      "videoUrl": "",
+      "videoUrl": "videos/sanki-90.mp4",
       "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "real-formula-racing",
+      "title": "Real Formula Racing",
+      "tagline": "Sixteen cars, one first corner, and an engineer in your ear.",
+      "description": "Race Monza, Spa, Bahrain or Silverstone at midday, at night or in the rain, with pit stops and a safety car. There is also a time trial and a manager mode. Hit something hard enough and the car comes apart.\n\nControls: WASD or arrow keys to drive, Shift to boost, C to change camera, B to pit, R to get back on the road. Works with a gamepad, and by touch on a phone.",
+      "gameUrl": "https://f1-race-theta.vercel.app/",
+      "category": "racing",
+      "creatorId": "mddevad",
+      "thumbnailUrl": "thumbnails/real-formula-racing.jpg",
+      "thumbnailPosition": "50% 50%",
+      "videoUrl": "videos/real-formula-racing.mp4",
+      "addedAt": "2026-12-30T19:00:00Z"
     },
     {
       "slug": "lethal-reflex",
@@ -66,12 +140,31 @@
       "tagline": "One-hit sword duels where everyone has the same six skills.",
       "description": "No health bars and nothing to unlock: land one clean hit to score. Play a stranger 1v1, set up a lobby of up to 5v5 with friends, or practise against six levels of computer opponent.\n\nControls: choose click-to-move or WASD when you start. Runs on a phone held sideways. You only need to sign in for rankings and cosmetic skins.",
       "gameUrl": "https://lethalreflex.com/en",
-      "category": "multiplayer",
+      "category": "fighting",
+      "moreCategories": [
+        "multiplayer"
+      ],
       "creatorId": "ganma_cat",
       "thumbnailUrl": "https://lethalreflex.com/card.jpg",
       "thumbnailPosition": "10% 50%",
-      "videoUrl": "",
+      "videoUrl": "https://lethalreflex.com/about-r.mp4",
       "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "fall-up",
+      "title": "Fall Up",
+      "tagline": "Hit the ramp and land in the world above your head.",
+      "description": "Drive through sixteen worlds, each one hanging upside down over the last. Dodge the traffic, find the ramp and fall up into the next.\n\nControls: arrow keys or A and D to steer, or drag on a phone.",
+      "gameUrl": "https://kerem-turhan.github.io/fall-up/",
+      "category": "arcade",
+      "moreCategories": [
+        "racing"
+      ],
+      "creatorId": "mkeremturhan",
+      "thumbnailUrl": "https://kerem-turhan.github.io/fall-up/card.jpg",
+      "thumbnailPosition": "38% 50%",
+      "videoUrl": "videos/fall-up.mp4",
+      "addedAt": "2026-12-30T19:00:00Z"
     },
     {
       "slug": "white-hot",
@@ -79,11 +172,26 @@
       "tagline": "Man the guns of an AC-130 and stop the convoy from above.",
       "description": "Circle the target and pick off vehicles through a black-and-white thermal camera. Its missions start with Convoy.\n\nControls: mouse to aim, click to fire, scroll to zoom, 1, 2 and 3 to switch guns. Plays by touch on a phone.",
       "gameUrl": "https://coldbore.alexmichael.net/gunship/?ac130",
-      "category": "3d-flight",
+      "category": "action",
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/gunship-1400.webp",
       "videoUrl": "https://coldbore.alexmichael.net/media/gunship.mp4",
       "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "no-flat-ground",
+      "title": "No Flat Ground",
+      "tagline": "A 427 metre bike race down the alleys of Genoa.",
+      "description": "Urban downhill seen from the handlebars, dropping 72 metres between stone walls. Pick Manual to work the brakes yourself, or Assisted to have the game brake into turns. Best times go on a worldwide board.\n\nControls: arrow keys or WASD to steer, pedal and brake, R to retry, C for a steadier camera, Esc to pause. Plays by touch on a phone. The download is about 210 MB.",
+      "gameUrl": "https://split82.itch.io/no-flat-ground",
+      "category": "racing",
+      "moreCategories": [
+        "sports"
+      ],
+      "creatorId": "split82",
+      "thumbnailUrl": "https://img.itch.zone/aW1nLzM0MDUxODY0LnBuZw==/original/zeHOvp.png",
+      "videoUrl": "videos/no-flat-ground.mp4",
+      "addedAt": "2026-12-30T19:00:00Z"
     },
     {
       "slug": "opensurgery",
@@ -94,8 +202,21 @@
       "category": "simulation",
       "creatorId": "samaralihussain",
       "thumbnailUrl": "https://www.opensurgery.com/opensurgery-browser.png",
-      "videoUrl": "",
+      "videoUrl": "https://www.opensurgery.com/media/simulator-demo.mp4",
       "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "true-scale-earth",
+      "title": "True Scale Earth: Vancouver",
+      "tagline": "Ride, walk or fly around Vancouver at its real size.",
+      "description": "The real city, rebuilt from open survey data at true scale. Start on an e-bike at Coal Harbour, then swap to a boat, a seaplane or a drone and go wherever you like. There is nothing to win.\n\nControls: WASD to move, arrow keys or drag to look, Space to jump, Shift to go faster, V to change ride, M for the map. For the drone, press F and then G. Works on a phone held sideways.",
+      "gameUrl": "https://truescale.earth/",
+      "category": "simulation",
+      "creatorId": "casualisaiah",
+      "thumbnailUrl": "https://truescale.earth/preview.jpg",
+      "thumbnailPosition": "30% 50%",
+      "videoUrl": "videos/true-scale-earth.mp4",
+      "addedAt": "2026-12-30T19:00:00Z"
     },
     {
       "slug": "cold-bore",
@@ -111,12 +232,28 @@
       "addedAt": "2026-12-30"
     },
     {
+      "slug": "thirty-floors-up",
+      "title": "Thirty Floors Up",
+      "tagline": "Throw a paper airplane out of a Manhattan window.",
+      "description": "Launch from thirty floors up and ride the warm air rising off the city to stay in the sky.\n\nControls: arrow keys, mouse or gamepad.",
+      "gameUrl": "https://claude.ai/artifact/7oqt7kpFXbzUNrziLSJQ9C",
+      "category": "3d-flight",
+      "creatorId": "danielmagill_",
+      "thumbnailUrl": "https://cdn.vibegamer.io/submissions/dcc10e0d-735b-4ba2-ad62-64eebcd41d81-thirty-floors-up-cover.jpg",
+      "thumbnailPosition": "78% 50%",
+      "videoUrl": "https://cdn.vibegamer.io/submissions/821bb5d3-cec4-4295-8fe4-fcb1637d5626-thirty-floors-up-trailer.mp4",
+      "addedAt": "2026-12-30T19:00:00Z"
+    },
+    {
       "slug": "danger-close",
       "title": "Danger Close",
       "tagline": "Fly an attack helicopter through a blizzard and destroy the convoy.",
       "description": "Mission seven of the Cold Bore campaign, playable on its own.\n\nControls: mouse to aim and fire, 1 for the cannon, 2 for rockets, Space to drop. Plays by touch on a phone.",
       "gameUrl": "https://coldbore.alexmichael.net/apache/",
-      "category": "3d-flight",
+      "category": "action",
+      "moreCategories": [
+        "3d-flight"
+      ],
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-apache-1920.webp",
       "videoUrl": "https://coldbore.alexmichael.net/media/clip-apache.mp4",
