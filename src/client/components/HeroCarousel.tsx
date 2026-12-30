@@ -19,20 +19,12 @@ export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
     <SunsetScene className="absolute inset-0 h-full w-full" />
 
     <div className="relative mx-auto grid max-w-[1280px] items-center gap-x-12 gap-y-4 px-5 pb-6 pt-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:py-5">
-      <div className="text-center">
-        <h1>
-          <Logo
-            tagline="play in your browser"
-            className="mx-auto block w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[600px]"
-          />
-        </h1>
-        <p className="mx-auto mt-3 w-fit bg-ink/80 px-3 py-1 text-[15px] font-semibold sm:text-lg lg:mt-8 lg:px-4 lg:py-2 lg:text-xl">
-          The arcade of AI-made games
-          <span className="hidden font-normal text-blush lg:block lg:text-base">
-            Handpicked indie games, ready to play.
-          </span>
-        </p>
-      </div>
+      <h1>
+        <Logo
+          tagline="play in your browser"
+          className="mx-auto block w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[600px]"
+        />
+      </h1>
 
       {games.length > 0 && <Carousel games={games} />}
     </div>
