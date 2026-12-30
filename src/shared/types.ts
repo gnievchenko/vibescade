@@ -1,0 +1,107 @@
+export const GAME_CATEGORIES = [
+  { id: "arcade", label: "Arcade", emoji: "🕹️" },
+  { id: "action", label: "Action", emoji: "⚡" },
+  { id: "3d-flight", label: "3D & Flight", emoji: "✈️" },
+  { id: "racing", label: "Racing", emoji: "🏎️" },
+  { id: "puzzle", label: "Puzzle", emoji: "🧩" },
+  { id: "strategy", label: "Strategy", emoji: "♟️" },
+  { id: "multiplayer", label: "Multiplayer", emoji: "🌐" },
+  { id: "sports", label: "Sports", emoji: "⚽" },
+] as const;
+
+export type GameCategoryId = (typeof GAME_CATEGORIES)[number]["id"];
+
+export const VALID_CATEGORY_IDS = new Set<string>(
+  GAME_CATEGORIES.map((c) => c.id),
+);
+
+export type GameStatus = "pending" | "published" | "rejected";
+
+export interface CreatorSummary {
+  id: string;
+  handle: string;
+  displayName: string;
+  bio: string;
+  avatarUrl: string;
+  socialUrl: string;
+  websiteUrl: string;
+  gameCount: number;
+  totalPlays: number;
+  totalUpvotes: number;
+  score: number;
+}
+
+export interface GameItem {
+  id: string;
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  gameUrl: string;
+  category: GameCategoryId;
+  thumbnailUrl: string;
+  videoUrl: string;
+  status: GameStatus;
+  isFeatured: boolean;
+  playCount: number;
+  upvoteCount: number;
+  recentPlays: number;
+  recentUpvotes: number;
+  hotScore: number;
+  upvotedByMe?: boolean;
+  submitterNote?: string;
+  publishedAt: number | null;
+  createdAt: number;
+  creator: {
+    id: string;
+    handle: string;
+    displayName: string;
+    avatarUrl: string;
+    socialUrl: string;
+  };
+}
+
+export interface HomePayload {
+  spotlight: GameItem | null;
+  hottest: GameItem[];
+  mostPlayed: GameItem[];
+  newest: GameItem[];
+  topCreators: CreatorSummary[];
+  stats: {
+    totalGames: number;
+    totalPlays: number;
+    totalCreators: number;
+  };
+}
+
+export interface CreatorDetailPayload {
+  creator: CreatorSummary;
+  games: GameItem[];
+}
+
+export interface AdminOverviewPayload {
+  pending: GameItem[];
+  published: GameItem[];
+  rejected: GameItem[];
+  creators: CreatorSummary[];
+}
+
+export function getCategoryMeta(id: string) {
+  return (
+    GAME_CATEGORIES.find((c) => c.id === id) ?? {
+      id: "arcade" as GameCategoryId,
+      label: "Arcade",
+      emoji: "🕹️",
+    }
+  );
+}
+
+export function formatCompactNumber(value: number): string {
+  if (value >= 1_000_000) {
+    return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  }
+  if (value >= 1_000) {
+    return `${(value / 1_000).toFixed(1).replace(/\.0$/, "")}K`;
+  }
+  return String(value);
+}

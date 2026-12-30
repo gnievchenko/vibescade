@@ -1,0 +1,5 @@
+# Local development secrets (copy to .dev.vars; never commit .dev.vars)
+# In production, set these using `wrangler secret put <NAME>`.
+ADMIN_PASSWORD=vibescade-admin
+SESSION_SECRET=replace-with-a-long-random-string
+TURNSTILE_SECRET_KEY=
