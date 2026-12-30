@@ -1,23 +1,33 @@
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
-  getCategoryMeta,
+  getCategoryLabels,
   type CreatorSummary,
   type GameItem,
 } from "../../shared/types";
+import { rankGames } from "../../shared/ranking";
 import { api } from "../lib/api";
-import { getPlayUrl } from "../lib/demoMode";
+import { scoresReachable } from "../lib/scores";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { PageHeader } from "../components/PageHeader";
+import { PlayLink } from "../components/PlayLink";
 import { pixelRowColor } from "../components/PixelTable";
 
-type TabId = "hottest" | "most-played" | "creators";
+type TabId = "hottest" | "most-played" | "most-upvoted" | "creators";
 
 const TABS: { id: TabId; label: string }[] = [
   { id: "hottest", label: "Hottest games" },
   { id: "most-played", label: "Most played" },
+  { id: "most-upvoted", label: "Most upvoted" },
   { id: "creators", label: "Top creators" },
 ];
+
+const INTRO: Record<TabId, string> = {
+  hottest: "Plays and upvotes from the last seven days count most, and newer games get a head start.",
+  "most-played": "How often each game has been opened from here. Repeat clicks within ten minutes count once.",
+  "most-upvoted": "The games visitors like best.",
+  creators: "Plays and upvotes across everything each creator has on the shelves.",
+};
 
 const ROW =
   "grid grid-cols-[28px_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 border-b-2 border-panel py-4 sm:grid-cols-[40px_112px_minmax(0,1fr)_auto_auto]";
@@ -26,7 +36,7 @@ export const RankingsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const rawTab = searchParams.get("tab");
   const tab: TabId =
-    rawTab === "most-played" || rawTab === "creators" ? rawTab : "hottest";
+    TABS.find((item) => item.id === rawTab)?.id ?? "hottest";
 
   const [games, setGames] = useState<GameItem[]>([]);
   const [creators, setCreators] = useState<CreatorSummary[]>([]);
@@ -39,7 +49,8 @@ export const RankingsPage: React.FC = () => {
       api
         .getCreators()
         .then((res) => {
-          if (!cancelled) setCreators(res.creators);
+          if (!cancelled)
+            setCreators(res.creators.filter((c) => c.totalPlays + c.totalUpvotes > 0));
         })
         .finally(() => {
           if (!cancelled) setLoading(false);
@@ -48,7 +59,7 @@ export const RankingsPage: React.FC = () => {
       api
         .getGames({ sort: tab })
         .then((res) => {
-          if (!cancelled) setGames(res.games);
+          if (!cancelled) setGames(rankGames(res.games, tab));
         })
         .finally(() => {
           if (!cancelled) setLoading(false);
@@ -66,8 +77,8 @@ export const RankingsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-10">
       <PageHeader
-        title="High scores"
-        intro="Live charts from real plays, community upvotes and everything each creator has published."
+        title="Game rankings"
+        intro={INTRO[tab]}
       >
         <div className="flex flex-wrap gap-2">
           {TABS.map((item) => (
@@ -90,6 +101,20 @@ export const RankingsPage: React.FC = () => {
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="my-4 h-16 bg-ink" />
             ))}
+          </div>
+        ) : (tab === "creators" ? creators : games).length === 0 ? (
+          <div className="py-12 text-center">
+            <p className="font-pixel text-lg leading-relaxed text-sun">
+              {scoresReachable ? "No scores yet" : "Scores are offline"}
+            </p>
+            <p className="mt-4 text-lilac">
+              {scoresReachable
+                ? "Play a game or give it an upvote and it will show up here."
+                : "The rankings can’t be loaded right now. Try again in a few minutes."}
+            </p>
+            <Link to="/" className="btn btn-hot mt-6">
+              Pick a game
+            </Link>
           </div>
         ) : tab === "creators" ? (
           <ol>
@@ -145,7 +170,7 @@ export const RankingsPage: React.FC = () => {
                     {game.title}
                   </Link>
                   <p className="truncate text-lilac">
-                    {getCategoryMeta(game.category).label} by{" "}
+                    {getCategoryLabels(game)} by{" "}
                     <Link
                       to={`/creators/${game.creator.handle}`}
                       className="hover:text-sun"
@@ -154,16 +179,19 @@ export const RankingsPage: React.FC = () => {
                     </Link>
                   </p>
                 </div>
-                <Score index={idx} plays={game.playCount} upvotes={game.upvoteCount} />
-                <a
-                  href={getPlayUrl(game)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <Score
+                  index={idx}
+                  plays={game.playCount}
+                  upvotes={game.upvoteCount}
+                  leadWithUpvotes={tab === "most-upvoted"}
+                />
+                <PlayLink
+                  game={game}
                   aria-label={`Play ${game.title}`}
                   className="btn btn-hot hidden sm:inline-flex"
                 >
                   Play
-                </a>
+                </PlayLink>
               </li>
             ))}
           </ol>
@@ -179,15 +207,20 @@ const Rank: React.FC<{ index: number }> = ({ index }) => (
   </span>
 );
 
-const Score: React.FC<{ index: number; plays: number; upvotes: number }> = ({
-  index,
-  plays,
-  upvotes,
-}) => (
-  <div className="text-right">
-    <div className={`font-pixel text-xs sm:text-base ${pixelRowColor(index)}`}>
-      {plays.toLocaleString("en-US")}
+const Score: React.FC<{
+  index: number;
+  plays: number;
+  upvotes: number;
+  leadWithUpvotes?: boolean;
+}> = ({ index, plays, upvotes, leadWithUpvotes = false }) => {
+  const playText = `${plays.toLocaleString("en-US")} ${plays === 1 ? "play" : "plays"}`;
+  const upvoteText = `${upvotes.toLocaleString("en-US")} ${upvotes === 1 ? "upvote" : "upvotes"}`;
+  return (
+    <div className="text-right">
+      <div className={`font-pixel text-xs sm:text-base ${pixelRowColor(index)}`}>
+        {leadWithUpvotes ? upvoteText : playText}
+      </div>
+      <div className="mt-1 text-lilac">{leadWithUpvotes ? playText : upvoteText}</div>
     </div>
-    <div className="mt-1 text-lilac">{upvotes.toLocaleString("en-US")} upvotes</div>
-  </div>
-);
+  );
+};

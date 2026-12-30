@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import { scoresReachable } from "../lib/scores";
 
 const ROW_COLORS = ["text-sun", "text-white", "text-[#ff5f9a]", "text-aqua"];
 
@@ -19,14 +20,21 @@ export const PixelTable: React.FC<{
   title: string;
   titleClass: string;
   moreTo: string;
+  /** What the score counts, such as "plays". */
+  unit: string;
   rows: PixelRow[];
-}> = ({ title, titleClass, moreTo, rows }) => (
+}> = ({ title, titleClass, moreTo, unit, rows }) => (
   <div>
-    <h2
+    <h3
       className={`text-center font-pixel text-[clamp(20px,2.2vw,28px)] leading-tight ${titleClass}`}
     >
       {title}
-    </h2>
+    </h3>
+    {rows.length === 0 && (
+      <p className="mt-7 text-center text-lilac">{scoresReachable
+          ? `No ${unit} yet. Yours could be the first.`
+          : "Scores can’t be loaded right now."}</p>
+    )}
     <ol className="mt-7 font-pixel text-[clamp(11px,1.15vw,14px)] leading-normal">
       {rows.map((row, idx) => (
         <li key={row.key}>

@@ -14,7 +14,9 @@
     "seed:local": "node scripts/seed-local.mjs",
     "deploy": "npm run build && wrangler deploy",
     "dev:demo": "vite --mode demo",
-    "build:demo": "vite build --mode demo"
+    "build:demo": "vite build --mode demo",
+    "dev:scores": "wrangler d1 migrations apply vibescade-scores --local -c scores/wrangler.jsonc && wrangler dev -c scores/wrangler.jsonc --port 8788 --var ALLOWED_ORIGINS:http://localhost:5173",
+    "deploy:scores": "wrangler deploy -c scores/wrangler.jsonc"
   },
   "dependencies": {
     "hono": "^4.7.0",

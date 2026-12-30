@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Search, X } from "lucide-react";
-import { IS_DEMO } from "../lib/demoMode";
+import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { Logo } from "./Logo";
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -81,7 +81,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <Link to="/" className={navLinkClass("/")}>
               Arcade
             </Link>
-            {!IS_DEMO && (
+            {HAS_SCORES && (
               <Link to="/rankings" className={navLinkClass("/rankings")}>
                 Rankings
               </Link>
@@ -133,10 +133,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-7 gap-y-2 px-5 py-7">
           <span className="mr-auto">
             Vibescade, a curated arcade of AI-made web games.
-            {IS_DEMO && " Games open on their creators’ own sites. Your upvotes are only saved in this browser."}
+            {IS_DEMO && " Games open on their creators’ own sites."}
           </span>
           {[
-            ...(IS_DEMO ? [] : [["/rankings", "Rankings"]]),
+            ...(HAS_SCORES ? [["/rankings", "Rankings"]] : []),
             ["/creators", "Creators"],
             ["/submit", "Submit"],
             ...(IS_DEMO ? [] : [["/admin", "Admin"]]),
