@@ -104,7 +104,6 @@ function mapCreatorRow(row: RawCreatorRow): CreatorSummary {
     gameCount: Number(row.game_count ?? 0),
     totalPlays,
     totalUpvotes,
-    score: totalPlays + totalUpvotes * 4,
   };
 }
 
@@ -219,7 +218,7 @@ export async function listTopCreators(
       LEFT JOIN games g ON g.creator_id = c.id AND g.status = 'published'
       GROUP BY c.id
       ${having}
-      ORDER BY (COALESCE(SUM(g.play_count), 0) + COALESCE(SUM(g.upvote_count), 0) * 4) DESC, COUNT(g.id) DESC, c.created_at ASC
+      ORDER BY total_upvotes DESC, total_plays DESC, c.display_name COLLATE NOCASE ASC
       LIMIT ?
       `,
     )

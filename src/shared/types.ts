@@ -30,7 +30,6 @@ export interface CreatorSummary {
   gameCount: number;
   totalPlays: number;
   totalUpvotes: number;
-  score: number;
 }
 
 export interface GameItem {

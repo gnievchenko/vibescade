@@ -26,7 +26,7 @@ const INTRO: Record<TabId, string> = {
   hottest: "Plays and upvotes from the last seven days count most, and newer games get a head start.",
   "most-played": "How often each game has been opened from here. Repeat clicks within ten minutes count once.",
   "most-upvoted": "The games visitors like best.",
-  creators: "Plays and upvotes across everything each creator has on the shelves.",
+  creators: "Upvotes across everything each creator has on the shelves.",
 };
 
 const ROW =
@@ -140,7 +140,12 @@ export const RankingsPage: React.FC = () => {
                     {creator.bio && `. ${creator.bio}`}
                   </p>
                 </div>
-                <Score index={idx} plays={creator.totalPlays} upvotes={creator.totalUpvotes} />
+                <Score
+                  index={idx}
+                  plays={creator.totalPlays}
+                  upvotes={creator.totalUpvotes}
+                  leadWithUpvotes
+                />
               </li>
             ))}
           </ol>
