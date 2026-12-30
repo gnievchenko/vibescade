@@ -1,4 +1,5 @@
 import React from "react";
+import { SunsetHills } from "./SunsetHills";
 
 /** The hero's two columns: the logo with the sun behind it, then the carousel. */
 export const HERO_GRID =
@@ -18,7 +19,7 @@ const SUN_GAPS = Array.from({ length: 12 }, (_, i) => ({
  * logo's column, so the carousel never covers it, and sets on a horizon at a fixed height.
  */
 export const SunsetScene: React.FC = () => (
-  <div aria-hidden="true" className="absolute inset-0 flex flex-col">
+  <div aria-hidden="true" className="absolute inset-0 flex flex-col overflow-hidden">
     <div className="relative h-[172px] shrink-0 overflow-hidden bg-linear-to-b from-dusk via-[#e83a84] via-55% to-[#ff9a4d] sm:h-[220px] lg:h-[292px]">
       <div className={`${HERO_GRID} absolute inset-0`}>
         <svg
@@ -86,23 +87,7 @@ export const SunsetScene: React.FC = () => (
       </svg>
     </div>
 
-    <svg
-      viewBox="0 0 1360 280"
-      preserveAspectRatio="xMidYMin slice"
-      className="min-h-0 w-full flex-1"
-    >
-      <defs>
-        <linearGradient id="sunset-sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#6a1b8f" />
-          <stop offset="1" stopColor="#23093f" />
-        </linearGradient>
-      </defs>
-      <rect width="1360" height="280" fill="url(#sunset-sea)" />
-      <g stroke="#ff5fb0" strokeWidth="2.5" fill="none">
-        <path d="M0 2h1360M0 18h1360M0 40h1360M0 70h1360M0 112h1360M0 170h1360M0 246h1360" />
-        <path d="M680 0v280M620 0L480 280M740 0l140 280M560 0L260 280M800 0l300 280M490 0L20 280M870 0l470 280M410 0L-240 280M950 0l650 280M310 0L-560 280M1050 0l870 280M180 0L-900 280M1180 0l1080 280" />
-      </g>
-    </svg>
+    <SunsetHills />
 
     <svg
       viewBox="0 280 316 500"
