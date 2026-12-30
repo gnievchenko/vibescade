@@ -5,7 +5,7 @@ import type { GameItem } from "../../shared/types";
 import { ControlsNote } from "./ControlsNote";
 import { Logo } from "./Logo";
 import { PlayLink } from "./PlayLink";
-import { SunsetScene } from "./SunsetScene";
+import { HERO_GRID, SunsetScene } from "./SunsetScene";
 
 /** How long a game stays up when its clip is missing or will not play. */
 const STALLED_MS = 8000;
@@ -16,9 +16,9 @@ const prefersReducedMotion = () =>
 /** The banner at the top of the homepage: the logo, and the hand-picked games in a carousel. */
 export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
   <section className="relative overflow-hidden bg-dusk">
-    <SunsetScene className="absolute inset-0 h-full w-full" />
+    <SunsetScene />
 
-    <div className="relative mx-auto grid max-w-[1280px] items-center gap-x-12 gap-y-4 px-5 pb-6 pt-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:py-5">
+    <div className={`${HERO_GRID} relative items-center gap-y-4 pb-6 pt-12 sm:pt-16 lg:py-5`}>
       <h1>
         <Logo
           tagline="play in your browser"
