@@ -127,6 +127,15 @@
       "socialUrl": "https://x.com/humphrey_hack",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/1490149242031071234/vSHBhtKd_400x400.jpg"
+    },
+    {
+      "id": "davidtopolansky",
+      "handle": "davidtopolansky",
+      "displayName": "David Topolansky",
+      "bio": "Software engineer for more than 10 years. Made Alpine Viper.",
+      "socialUrl": "https://x.com/davidtopolansky",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2136044673521360896/jQq-bRGb_400x400.jpg"
     }
   ],
   "games": [
@@ -241,6 +250,22 @@
       "videoUrl": "https://neongamewall.com/media/tordam-match.mp4",
       "controls": ["keyboard", "mouse"],
       "addedAt": "2026-12-30T20:00:00Z"
+    },
+    {
+      "slug": "alpine-viper",
+      "title": "Alpine Viper",
+      "tagline": "Fly an F-16 through the real Bernese Alps.",
+      "description": "Take off, race through the valleys, break the sound barrier or practise landings in an F-16 over a real stretch of the Swiss Alps. Dogfight against the computer at five levels, or against other people online. You can change the weather and the time of day, and watch your flight again afterwards.\n\nControls: arrow keys to pitch and roll, W and S for the throttle, Q and E for the rudder, G for the landing gear, C to change camera. In a dogfight, Space fires, Enter launches a missile and Z drops flares. Hold J to eject. Works with a gamepad or joystick, and by touch on a phone.",
+      "gameUrl": "https://alpine-viper.pages.dev/",
+      "category": "action",
+      "moreCategories": ["multiplayer", "simulation"],
+      "tags": ["F-16", "fighter jet", "plane", "flight simulator", "flying", "dogfight", "military", "army", "shooter", "Alps", "mountain", "Switzerland"],
+      "creatorId": "davidtopolansky",
+      "thumbnailUrl": "https://alpine-viper.pages.dev/share.jpg",
+      "videoUrl": "",
+      "xVideoPostId": "2138244012855509493",
+      "controls": ["keyboard", "mouse", "gamepad", "touch"],
+      "addedAt": "2026-12-30T23:10:00Z"
     },
     {
       "slug": "fall-up",

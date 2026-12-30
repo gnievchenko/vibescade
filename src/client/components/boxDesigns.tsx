@@ -298,6 +298,31 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // An eighties flight simulator: the jet at sunset over three stripes
+  "alpine-viper": {
+    spine: "bg-[#16233f] text-[#ffc15e]",
+    front: "bg-[#16233f] text-white",
+    art: { top: 0, height: 84, crop: { x: 43.1, y: 0, w: 38 } },
+    print: () => (
+      <>
+        <Shape area={{ top: 84, height: 2.2 }} className="bg-[#ffc15e]" />
+        <Shape area={{ top: 86.2, height: 2.2 }} className="bg-[#ff7a3d]" />
+        <Shape area={{ top: 88.4, height: 2.2 }} className="bg-[#c23b32]" />
+        <Print top={94} left={5.5} size={20.5} className="font-extrabold italic">
+          ALPINE
+        </Print>
+        <Print
+          top={110}
+          left={5.5}
+          size={24}
+          className="font-extrabold italic text-[#ffc15e]"
+        >
+          VIPER
+        </Print>
+      </>
+    ),
+  },
+
   // Two worlds on one box: turn it over and the other one is the right way up
   "fall-up": {
     spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",
