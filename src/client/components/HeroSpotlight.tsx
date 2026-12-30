@@ -1,8 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { formatCompactNumber, type GameItem } from "../../shared/types";
-import { getPlayUrl, IS_DEMO } from "../lib/demoMode";
+import { IS_DEMO } from "../lib/demoMode";
 import { Logo } from "./Logo";
+import { PlayLink } from "./PlayLink";
 import { SunsetScene } from "./SunsetScene";
 import { UpvoteButton } from "./UpvoteButton";
 
@@ -57,17 +58,17 @@ export const HeroSpotlight: React.FC<{
               >
                 {game.creator.displayName}
               </Link>
-              .{!IS_DEMO && ` ${formatCompactNumber(game.playCount)} plays.`}
+              .
+              {game.playCount > 0 &&
+                ` ${formatCompactNumber(game.playCount)} ${game.playCount === 1 ? "play" : "plays"}.`}
             </p>
             <div className="mt-5 flex flex-wrap gap-4">
-              <a
-                href={getPlayUrl(game)}
-                target="_blank"
-                rel="noopener noreferrer"
+              <PlayLink
+                game={game}
                 className="btn btn-hot min-h-[50px] px-7 text-[22px]"
               >
                 Play now
-              </a>
+              </PlayLink>
               <UpvoteButton
                 game={game}
                 onUpvoteChange={onUpvoteChange}

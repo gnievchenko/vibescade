@@ -5,7 +5,6 @@ import {
   getCategoryLabels,
   type GameItem,
 } from "../../shared/types";
-import { IS_DEMO } from "../lib/demoMode";
 import { getCategoryColor } from "./CategoryIcon";
 import { UpvoteButton } from "./UpvoteButton";
 
@@ -88,9 +87,10 @@ export const GameCard: React.FC<GameCardProps> = ({
                 }`}
               />
             )}
-            {!IS_DEMO && (
+            {game.playCount > 0 && (
               <span className={`absolute bottom-3 left-0 px-3 py-0.5 font-semibold ${color}`}>
-                {formatCompactNumber(game.playCount)} plays
+                {formatCompactNumber(game.playCount)}{" "}
+                {game.playCount === 1 ? "play" : "plays"}
               </span>
             )}
           </span>

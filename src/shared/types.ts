@@ -68,10 +68,19 @@ export interface GameItem {
   };
 }
 
+/** What the score counter knows about one game. */
+export interface GameScore {
+  plays: number;
+  upvotes: number;
+  recentPlays: number;
+  recentUpvotes: number;
+}
+
 export interface HomePayload {
   spotlight: GameItem | null;
   hottest: GameItem[];
   mostPlayed: GameItem[];
+  mostUpvoted: GameItem[];
   newest: GameItem[];
   topCreators: CreatorSummary[];
   stats: {

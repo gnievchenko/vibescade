@@ -7,11 +7,12 @@ import {
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
-import { getPlayUrl, IS_DEMO } from "../lib/demoMode";
+import { HAS_SCORES } from "../lib/demoMode";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { CategoryIcon, getCategoryColor } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { NotFoundPanel } from "../components/NotFoundPanel";
+import { PlayLink } from "../components/PlayLink";
 import { UpvoteButton } from "../components/UpvoteButton";
 
 export const GameDetailPage: React.FC = () => {
@@ -147,11 +148,9 @@ export const GameDetailPage: React.FC = () => {
             </h1>
             <p className="mt-3 text-[17px]">{game.tagline}</p>
 
-            <a
-              href={getPlayUrl(game)}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() =>
+            <PlayLink
+              game={game}
+              onPlay={() =>
                 setGame((prev) =>
                   prev ? { ...prev, playCount: prev.playCount + 1 } : prev,
                 )
@@ -159,7 +158,7 @@ export const GameDetailPage: React.FC = () => {
               className="btn btn-hot mt-6 flex min-h-[58px] w-full text-2xl"
             >
               Play now
-            </a>
+            </PlayLink>
             <p className="mt-3 text-center text-lilac">
               Game website: <span className="text-white">{gameHost}</span>
             </p>
@@ -186,7 +185,7 @@ export const GameDetailPage: React.FC = () => {
             </div>
 
             <dl className="mt-6 space-y-3 bg-void p-4 font-pixel text-[13px]">
-              {!IS_DEMO && (
+              {HAS_SCORES && (
                 <div className="flex justify-between gap-3 text-aqua">
                   <dt>Plays</dt>
                   <dd>{game.playCount.toLocaleString("en-US")}</dd>
