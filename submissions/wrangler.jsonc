@@ -12,12 +12,12 @@
     {
       "binding": "DB",
       "database_name": "vibescade-submissions",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "fa19b8af-dc97-4e1c-85d9-2adcc5a2d120",
       "migrations_dir": "migrations"
     }
   ],
   "kv_namespaces": [
-    { "binding": "MEDIA", "id": "00000000000000000000000000000000" }
+    { "binding": "MEDIA", "id": "b6fcb73179e0415db3995367be1c1292" }
   ],
   "vars": {
     // The http addresses can send games in, but reviewing works over HTTPS only.
