@@ -136,6 +136,24 @@
       "socialUrl": "https://x.com/davidtopolansky",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2136044673521360896/jQq-bRGb_400x400.jpg"
+    },
+    {
+      "id": "rockyfellr",
+      "handle": "rockyfellr",
+      "displayName": "rockyfellr",
+      "bio": "Builds at General Simulations and does research at Stanford. Made Theater of Operations.",
+      "socialUrl": "https://x.com/rockyfellr",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2126549015215124480/uOWaSQay_400x400.jpg"
+    },
+    {
+      "id": "ironcarbs",
+      "handle": "ironcarbs",
+      "displayName": "jan",
+      "bio": "Two-time founder who builds with AI. Made Volta.",
+      "socialUrl": "https://x.com/ironcarbs",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2032005443980312579/iD3fud0d_400x400.jpg"
     }
   ],
   "games": [
@@ -334,6 +352,22 @@
       "addedAt": "2026-12-30T22:41:00Z"
     },
     {
+      "slug": "volta",
+      "title": "Volta",
+      "tagline": "Ride, drive or fly like a pigeon around all of Barcelona.",
+      "description": "The whole city in 3D, built from public maps and records. Do tricks on a hire bike, drive a car, catch the metro on its real timetable, or take off as a pigeon. There are errands to run, street races, thieves to chase and landmarks to photograph, and you can meet other players on the way. The game is open source.\n\nControls: WASD to move, Space to hop, K for a wheelie, Z to switch between bike and walking, Tab to fly as a pigeon, N to call the car, E for doors and buses, M for the map, T to change the time of day, Esc for the menu. Works with a gamepad.\n\nNeeds a computer: the game does not run on phones or tablets.",
+      "gameUrl": "https://tourbarcelona.live/",
+      "category": "simulation",
+      "moreCategories": ["multiplayer"],
+      "tags": ["Barcelona", "Spain", "city", "bike", "cycling", "car", "driving", "pigeon", "metro", "open world", "open source", "tricks"],
+      "creatorId": "ironcarbs",
+      "thumbnailUrl": "https://tourbarcelona.live/share.jpg",
+      "videoUrl": "",
+      "xVideoPostId": "2137837840578830344",
+      "controls": ["keyboard", "mouse", "gamepad"],
+      "addedAt": "2026-12-30T23:26:00Z"
+    },
+    {
       "slug": "dust-crown",
       "title": "Dust Crown",
       "tagline": "Race a dust storm up a dam city on a three-wheeled cargo bike.",
@@ -363,6 +397,22 @@
       "controls": ["mouse", "keyboard", "touch"],
       "landscape": true,
       "addedAt": "2026-12-30T22:48:00Z"
+    },
+    {
+      "slug": "theater-of-operations",
+      "title": "Theater of Operations",
+      "tagline": "A 50 against 50 World War II shooter in your browser.",
+      "description": "Fight across a square kilometre of forest and villages with tanks, planes, collapsing buildings and changing weather. New players can start with basic training or the shooting range before joining a battle online. The game is in early access.\n\nControls: WASD to move, mouse to look, left click to fire, right click to aim, R to reload, G for a grenade, Shift to sprint, C to crouch, Z to lie down, M for the map, Esc for the menu. Works with a gamepad.\n\nNeeds a computer: the game does not run on phones or tablets yet.",
+      "gameUrl": "https://westernfront.to/",
+      "category": "action",
+      "moreCategories": ["multiplayer"],
+      "tags": ["shooter", "FPS", "first person", "war", "World War II", "WW2", "military", "army", "soldier", "tank", "plane"],
+      "creatorId": "rockyfellr",
+      "thumbnailUrl": "thumbnails/theater-of-operations.jpg",
+      "videoUrl": "",
+      "xVideoPostId": "2138392274035998941",
+      "controls": ["keyboard", "mouse", "gamepad"],
+      "addedAt": "2026-12-30T23:25:00Z"
     },
     {
       "slug": "opensurgery",
