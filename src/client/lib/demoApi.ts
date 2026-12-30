@@ -3,6 +3,7 @@ import {
   getGameCategories,
   type CreatorSummary,
   type GameCategoryId,
+  type GameControl,
   type GameItem,
   type GameScore,
 } from "../../shared/types";
@@ -38,7 +39,8 @@ function saveUpvotes(upvotes: Set<string>) {
 const upvotes = loadUpvotes();
 
 type Creator = (typeof catalog.creators)[number];
-type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt"> & {
+type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt" | "controls"> & {
+  controls?: string[];
   addedAt: number;
   creator: Creator;
 };
@@ -104,6 +106,8 @@ async function buildGames(): Promise<GameItem[]> {
       thumbnailPosition: game.thumbnailPosition,
       videoUrl: game.videoUrl,
       xVideoPostId: game.xVideoPostId,
+      controls: game.controls as GameControl[] | undefined,
+      landscape: game.landscape,
       status: "published" as const,
       isFeatured: catalog.curated.includes(game.slug),
       playCount: score.plays,
@@ -156,6 +160,10 @@ export const demoApi: Api = {
       curated: catalog.curated.flatMap(
         (slug) => games.find((game) => game.slug === slug) ?? [],
       ),
+      collections: catalog.collections.map(({ title, games: slugs }) => ({
+        title,
+        games: slugs.flatMap((slug) => games.find((game) => game.slug === slug) ?? []),
+      })),
       hottest: games,
       mostPlayed: rankGames(games, "most-played").slice(0, 10),
       mostUpvoted: rankGames(games, "most-upvoted").slice(0, 10),

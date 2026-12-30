@@ -3,15 +3,20 @@ import { Link } from "react-router-dom";
 import {
   formatCompactNumber,
   getCategoryLabels,
+  MIN_PLAYS_SHOWN,
   type GameItem,
 } from "../../shared/types";
 import { getCategoryColor } from "./CategoryIcon";
+import { ControlsNote } from "./ControlsNote";
 import { CreatorAvatar } from "./CreatorAvatar";
 import { UpvoteButton } from "./UpvoteButton";
 
 interface GameCardProps {
   game: GameItem;
   rank?: number;
+  /** Stickers on the box. */
+  isNew?: boolean;
+  isPick?: boolean;
   onUpvoteChange?: (slug: string, upvoted: boolean, upvoteCount: number) => void;
 }
 
@@ -19,6 +24,8 @@ interface GameCardProps {
 export const GameCard: React.FC<GameCardProps> = ({
   game,
   rank,
+  isNew = false,
+  isPick = false,
   onUpvoteChange,
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -88,10 +95,24 @@ export const GameCard: React.FC<GameCardProps> = ({
                 }`}
               />
             )}
-            {game.playCount > 0 && (
+            {(isNew || isPick) && (
+              <span className="absolute right-2 top-2 flex flex-col items-end gap-1.5 text-[13px] font-bold leading-none">
+                {isPick && (
+                  <span className="-rotate-3 bg-sun px-2 py-1 shadow-[2px_2px_0_#150527]">
+                    Staff pick
+                  </span>
+                )}
+                {isNew && (
+                  <span className="rotate-3 bg-peach px-2 py-1 shadow-[2px_2px_0_#150527]">
+                    NEW
+                  </span>
+                )}
+              </span>
+            )}
+            {game.playCount >= MIN_PLAYS_SHOWN && (
               <span className={`absolute bottom-3 left-0 px-3 py-0.5 font-semibold ${color}`}>
                 {formatCompactNumber(game.playCount)}{" "}
-                {game.playCount === 1 ? "play" : "plays"}
+                plays
               </span>
             )}
           </span>
@@ -100,7 +121,9 @@ export const GameCard: React.FC<GameCardProps> = ({
 
       <div aria-hidden="true" className="shelf-edge" />
 
-      <div className="flex items-center justify-between gap-2 pt-2">
+      <ControlsNote game={game} className="pt-2 text-sm" />
+
+      <div className="flex items-center justify-between gap-2 pt-1">
         <Link
           to={`/creators/${game.creator.handle}`}
           className="flex min-w-0 flex-col gap-1 py-1 hover:text-sun sm:flex-row sm:items-center sm:gap-2 sm:py-2"

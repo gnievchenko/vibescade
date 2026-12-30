@@ -152,6 +152,51 @@
     color: var(--color-night);
   }
 
+  /* One row of filters that scrolls sideways when it does not fit */
+  .chip-rail {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: -1.25rem;
+    padding: 4px 1.25rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .chip-rail .chip {
+    flex-shrink: 0;
+  }
+
+  /* A mouse cannot easily scroll a row sideways, so wide screens show every filter */
+  @media (width >= 64rem) {
+    .chip-rail {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-rail .chip {
+      gap: 0.35rem;
+      padding: 0 0.5rem;
+      font-size: 15px;
+    }
+
+    .chip-rail svg {
+      width: 1rem;
+      height: 1rem;
+    }
+  }
+
+  /* Small boxes: a row that scrolls on phones and fills the shelf on wide screens.
+     The padding leaves room for a box to lift. */
+  .mini-shelf {
+    display: flex;
+    gap: 14px;
+    margin-top: -14px;
+    padding-top: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
   /* The shelf the VHS boxes stand on */
   .shelf-edge {
     height: 14px;

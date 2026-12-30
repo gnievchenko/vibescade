@@ -1,11 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import { formatCompactNumber, type GameItem } from "../../shared/types";
+import type { GameItem } from "../../shared/types";
+import { ControlsNote } from "./ControlsNote";
 import { Logo } from "./Logo";
 import { PlayLink } from "./PlayLink";
 import { SunsetScene } from "./SunsetScene";
-import { UpvoteButton } from "./UpvoteButton";
 
 /** How long a game stays up when its clip is missing or will not play. */
 const STALLED_MS = 8000;
@@ -13,15 +13,26 @@ const STALLED_MS = 8000;
 const prefersReducedMotion = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** The banner at the top of the homepage, with the hand-picked games in a carousel. */
+/** The banner at the top of the homepage: the logo, and the hand-picked games in a carousel. */
 export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
   <section className="relative overflow-hidden bg-dusk">
     <SunsetScene className="absolute inset-0 h-full w-full" />
 
-    <div className="relative mx-auto max-w-[1000px] px-5 pb-14 pt-6 sm:pt-8">
-      <h1>
-        <Logo tagline="play in your browser" className="mx-auto block w-full max-w-[900px]" />
-      </h1>
+    <div className="relative mx-auto grid max-w-[1280px] items-center gap-x-12 gap-y-4 px-5 pb-6 pt-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:py-5">
+      <div className="text-center">
+        <h1>
+          <Logo
+            tagline="play in your browser"
+            className="mx-auto block w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[600px]"
+          />
+        </h1>
+        <p className="mx-auto mt-3 w-fit bg-ink/80 px-3 py-1 text-[15px] font-semibold sm:text-lg lg:mt-8 lg:px-4 lg:py-2 lg:text-xl">
+          The arcade of AI-made games
+          <span className="hidden font-normal text-blush lg:block lg:text-base">
+            Handpicked indie games, ready to play.
+          </span>
+        </p>
+      </div>
 
       {games.length > 0 && <Carousel games={games} />}
     </div>
@@ -79,13 +90,13 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
       role="region"
       aria-roledescription="carousel"
       aria-label="Our picks"
-      className="mt-9 sm:mt-12"
+      className="mx-auto w-full min-w-0 max-w-[600px] bg-ink shadow-[8px_8px_0_#15052788]"
       onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
     >
       <div
         ref={track}
-        className="flex snap-x snap-mandatory overflow-x-auto bg-ink shadow-[12px_14px_0_#15052788] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onScroll={(e) => {
           const el = e.currentTarget;
           const nearest = Math.round(el.scrollLeft / el.clientWidth);
@@ -115,12 +126,13 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
       </div>
 
       {many && (
-        <div className="mt-8 flex items-center justify-center gap-3">
+        <div className="flex items-center gap-1 px-2 pb-2 sm:px-3">
+          <span className="mr-auto pl-1 font-semibold text-blush sm:pl-2">Staff picks</span>
           <button
             type="button"
             onClick={() => goTo(target.current - 1)}
             aria-label="Previous game"
-            className="btn btn-sun w-12 px-0"
+            className={ARROW}
           >
             <ChevronLeft aria-hidden="true" className="h-6 w-6" strokeWidth={3} />
           </button>
@@ -135,10 +147,8 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
                 className="group flex h-11 items-center px-1.5"
               >
                 <span
-                  className={`block h-3.5 border-2 border-ink transition-[width] motion-reduce:transition-none ${
-                    index === active
-                      ? "w-10 bg-sun"
-                      : "w-5 bg-paper group-hover:bg-aqua"
+                  className={`block h-2.5 transition-[width] motion-reduce:transition-none ${
+                    index === active ? "w-8 bg-sun" : "w-4 bg-lilac group-hover:bg-aqua"
                   }`}
                 />
               </button>
@@ -148,7 +158,7 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
             type="button"
             onClick={() => goTo(target.current + 1)}
             aria-label="Next game"
-            className="btn btn-sun w-12 px-0"
+            className={ARROW}
           >
             <ChevronRight aria-hidden="true" className="h-6 w-6" strokeWidth={3} />
           </button>
@@ -156,7 +166,7 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
             type="button"
             onClick={() => setPlaying(!playing)}
             aria-label={playing ? "Stop changing games" : "Change games automatically"}
-            className="btn btn-dark w-12 px-0"
+            className={ARROW}
           >
             {playing ? (
               <Pause aria-hidden="true" className="h-5 w-5" />
@@ -170,6 +180,8 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
   );
 };
 
+const ARROW = "flex h-11 w-11 items-center justify-center hover:text-sun";
+
 const Slide: React.FC<{
   game: GameItem;
   active: boolean;
@@ -182,12 +194,12 @@ const Slide: React.FC<{
     aria-roledescription="slide"
     aria-label={label}
     inert={!active}
-    className="flex w-full shrink-0 snap-start snap-always flex-col md:flex-row"
+    className="flex w-full shrink-0 snap-start snap-always flex-col"
   >
     <Link
       to={`/games/${game.slug}`}
       aria-label={`About ${game.title}`}
-      className="block aspect-video min-w-0 p-2.5 md:w-[56%]"
+      className="relative mx-2.5 mt-2.5 block aspect-[2/1] sm:aspect-[2.2/1]"
     >
       {/* Only the game on show loads and plays its clip */}
       {game.videoUrl && active ? (
@@ -199,43 +211,36 @@ const Slide: React.FC<{
           playsInline
           onTimeUpdate={onClipProgress}
           onEnded={(e) => onClipEnd(e.currentTarget)}
-          className="h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       ) : (
         <img
           src={game.thumbnailUrl}
           alt=""
-          className="h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       )}
     </Link>
 
-    <div className="flex min-w-0 flex-1 flex-col px-6 pb-7 pt-5">
-      <h2 className="heading text-[clamp(32px,4vw,42px)] text-sun">
-        <Link to={`/games/${game.slug}`}>{game.title}</Link>
-      </h2>
-      <p className="mt-2 text-[17px]">{game.tagline}</p>
-      <p className="mt-2 text-blush">
-        One of our picks, by{" "}
-        <Link
-          to={`/creators/${game.creator.handle}`}
-          className="font-semibold underline underline-offset-4 hover:text-sun"
-        >
-          {game.creator.displayName}
-        </Link>
-        .
-        {game.playCount > 0 &&
-          ` ${formatCompactNumber(game.playCount)} ${game.playCount === 1 ? "play" : "plays"}.`}
-      </p>
-      <div className="mt-auto flex flex-wrap gap-4 pt-5">
-        <PlayLink
-          game={game}
-          className="btn btn-hot min-h-[50px] px-7 text-[22px]"
-        >
-          Play now
-        </PlayLink>
-        <UpvoteButton game={game} className="min-h-[50px] px-5" />
+    <div className="flex min-w-0 flex-1 items-center gap-4 px-4 pt-3 sm:px-5">
+      <div className="min-w-0 flex-1">
+        <h2 className="heading truncate pr-1 text-[26px] leading-tight text-sun sm:text-[32px]">
+          <Link to={`/games/${game.slug}`}>{game.title}</Link>
+        </h2>
+        <p className="truncate text-blush">
+          by{" "}
+          <Link
+            to={`/creators/${game.creator.handle}`}
+            className="font-semibold underline underline-offset-4 hover:text-sun"
+          >
+            {game.creator.displayName}
+          </Link>
+        </p>
+        <ControlsNote game={game} className="mt-0.5 text-sm" />
       </div>
+      <PlayLink game={game} className="btn btn-hot min-h-[50px] shrink-0 px-5 text-xl">
+        Play now
+      </PlayLink>
     </div>
   </div>
 );

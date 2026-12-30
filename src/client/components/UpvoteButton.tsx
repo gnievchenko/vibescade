@@ -8,7 +8,9 @@ export const UpvoteButton: React.FC<{
   game: GameItem;
   onUpvoteChange?: (slug: string, upvoted: boolean, upvoteCount: number) => void;
   className?: string;
-}> = ({ game, onUpvoteChange, className = "" }) => {
+  /** Spells out "Upvote" next to the arrow. */
+  labelled?: boolean;
+}> = ({ game, onUpvoteChange, className = "", labelled = false }) => {
   const [upvoted, setUpvoted] = useState(Boolean(game.upvotedByMe));
   const [upvoteCount, setUpvoteCount] = useState(game.upvoteCount);
   const [voting, setVoting] = useState(false);
@@ -42,13 +44,14 @@ export const UpvoteButton: React.FC<{
       type="button"
       onClick={handleUpvote}
       aria-pressed={upvoted}
-      aria-label={`Upvote ${game.title}, ${upvoteCount} upvotes`}
+      aria-label={`Upvote ${game.title}${upvoteCount > 0 ? `, ${upvoteCount} ${upvoteCount === 1 ? "upvote" : "upvotes"}` : ""}`}
       className={`btn shrink-0 gap-1 px-3 ${
         upvoted ? "btn-hot" : "btn-dark"
       } ${className}`}
     >
       <ArrowUp aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
-      {formatCompactNumber(upvoteCount)}
+      {labelled && "Upvote"}
+      {upvoteCount > 0 && formatCompactNumber(upvoteCount)}
     </button>
   );
 };

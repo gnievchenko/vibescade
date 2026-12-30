@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { LayoutGrid, X } from "lucide-react";
+import { LayoutGrid, Smartphone, Sparkles, X } from "lucide-react";
 import {
   GAME_CATEGORIES,
   getCategoryMeta,
   getGameCategories,
+  playsOnPhone,
   type GameItem,
   type HomePayload,
 } from "../../shared/types";
@@ -14,11 +15,23 @@ import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { HeroCarousel } from "../components/HeroCarousel";
 import { RankingsPanel } from "../components/RankingsPanel";
-import { TapeCard } from "../components/TapeCard";
+import { MiniBox } from "../components/MiniBox";
+
+/** Filters that are not categories. The full site has no data for them yet. */
+const EXTRA_FILTERS = [
+  { id: "phone", label: "Mobile-friendly", Icon: Smartphone },
+  { id: "new", label: "Just in", Icon: Sparkles },
+] as const;
+
+const NEW_FOR_MS = 14 * 24 * 3_600_000;
 
 export const HomePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get("category") || "";
+  const activeExtra = IS_DEMO
+    ? EXTRA_FILTERS.find((item) => item.id === searchParams.get("show"))
+    : undefined;
+  const filtered = Boolean(activeCategory || activeExtra);
   const activeQuery = searchParams.get("q") || "";
   const activeSort =
     (searchParams.get("sort") as "hottest" | "most-played" | "newest") ||
@@ -111,26 +124,65 @@ export const HomePage: React.FC = () => {
     if (!homeData || homeShown.current) return;
     homeShown.current = true;
     const shelf = shelfRef.current;
-    if (activeCategory && shelf && shelf.getBoundingClientRect().top > 0) {
+    if (filtered && shelf && shelf.getBoundingClientRect().top > 0) {
       shelf.scrollIntoView();
     }
-  }, [activeCategory, activeQuery, homeData]);
+  }, [filtered, activeQuery, homeData]);
 
-  const shelfGames = !activeCategory
-    ? homeData?.hottest
-    : (categoryGames ??
-      homeData?.hottest.filter((game) =>
-        getGameCategories(game).some((id) => id === activeCategory),
-      ));
+  const shelfGames =
+    activeExtra?.id === "phone"
+      ? homeData?.hottest.filter(playsOnPhone)
+      : activeExtra?.id === "new"
+        ? homeData?.newest
+        : !activeCategory
+          ? homeData?.hottest
+          : (categoryGames ??
+            homeData?.hottest.filter((game) =>
+              getGameCategories(game).some((id) => id === activeCategory),
+            ));
+  const shelfTitle = activeExtra
+    ? activeExtra.id === "phone"
+      ? "Plays on your phone"
+      : "Just in"
+    : activeCategory
+      ? `${getCategoryMeta(activeCategory).label} games`
+      : IS_DEMO
+        ? "On the shelves"
+        : "Hottest games";
+
+  // Only the latest few, so the sticker still says something when many arrive at once
+  const newSlugs = new Set(
+    homeData?.newest
+      .filter((game) => Date.now() - (game.publishedAt ?? game.createdAt) < NEW_FOR_MS)
+      .slice(0, 4)
+      .map((game) => game.slug),
+  );
+
+  // The static site knows every game, so it can leave out categories with nothing in them
+  const categories = GAME_CATEGORIES.filter(
+    (cat) =>
+      !IS_DEMO ||
+      !homeData ||
+      cat.id === activeCategory ||
+      homeData.hottest.some((game) => getGameCategories(game).includes(cat.id)),
+  );
   const shelfLoading = !IS_DEMO && Boolean(activeCategory) && !categoryGames && !error;
 
   const selectCategory = (catId: string) => {
     const next = new URLSearchParams(searchParams);
+    next.delete("show");
     if (catId) {
       next.set("category", catId);
     } else {
       next.delete("category");
     }
+    setSearchParams(next);
+  };
+
+  const selectExtra = (id: string) => {
+    const next = new URLSearchParams(searchParams);
+    next.delete("category");
+    next.set("show", id);
     setSearchParams(next);
   };
 
@@ -145,17 +197,31 @@ export const HomePage: React.FC = () => {
   };
 
   const categoryRail = (
-    <div className="flex flex-wrap gap-2">
+    <div className="chip-rail">
       <button
         type="button"
         onClick={() => selectCategory("")}
-        aria-pressed={!activeCategory}
-        className={`chip ${!activeCategory ? "chip-on" : ""}`}
+        aria-pressed={!filtered}
+        className={`chip ${!filtered ? "chip-on" : ""}`}
       >
         <LayoutGrid aria-hidden="true" className="h-5 w-5" />
         All games
       </button>
-      {GAME_CATEGORIES.map((cat) => (
+      {IS_DEMO &&
+        !activeQuery &&
+        EXTRA_FILTERS.map(({ id, label, Icon }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => selectExtra(id)}
+            aria-pressed={activeExtra?.id === id}
+            className={`chip ${activeExtra?.id === id ? "chip-on" : ""}`}
+          >
+            <Icon aria-hidden="true" className="h-5 w-5" />
+            {label}
+          </button>
+        ))}
+      {categories.map((cat) => (
         <button
           key={cat.id}
           type="button"
@@ -266,48 +332,17 @@ export const HomePage: React.FC = () => {
     <>
       <HeroCarousel games={homeData?.curated ?? []} />
 
-      {homeData && homeData.newest.length > 0 && (
-        <section className="bg-peach">
-          <div
-            className={`mx-auto grid max-w-[1280px] gap-10 px-5 pb-12 pt-11 ${
-              HAS_SCORES ? "lg:grid-cols-[minmax(0,1fr)_400px]" : ""
-            }`}
-          >
-            <div className="text-night">
-              <h2 className="heading mb-6 text-[clamp(36px,4vw,50px)]">Fresh drops</h2>
-              <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))] max-xl:[&>*:nth-child(n+5)]:hidden">
-                {homeData.newest.slice(0, 6).map((game) => (
-                  <TapeCard key={game.id} game={game} />
-                ))}
-              </div>
-            </div>
-            {HAS_SCORES && (
-              <RankingsPanel
-                mostPlayed={homeData.mostPlayed}
-                mostUpvoted={homeData.mostUpvoted}
-              />
-            )}
-          </div>
-        </section>
-      )}
-
       <section
         ref={shelfRef}
-        className="mx-auto max-w-[1280px] px-5 pb-6 pt-10 sm:scroll-mt-14"
+        className="mx-auto max-w-[1280px] scroll-mt-14 px-5 pb-4 pt-4 md:scroll-mt-16"
       >
         {categoryRail}
         {errorBanner}
-        <div className="mb-6 mt-8 flex flex-wrap items-end justify-between gap-3">
+        <div className="mb-3 mt-4 flex flex-wrap items-end justify-between gap-3 sm:mb-4">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-            <h2 className="heading text-[clamp(36px,4vw,50px)]">
-              {activeCategory
-                ? `${getCategoryMeta(activeCategory).label} games`
-                : IS_DEMO
-                  ? "On the shelves"
-                  : "Hottest games"}
-            </h2>
+            <h2 className="heading text-[clamp(28px,3vw,38px)]">{shelfTitle}</h2>
             <span role="status" className="text-lilac">
-              {activeCategory && shelfGames && !shelfLoading
+              {filtered && shelfGames && !shelfLoading
                 ? `${shelfGames.length} ${shelfGames.length === 1 ? "game" : "games"}`
                 : ""}
             </span>
@@ -334,6 +369,8 @@ export const HomePage: React.FC = () => {
                   key={game.id}
                   game={game}
                   rank={IS_DEMO || activeCategory ? undefined : i + 1}
+                  isNew={newSlugs.has(game.slug)}
+                  isPick={game.isFeatured}
                 />
               ))}
             </div>
@@ -365,26 +402,47 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      <section className="bg-hot text-night">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-6 px-5 py-11">
-          <div className="max-w-[640px]">
-            <h2 className="heading text-[clamp(34px,4vw,48px)]">
-              Vibecoded a game?
-            </h2>
-            <p className="mt-2 text-[19px] font-medium">
+      {!filtered && Boolean(homeData?.collections?.length) && (
+        <section className="mx-auto grid max-w-[1280px] gap-x-16 gap-y-8 px-5 pb-14 pt-4 lg:grid-cols-[calc((100%-148px)*3/8+28px)_minmax(0,1fr)]">
+          {homeData?.collections?.map(({ title, games }) => (
+            <div key={title} className="min-w-0">
+              <h2 className="heading mb-4 text-[clamp(26px,2.6vw,34px)]">{title}</h2>
+              <div className="mini-shelf">
+                {games.map((game) => (
+                  <MiniBox key={game.id} game={game} />
+                ))}
+              </div>
+              <div aria-hidden="true" className="shelf-edge" />
+            </div>
+          ))}
+        </section>
+      )}
+
+      <section className="bg-dusk">
+        <div
+          className={`mx-auto grid max-w-[1280px] items-center gap-x-16 gap-y-10 px-5 py-11 ${
+            HAS_SCORES ? "lg:grid-cols-2" : ""
+          }`}
+        >
+          {HAS_SCORES && homeData && (
+            <RankingsPanel
+              mostPlayed={homeData.mostPlayed}
+              mostUpvoted={homeData.mostUpvoted}
+            />
+          )}
+          <div>
+            <h2 className="heading text-[clamp(34px,4vw,48px)]">Vibecoded a game?</h2>
+            <p className="mt-2 text-[19px]">
               {!TAKES_SUBMISSIONS
                 ? "Submissions open soon. We are starting with a hand-picked shelf."
                 : IS_DEMO
                   ? "Send us the link and a gameplay video. No account needed."
                   : "Send your link, a thumbnail and a short clip. No account needed, reviewed daily."}
             </p>
+            <Link to="/submit" className="btn btn-hot mt-6 px-8 text-[22px]">
+              Submit
+            </Link>
           </div>
-          <Link
-            to="/submit"
-            className="btn btn-sun px-8 text-[22px]"
-          >
-            Submit
-          </Link>
         </div>
       </section>
     </>
