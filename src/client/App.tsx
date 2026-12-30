@@ -1,17 +1,24 @@
 import React from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
+import { ScrollToTop } from "./components/ScrollToTop";
+import { IS_DEMO } from "./lib/demoMode";
 import { AdminPage } from "./pages/AdminPage";
 import { CreatorProfilePage } from "./pages/CreatorProfilePage";
 import { CreatorsPage } from "./pages/CreatorsPage";
+import { DemoPlayPage } from "./pages/DemoPlayPage";
 import { GameDetailPage } from "./pages/GameDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { RankingsPage } from "./pages/RankingsPage";
 import { SubmitPage } from "./pages/SubmitPage";
 
+// Static hosts cannot rewrite deep links, so the demo keeps its routes in the hash.
+const Router = IS_DEMO ? HashRouter : BrowserRouter;
+
 export const App: React.FC = () => {
   return (
-    <BrowserRouter>
+    <Router>
+      <ScrollToTop />
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -20,10 +27,14 @@ export const App: React.FC = () => {
           <Route path="/creators/:handle" element={<CreatorProfilePage />} />
           <Route path="/games/:slug" element={<GameDetailPage />} />
           <Route path="/submit" element={<SubmitPage />} />
-          <Route path="/admin" element={<AdminPage />} />
+          {IS_DEMO ? (
+            <Route path="/play/:slug" element={<DemoPlayPage />} />
+          ) : (
+            <Route path="/admin" element={<AdminPage />} />
+          )}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Layout>
-    </BrowserRouter>
+    </Router>
   );
 };

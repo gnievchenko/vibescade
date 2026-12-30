@@ -1,55 +1,167 @@
 @import "tailwindcss";
 
+/* 1986 Video Store theme */
+@theme {
+  --color-night: #23093f;
+  --color-ink: #150527;
+  --color-panel: #3a1766;
+  --color-void: #0b0418;
+  --color-hot: #ff3d81;
+  --color-sun: #ffd23f;
+  --color-peach: #ff8f4d;
+  --color-aqua: #2ee6e6;
+  --color-paper: #fff7e6;
+  --color-lilac: #d3c2ec;
+  --color-blush: #ffb8d6;
+  --color-dusk: #5b1a8f;
+
+  --font-sans: "Kanit", "Trebuchet MS", system-ui, sans-serif;
+  --font-pixel: "Press Start 2P", ui-monospace, monospace;
+  --font-script: "Mr Dafoe", cursive;
+}
+
 @layer base {
   :root {
     color-scheme: dark;
-    --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
-    --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   }
 
   body {
+    background-color: var(--color-night);
+    color: #fff;
     font-family: var(--font-sans);
-    background-color: #090b11;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(34, 211, 238, 0.12), transparent 65%),
-      radial-gradient(ellipse 55% 40% at 90% 10%, rgba(168, 85, 247, 0.1), transparent 60%);
     min-height: 100vh;
+    overflow-x: clip;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display);
+  button:not(:disabled),
+  select {
+    cursor: pointer;
   }
-}
 
-/* Custom sleek scrollbars for horizontal arcade rails */
-.arcade-scroll::-webkit-scrollbar {
-  height: 6px;
-  width: 6px;
-}
-
-.arcade-scroll::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 9999px;
-}
-
-.arcade-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 9999px;
-}
-
-.arcade-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.5);
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 0 0 rgba(251, 146, 60, 0.35);
-  }
-  50% {
-    box-shadow: 0 0 18px 2px rgba(251, 146, 60, 0.55);
+  :focus-visible {
+    outline: 3px solid var(--color-aqua);
+    outline-offset: 3px;
   }
 }
 
-.hot-pulse {
-  animation: pulse-glow 2.6s ease-in-out infinite;
+@layer components {
+  .heading {
+    font-weight: 800;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  /* Slanted call-to-action buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.4rem 1.25rem;
+    font-weight: 700;
+    font-style: italic;
+    transform: skewX(-10deg);
+    transition: filter 0.15s;
+  }
+
+  .btn:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+
+  .btn:disabled {
+    opacity: 0.5;
+  }
+
+  .btn-hot {
+    background: var(--color-hot);
+    color: var(--color-night);
+  }
+
+  .btn-sun {
+    background: var(--color-sun);
+    color: var(--color-night);
+  }
+
+  .btn-dark {
+    background: var(--color-panel);
+    color: #fff;
+  }
+
+  .panel {
+    background: var(--color-ink);
+    box-shadow: 8px 8px 0 #0b041899;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 44px;
+    border: 2px solid #8d63bd;
+    background: var(--color-night);
+    color: #fff;
+    padding: 0.5rem 0.85rem;
+    font-size: 1rem;
+  }
+
+  .field::placeholder {
+    color: #b9a3d6;
+    opacity: 1;
+  }
+
+  .field:focus {
+    border-color: var(--color-aqua);
+    outline: none;
+  }
+
+  .label {
+    display: block;
+    font-weight: 600;
+    color: var(--color-blush);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    border: 2px solid #b98be0;
+    padding: 0 0.7rem;
+    font-weight: 600;
+  }
+
+  .chip:hover {
+    border-color: var(--color-sun);
+    color: var(--color-sun);
+  }
+
+  .chip-on,
+  .chip-on:hover {
+    border-color: var(--color-sun);
+    background: var(--color-sun);
+    color: var(--color-night);
+  }
+
+  /* The shelf the VHS boxes stand on */
+  .shelf-edge {
+    height: 14px;
+    margin-inline: -11px;
+    background: var(--color-hot);
+    border-bottom: 5px solid #a01b58;
+  }
+
+  .shelf-grid {
+    display: grid;
+    gap: 0 22px;
+    grid-template-columns: repeat(auto-fill, minmax(min(46%, 214px), 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vhs {
+    transition: transform 0.25s;
+  }
+
+  .vhs:hover {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
 }
