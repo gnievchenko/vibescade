@@ -88,6 +88,21 @@
     color: #fff;
   }
 
+  /* Straight button with a hard drop shadow, for submitting games */
+  .btn-block {
+    font-style: normal;
+    transform: none;
+    box-shadow: 4px 4px 0 var(--color-ink);
+    transition:
+      transform 0.1s,
+      box-shadow 0.1s;
+  }
+
+  .btn-block:active:not(:disabled) {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--color-ink);
+  }
+
   .panel {
     background: var(--color-ink);
     box-shadow: 8px 8px 0 #0b041899;

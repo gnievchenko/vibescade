@@ -187,7 +187,7 @@ export const HomePage: React.FC = () => {
               <button type="button" onClick={clearFilters} className="btn btn-dark">
                 Back to all games
               </button>
-              <Link to="/submit" className="btn btn-hot">
+              <Link to="/submit" className="btn btn-block btn-sun">
                 Submit a game
               </Link>
             </div>
@@ -289,7 +289,7 @@ export const HomePage: React.FC = () => {
           </div>
           <Link
             to="/submit"
-            className="btn bg-night px-8 text-[22px] text-white"
+            className="btn btn-block btn-sun px-8 text-[22px]"
           >
             Submit a game
           </Link>
