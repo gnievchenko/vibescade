@@ -82,7 +82,7 @@ export const demoApi: Api = {
     const topCreators = buildCreators(games);
     return {
       spotlight: games[0] ?? null,
-      hottest: games.slice(0, 12),
+      hottest: games,
       mostPlayed: [],
       newest: [...games].sort(byNewest).slice(0, 8),
       topCreators,
