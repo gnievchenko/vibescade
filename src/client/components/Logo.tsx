@@ -43,10 +43,10 @@ export const Logo: React.FC<{ tagline?: string; className?: string }> = ({
       {tagline && (
         <text
           x="960"
-          y="210"
+          y="203"
           textAnchor="end"
           fontFamily="'Mr Dafoe', cursive"
-          fontSize="76"
+          fontSize="73"
           fill="#ffe14d"
           stroke="#23093f"
           strokeWidth="12"
