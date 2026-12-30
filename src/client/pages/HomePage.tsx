@@ -12,7 +12,7 @@ import { api } from "../lib/api";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { HeroSpotlight } from "../components/HeroSpotlight";
-import { PixelTable } from "../components/PixelTable";
+import { RankingsPanel } from "../components/RankingsPanel";
 import { TapeCard } from "../components/TapeCard";
 
 export const HomePage: React.FC = () => {
@@ -212,6 +212,31 @@ export const HomePage: React.FC = () => {
     <>
       <HeroSpotlight game={homeData?.spotlight ?? null} />
 
+      {homeData && homeData.newest.length > 0 && (
+        <section className="bg-peach">
+          <div
+            className={`mx-auto grid max-w-[1280px] gap-10 px-5 pb-12 pt-11 ${
+              HAS_SCORES ? "lg:grid-cols-[minmax(0,1fr)_400px]" : ""
+            }`}
+          >
+            <div className="text-night">
+              <h2 className="heading mb-6 text-[clamp(36px,4vw,50px)]">Fresh drops</h2>
+              <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))] max-xl:[&>*:nth-child(n+5)]:hidden">
+                {homeData.newest.slice(0, 6).map((game) => (
+                  <TapeCard key={game.id} game={game} />
+                ))}
+              </div>
+            </div>
+            {HAS_SCORES && (
+              <RankingsPanel
+                mostPlayed={homeData.mostPlayed}
+                mostUpvoted={homeData.mostUpvoted}
+              />
+            )}
+          </div>
+        </section>
+      )}
+
       <section className="mx-auto max-w-[1280px] px-5 pb-6 pt-10">
         {categoryRail}
         {errorBanner}
@@ -238,53 +263,6 @@ export const HomePage: React.FC = () => {
           loading && <ShelfSkeleton />
         )}
       </section>
-
-      {homeData && homeData.newest.length > 0 && (
-        <section className="bg-peach text-night">
-          <div className="mx-auto max-w-[1280px] px-5 pb-12 pt-11">
-            <h2 className="heading mb-6 text-[clamp(36px,4vw,50px)]">Fresh drops</h2>
-            <div className="grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))]">
-              {homeData.newest.slice(0, 6).map((game) => (
-                <TapeCard key={game.id} game={game} />
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {homeData && HAS_SCORES && (
-        <section className="bg-void px-5 py-14">
-          <h2 className="heading text-center text-[clamp(36px,4vw,50px)]">
-            Game rankings
-          </h2>
-          <div className="mx-auto mt-10 grid max-w-[1240px] gap-14 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
-            <PixelTable
-              title="Most played"
-              titleClass="text-[#ff5f9a]"
-              moreTo="/rankings?tab=most-played"
-              unit="plays"
-              rows={homeData.mostPlayed.slice(0, 8).map((game) => ({
-                key: game.id,
-                to: `/games/${game.slug}`,
-                name: game.title,
-                score: game.playCount,
-              }))}
-            />
-            <PixelTable
-              title="Most upvoted"
-              titleClass="text-aqua"
-              moreTo="/rankings?tab=most-upvoted"
-              unit="upvotes"
-              rows={homeData.mostUpvoted.slice(0, 8).map((game) => ({
-                key: game.id,
-                to: `/games/${game.slug}`,
-                name: game.title,
-                score: game.upvoteCount,
-              }))}
-            />
-          </div>
-        </section>
-      )}
 
       <section className="bg-hot text-night">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-6 px-5 py-11">
