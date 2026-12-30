@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { LayoutGrid, X } from "lucide-react";
 import {
   GAME_CATEGORIES,
   getCategoryMeta,
+  getGameCategories,
   type GameItem,
   type HomePayload,
 } from "../../shared/types";
@@ -23,54 +24,105 @@ export const HomePage: React.FC = () => {
     (searchParams.get("sort") as "hottest" | "most-played" | "newest") ||
     "hottest";
 
-  const isFiltered = Boolean(activeCategory || activeQuery);
-
   const [homeData, setHomeData] = useState<HomePayload | null>(null);
-  const [filteredGames, setFilteredGames] = useState<GameItem[]>([]);
+  const [searchResults, setSearchResults] = useState<GameItem[]>([]);
+  const [categoryGames, setCategoryGames] = useState<GameItem[] | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const shelfRef = useRef<HTMLElement>(null);
+  const homeShown = useRef(false);
 
+  // A search gets its own results page
   useEffect(() => {
+    if (!activeQuery) return;
     let cancelled = false;
     setLoading(true);
     setError("");
-
-    if (isFiltered) {
-      api
-        .getGames({
-          category: activeCategory || undefined,
-          q: activeQuery || undefined,
-          sort: activeSort,
-        })
-        .then((res) => {
-          if (!cancelled) setFilteredGames(res.games);
-        })
-        .catch((err) => {
-          if (!cancelled)
-            setError(err instanceof Error ? err.message : "Failed to load games");
-        })
-        .finally(() => {
-          if (!cancelled) setLoading(false);
-        });
-    } else {
-      api
-        .getHome()
-        .then((res) => {
-          if (!cancelled) setHomeData(res);
-        })
-        .catch((err) => {
-          if (!cancelled)
-            setError(err instanceof Error ? err.message : "Failed to load arcade");
-        })
-        .finally(() => {
-          if (!cancelled) setLoading(false);
-        });
-    }
-
+    api
+      .getGames({
+        category: activeCategory || undefined,
+        q: activeQuery,
+        sort: activeSort,
+      })
+      .then((res) => {
+        if (!cancelled) setSearchResults(res.games);
+      })
+      .catch((err) => {
+        if (!cancelled)
+          setError(err instanceof Error ? err.message : "Failed to load games");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
     return () => {
       cancelled = true;
     };
-  }, [activeCategory, activeQuery, activeSort, isFiltered]);
+  }, [activeCategory, activeQuery, activeSort]);
+
+  useEffect(() => {
+    if (activeQuery) return;
+    let cancelled = false;
+    setLoading(true);
+    setError("");
+    api
+      .getHome()
+      .then((res) => {
+        if (!cancelled) setHomeData(res);
+      })
+      .catch((err) => {
+        if (!cancelled)
+          setError(err instanceof Error ? err.message : "Failed to load arcade");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeQuery]);
+
+  // A category filters the homepage shelf in place. The static site already has
+  // every game; the full site's homepage only has the hottest, so it asks for the rest.
+  useEffect(() => {
+    setCategoryGames(null);
+    if (IS_DEMO || activeQuery || !activeCategory) return;
+    let cancelled = false;
+    setError("");
+    api
+      .getGames({ category: activeCategory, sort: activeSort })
+      .then((res) => {
+        if (!cancelled) setCategoryGames(res.games);
+      })
+      .catch((err) => {
+        if (!cancelled)
+          setError(err instanceof Error ? err.message : "Failed to load games");
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [activeCategory, activeQuery, activeSort]);
+
+  // Opening a category from another page lands on the shelf, not on the hero above it
+  useEffect(() => {
+    if (activeQuery) {
+      homeShown.current = false;
+      return;
+    }
+    if (!homeData || homeShown.current) return;
+    homeShown.current = true;
+    const shelf = shelfRef.current;
+    if (activeCategory && shelf && shelf.getBoundingClientRect().top > 0) {
+      shelf.scrollIntoView();
+    }
+  }, [activeCategory, activeQuery, homeData]);
+
+  const shelfGames = !activeCategory
+    ? homeData?.hottest
+    : (categoryGames ??
+      homeData?.hottest.filter((game) =>
+        getGameCategories(game).some((id) => id === activeCategory),
+      ));
+  const shelfLoading = !IS_DEMO && Boolean(activeCategory) && !categoryGames && !error;
 
   const selectCategory = (catId: string) => {
     const next = new URLSearchParams(searchParams);
@@ -118,13 +170,33 @@ export const HomePage: React.FC = () => {
     </div>
   );
 
+  const sortRail = !IS_DEMO && (
+    <div className="flex flex-wrap gap-2">
+      {[
+        { id: "hottest", label: "Hottest" },
+        { id: "most-played", label: "Most played" },
+        { id: "newest", label: "Newest" },
+      ].map((opt) => (
+        <button
+          key={opt.id}
+          type="button"
+          onClick={() => selectSort(opt.id)}
+          aria-pressed={activeSort === opt.id}
+          className={`chip ${activeSort === opt.id ? "chip-on" : ""}`}
+        >
+          {opt.label}
+        </button>
+      ))}
+    </div>
+  );
+
   const errorBanner = error && (
     <div role="alert" className="mt-6 bg-hot px-4 py-3 font-semibold text-night">
       {error}
     </div>
   );
 
-  if (isFiltered) {
+  if (activeQuery) {
     return (
       <div className="mx-auto max-w-[1280px] px-5 py-8">
         {categoryRail}
@@ -137,14 +209,12 @@ export const HomePage: React.FC = () => {
                 ? `${getCategoryMeta(activeCategory).label} games`
                 : "Search results"}
             </h1>
-            {activeQuery && (
-              <span className="bg-aqua px-3 py-1 font-semibold text-night">
-                “{activeQuery}”
-              </span>
-            )}
+            <span className="bg-aqua px-3 py-1 font-semibold text-night">
+              “{activeQuery}”
+            </span>
             {!loading && (
               <span className="text-lilac">
-                {filteredGames.length} {filteredGames.length === 1 ? "game" : "games"}
+                {searchResults.length} {searchResults.length === 1 ? "game" : "games"}
               </span>
             )}
             <button
@@ -157,28 +227,12 @@ export const HomePage: React.FC = () => {
             </button>
           </div>
 
-          <div className={IS_DEMO ? "hidden" : "flex flex-wrap gap-2"}>
-            {[
-              { id: "hottest", label: "Hottest" },
-              { id: "most-played", label: "Most played" },
-              { id: "newest", label: "Newest" },
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => selectSort(opt.id)}
-                aria-pressed={activeSort === opt.id}
-                className={`chip ${activeSort === opt.id ? "chip-on" : ""}`}
-              >
-                {opt.label}
-              </button>
-            ))}
-          </div>
+          {sortRail}
         </div>
 
         {loading ? (
           <ShelfSkeleton />
-        ) : filteredGames.length === 0 && !error ? (
+        ) : searchResults.length === 0 && !error ? (
           <div className="panel p-10 text-center">
             <p className="heading text-3xl text-sun">Nothing on this shelf</p>
             <p className="mt-3 text-lilac">
@@ -195,7 +249,7 @@ export const HomePage: React.FC = () => {
           </div>
         ) : (
           <div className="shelf-grid">
-            {filteredGames.map((game, index) => (
+            {searchResults.map((game, index) => (
               <GameCard
                 key={game.id}
                 game={game}
@@ -237,31 +291,78 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      <section className="mx-auto max-w-[1280px] px-5 pb-6 pt-10">
+      <section
+        ref={shelfRef}
+        className="mx-auto max-w-[1280px] px-5 pb-6 pt-10 sm:scroll-mt-14"
+      >
         {categoryRail}
         {errorBanner}
         <div className="mb-6 mt-8 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="heading text-[clamp(36px,4vw,50px)]">
-            {IS_DEMO ? "On the shelves" : "Hottest games"}
-          </h2>
-          {!IS_DEMO && (
-            <Link
-              to="/rankings?tab=hottest"
-              className="font-semibold underline underline-offset-4 hover:text-sun"
-            >
-              See the full chart
-            </Link>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+            <h2 className="heading text-[clamp(36px,4vw,50px)]">
+              {activeCategory
+                ? `${getCategoryMeta(activeCategory).label} games`
+                : IS_DEMO
+                  ? "On the shelves"
+                  : "Hottest games"}
+            </h2>
+            <span role="status" className="text-lilac">
+              {activeCategory && shelfGames && !shelfLoading
+                ? `${shelfGames.length} ${shelfGames.length === 1 ? "game" : "games"}`
+                : ""}
+            </span>
+          </div>
+          {activeCategory
+            ? sortRail
+            : !IS_DEMO && (
+                <Link
+                  to="/rankings?tab=hottest"
+                  className="font-semibold underline underline-offset-4 hover:text-sun"
+                >
+                  See the full chart
+                </Link>
+              )}
+        </div>
+        {/* The minimum height keeps the page from jumping when a category has few games */}
+        <div className="min-h-[60vh]">
+          {!shelfGames ? (
+            loading && <ShelfSkeleton />
+          ) : shelfGames.length > 0 ? (
+            <div className="shelf-grid">
+              {shelfGames.map((game, i) => (
+                <GameCard
+                  key={game.id}
+                  game={game}
+                  rank={IS_DEMO || activeCategory ? undefined : i + 1}
+                />
+              ))}
+            </div>
+          ) : shelfLoading ? (
+            <ShelfSkeleton />
+          ) : (
+            activeCategory &&
+            !error && (
+              <div className="panel p-10 text-center">
+                <p className="heading text-3xl text-sun">Nothing on this shelf yet</p>
+                <p className="mt-3 text-lilac">
+                  Try another category, or submit your own game.
+                </p>
+                <div className="mt-6 flex flex-wrap justify-center gap-4">
+                  <button
+                    type="button"
+                    onClick={() => selectCategory("")}
+                    className="btn btn-dark"
+                  >
+                    Back to all games
+                  </button>
+                  <Link to="/submit" className="btn btn-sun">
+                    Submit a game
+                  </Link>
+                </div>
+              </div>
+            )
           )}
         </div>
-        {homeData ? (
-          <div className="shelf-grid">
-            {homeData.hottest.map((game, i) => (
-              <GameCard key={game.id} game={game} rank={IS_DEMO ? undefined : i + 1} />
-            ))}
-          </div>
-        ) : (
-          loading && <ShelfSkeleton />
-        )}
       </section>
 
       <section className="bg-hot text-night">
