@@ -45,7 +45,6 @@ type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt"> 
 
 /**
  * Games in the order catalog/games.json lists them, then approved submissions.
- * The first is the spotlight.
  */
 async function listGames(): Promise<ListedGame[]> {
   const submitted = await fetchSubmittedGames();
@@ -83,7 +82,7 @@ async function listGames(): Promise<ListedGame[]> {
 async function buildGames(): Promise<GameItem[]> {
   const [games, fetchedScores] = await Promise.all([listGames(), fetchScores()]);
   const scores: Record<string, GameScore> = fetchedScores ?? {};
-  return games.map((game, index) => {
+  return games.map((game) => {
     const { addedAt, creator } = game;
     const upvotedByMe = upvotes.has(game.slug);
     const score = scores[game.slug] ?? {
@@ -106,7 +105,7 @@ async function buildGames(): Promise<GameItem[]> {
       videoUrl: game.videoUrl,
       xVideoPostId: game.xVideoPostId,
       status: "published" as const,
-      isFeatured: index === 0,
+      isFeatured: catalog.curated.includes(game.slug),
       playCount: score.plays,
       upvoteCount: Math.max(score.upvotes, upvotedByMe ? 1 : 0),
       recentPlays: score.recentPlays,
@@ -155,7 +154,9 @@ export const demoApi: Api = {
     const games = await buildGames();
     const topCreators = buildCreators(games);
     return {
-      spotlight: games[0] ?? null,
+      curated: catalog.curated.flatMap(
+        (slug) => games.find((game) => game.slug === slug) ?? [],
+      ),
       hottest: games,
       mostPlayed: rankGames(games, "most-played").slice(0, 10),
       mostUpvoted: rankGames(games, "most-upvoted").slice(0, 10),

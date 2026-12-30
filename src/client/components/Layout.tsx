@@ -53,9 +53,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     navigate(qs ? `/?${qs}` : "/");
   };
 
-  // The unfiltered homepage shows the large logo in its hero instead.
-  const showLogo =
-    location.pathname !== "/" || Boolean(urlQ || params.get("category"));
+  // The homepage shows the large logo in its hero instead; search results have no hero.
+  const showLogo = location.pathname !== "/" || Boolean(urlQ);
 
   const navLinkClass = (path: string) => {
     const active =
