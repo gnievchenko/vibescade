@@ -7,6 +7,7 @@ import {
   type GameItem,
   type HomePayload,
 } from "../../shared/types";
+import { IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
@@ -156,7 +157,7 @@ export const HomePage: React.FC = () => {
             </button>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className={IS_DEMO ? "hidden" : "flex flex-wrap gap-2"}>
             {[
               { id: "hottest", label: "Hottest" },
               { id: "most-played", label: "Most played" },
@@ -198,7 +199,7 @@ export const HomePage: React.FC = () => {
               <GameCard
                 key={game.id}
                 game={game}
-                rank={index < 3 ? index + 1 : undefined}
+                rank={!IS_DEMO && index < 3 ? index + 1 : undefined}
               />
             ))}
           </div>
@@ -215,18 +216,22 @@ export const HomePage: React.FC = () => {
         {categoryRail}
         {errorBanner}
         <div className="mb-6 mt-8 flex flex-wrap items-end justify-between gap-3">
-          <h2 className="heading text-[clamp(36px,4vw,50px)]">Hottest games</h2>
-          <Link
-            to="/rankings?tab=hottest"
-            className="font-semibold underline underline-offset-4 hover:text-sun"
-          >
-            See the full chart
-          </Link>
+          <h2 className="heading text-[clamp(36px,4vw,50px)]">
+            {IS_DEMO ? "On the shelves" : "Hottest games"}
+          </h2>
+          {!IS_DEMO && (
+            <Link
+              to="/rankings?tab=hottest"
+              className="font-semibold underline underline-offset-4 hover:text-sun"
+            >
+              See the full chart
+            </Link>
+          )}
         </div>
         {homeData ? (
           <div className="shelf-grid">
             {homeData.hottest.map((game, i) => (
-              <GameCard key={game.id} game={game} rank={i + 1} />
+              <GameCard key={game.id} game={game} rank={IS_DEMO ? undefined : i + 1} />
             ))}
           </div>
         ) : (
@@ -247,7 +252,7 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {homeData && (
+      {homeData && !IS_DEMO && (
         <section className="bg-void">
           <div className="mx-auto grid max-w-[1280px] gap-14 px-5 py-14 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
             <PixelTable
@@ -283,8 +288,9 @@ export const HomePage: React.FC = () => {
               Built a vibecoded game?
             </h2>
             <p className="mt-2 text-[19px] font-medium">
-              Send your link, a thumbnail and a short clip. No account needed,
-              reviewed daily.
+              {IS_DEMO
+                ? "Submissions open soon. We are starting with a hand-picked shelf."
+                : "Send your link, a thumbnail and a short clip. No account needed, reviewed daily."}
             </p>
           </div>
           <Link

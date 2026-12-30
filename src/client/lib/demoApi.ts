@@ -1,9 +1,7 @@
-import demoData from "../../../demo/data.json";
-import { computeHotScore } from "../../shared/ranking";
+import catalog from "../../../catalog/games.json";
 import type { CreatorSummary, GameItem } from "../../shared/types";
 import type { Api } from "./api";
 
-const HOUR_MS = 3_600_000;
 const STORAGE_KEY = "vibescade-demo-upvotes";
 
 function loadUpvotes(): Set<string> {
@@ -24,83 +22,56 @@ function saveUpvotes(upvotes: Set<string>) {
 
 const upvotes = loadUpvotes();
 
+/** Games in the order catalog/games.json lists them; the first is the spotlight. */
 function buildGames(): GameItem[] {
-  return demoData.games
-    .filter((game) => game.status === "published")
-    .map((game) => {
-      const creator = demoData.creators.find((c) => c.id === game.creatorId)!;
-      const publishedAt = Date.now() - (game.publishedHoursAgo ?? 0) * HOUR_MS;
-      const upvotedByMe = upvotes.has(game.slug);
-      return {
-        id: game.id,
-        slug: game.slug,
-        title: game.title,
-        tagline: game.tagline,
-        description: game.description,
-        gameUrl: game.gameUrl,
-        category: game.category as GameItem["category"],
-        thumbnailUrl: `media/thumbnails/${game.slug}.png`,
-        videoUrl: `media/videos/${game.slug}.mp4`,
-        status: "published" as const,
-        isFeatured: game.isFeatured === 1,
-        playCount: game.playCount,
-        upvoteCount: game.upvoteCount + (upvotedByMe ? 1 : 0),
-        recentPlays: game.recentPlays,
-        recentUpvotes: game.recentUpvotes,
-        hotScore: computeHotScore({
-          recent_plays: game.recentPlays,
-          recent_upvotes: game.recentUpvotes,
-          play_count: game.playCount,
-          upvote_count: game.upvoteCount,
-          is_featured: game.isFeatured,
-          published_at: publishedAt,
-          created_at: publishedAt,
-        }),
-        upvotedByMe,
-        publishedAt,
-        createdAt: publishedAt,
-        creator: {
-          id: creator.id,
-          handle: creator.handle,
-          displayName: creator.displayName,
-          avatarUrl: "",
-          socialUrl: "",
-        },
-      };
-    })
-    .sort((a, b) => b.hotScore - a.hotScore);
+  return catalog.games.map((game, index) => {
+    const creator = catalog.creators.find((c) => c.id === game.creatorId)!;
+    const addedAt = Date.parse(game.addedAt);
+    const upvotedByMe = upvotes.has(game.slug);
+    return {
+      id: game.slug,
+      slug: game.slug,
+      title: game.title,
+      tagline: game.tagline,
+      description: game.description,
+      gameUrl: game.gameUrl,
+      category: game.category as GameItem["category"],
+      thumbnailUrl: game.thumbnailUrl,
+      thumbnailPosition: game.thumbnailPosition,
+      videoUrl: game.videoUrl,
+      status: "published" as const,
+      isFeatured: index === 0,
+      playCount: 0,
+      upvoteCount: upvotedByMe ? 1 : 0,
+      recentPlays: 0,
+      recentUpvotes: 0,
+      hotScore: 0,
+      upvotedByMe,
+      publishedAt: addedAt,
+      createdAt: addedAt,
+      creator: { ...creator, avatarUrl: "" },
+    };
+  });
 }
 
 function buildCreators(games: GameItem[]): CreatorSummary[] {
-  return demoData.creators
-    .map((creator) => {
-      const own = games.filter((game) => game.creator.id === creator.id);
-      const totalPlays = own.reduce((sum, game) => sum + game.playCount, 0);
-      const totalUpvotes = own.reduce((sum, game) => sum + game.upvoteCount, 0);
-      return {
-        id: creator.id,
-        handle: creator.handle,
-        displayName: creator.displayName,
-        bio: creator.bio,
-        avatarUrl: "",
-        // The sample people are invented, so their handles must not link anywhere
-        socialUrl: "",
-        websiteUrl: "",
-        gameCount: own.length,
-        totalPlays,
-        totalUpvotes,
-        score: totalPlays + totalUpvotes * 4,
-      };
-    })
-    .filter((creator) => creator.gameCount > 0)
-    .sort((a, b) => b.score - a.score);
+  return catalog.creators.map((creator) => {
+    const own = games.filter((game) => game.creator.id === creator.id);
+    return {
+      ...creator,
+      avatarUrl: "",
+      gameCount: own.length,
+      totalPlays: 0,
+      totalUpvotes: own.reduce((sum, game) => sum + game.upvoteCount, 0),
+      score: 0,
+    };
+  });
 }
 
-const byPlays = (a: GameItem, b: GameItem) => b.playCount - a.playCount;
 const byNewest = (a: GameItem, b: GameItem) => b.createdAt - a.createdAt;
 
 const unavailable = async (): Promise<never> => {
-  throw new Error("This is a demo, so nothing is sent or saved here.");
+  throw new Error("This is not available yet.");
 };
 
 export const demoApi: Api = {
@@ -112,12 +83,12 @@ export const demoApi: Api = {
     return {
       spotlight: games[0] ?? null,
       hottest: games.slice(0, 12),
-      mostPlayed: [...games].sort(byPlays).slice(0, 10),
+      mostPlayed: [],
       newest: [...games].sort(byNewest).slice(0, 8),
       topCreators,
       stats: {
         totalGames: games.length,
-        totalPlays: games.reduce((sum, game) => sum + game.playCount, 0),
+        totalPlays: 0,
         totalCreators: topCreators.length,
       },
     };
@@ -137,7 +108,6 @@ export const demoApi: Api = {
             game.creator.handle,
           ].some((text) => text.toLowerCase().includes(query))),
     );
-    if (sort === "most-played") games.sort(byPlays);
     if (sort === "newest") games.sort(byNewest);
     return { games };
   },
@@ -169,7 +139,7 @@ export const demoApi: Api = {
     if (!creator) throw new Error("Creator not found");
     return {
       creator,
-      games: games.filter((game) => game.creator.id === creator.id).sort(byPlays),
+      games: games.filter((game) => game.creator.id === creator.id),
     };
   },
 

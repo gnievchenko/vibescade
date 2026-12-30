@@ -6,7 +6,7 @@ import {
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
-import { getPlayUrl, PLAY_LINK_TARGET } from "../lib/demoMode";
+import { getPlayUrl, IS_DEMO } from "../lib/demoMode";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { CategoryIcon, getCategoryColor } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
@@ -145,8 +145,8 @@ export const GameDetailPage: React.FC = () => {
             <p className="mt-3 text-[17px]">{game.tagline}</p>
 
             <a
-              href={getPlayUrl(game.slug)}
-              target={PLAY_LINK_TARGET}
+              href={getPlayUrl(game)}
+              target="_blank"
               rel="noopener noreferrer"
               onClick={() =>
                 setGame((prev) =>
@@ -183,10 +183,12 @@ export const GameDetailPage: React.FC = () => {
             </div>
 
             <dl className="mt-6 space-y-3 bg-void p-4 font-pixel text-[13px]">
-              <div className="flex justify-between gap-3 text-aqua">
-                <dt>Plays</dt>
-                <dd>{game.playCount.toLocaleString("en-US")}</dd>
-              </div>
+              {!IS_DEMO && (
+                <div className="flex justify-between gap-3 text-aqua">
+                  <dt>Plays</dt>
+                  <dd>{game.playCount.toLocaleString("en-US")}</dd>
+                </div>
+              )}
               <div className="flex justify-between gap-3 text-sun">
                 <dt>Upvotes</dt>
                 <dd>{game.upvoteCount.toLocaleString("en-US")}</dd>

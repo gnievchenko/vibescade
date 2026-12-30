@@ -1,18 +1,18 @@
 import React from "react";
 import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "./components/Layout";
+import { NotFoundPanel } from "./components/NotFoundPanel";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { IS_DEMO } from "./lib/demoMode";
 import { AdminPage } from "./pages/AdminPage";
 import { CreatorProfilePage } from "./pages/CreatorProfilePage";
 import { CreatorsPage } from "./pages/CreatorsPage";
-import { DemoPlayPage } from "./pages/DemoPlayPage";
 import { GameDetailPage } from "./pages/GameDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { RankingsPage } from "./pages/RankingsPage";
 import { SubmitPage } from "./pages/SubmitPage";
 
-// Static hosts cannot rewrite deep links, so the demo keeps its routes in the hash.
+// Static hosts cannot rewrite deep links, so the static build keeps its routes in the hash.
 const Router = IS_DEMO ? HashRouter : BrowserRouter;
 
 export const App: React.FC = () => {
@@ -22,15 +22,27 @@ export const App: React.FC = () => {
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/rankings" element={<RankingsPage />} />
           <Route path="/creators" element={<CreatorsPage />} />
           <Route path="/creators/:handle" element={<CreatorProfilePage />} />
           <Route path="/games/:slug" element={<GameDetailPage />} />
-          <Route path="/submit" element={<SubmitPage />} />
           {IS_DEMO ? (
-            <Route path="/play/:slug" element={<DemoPlayPage />} />
+            <Route
+              path="/submit"
+              element={
+                <NotFoundPanel
+                  title="Submissions open soon"
+                  message="We are starting with a hand-picked shelf of games. Soon you will be able to send in your own."
+                  backTo="/"
+                  backLabel="Back to the arcade"
+                />
+              }
+            />
           ) : (
-            <Route path="/admin" element={<AdminPage />} />
+            <>
+              <Route path="/rankings" element={<RankingsPage />} />
+              <Route path="/submit" element={<SubmitPage />} />
+              <Route path="/admin" element={<AdminPage />} />
+            </>
           )}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

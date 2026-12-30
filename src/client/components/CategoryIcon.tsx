@@ -4,6 +4,7 @@ import {
   Joystick,
   Plane,
   Puzzle,
+  Stethoscope,
   Swords,
   Users,
   Volleyball,
@@ -21,6 +22,7 @@ const CATEGORY_ICONS: Record<GameCategoryId, LucideIcon> = {
   strategy: Swords,
   multiplayer: Users,
   sports: Volleyball,
+  simulation: Stethoscope,
 };
 
 /** Colour of a game's VHS spine and stickers; dark text is readable on all of them. */
@@ -33,6 +35,7 @@ const CATEGORY_COLORS: Record<GameCategoryId, string> = {
   strategy: "bg-hot",
   multiplayer: "bg-paper",
   sports: "bg-aqua",
+  simulation: "bg-sun",
 };
 
 export function getCategoryColor(id: GameCategoryId): string {

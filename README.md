@@ -22,9 +22,11 @@ npm run dev          # runs Vite + Cloudflare Workers locally at http://localhos
 
 Local admin passphrase (configured in `.dev.vars`): `vibescade-admin`
 
-## Shareable Demo (GitHub Pages)
+## Public Site (GitHub Pages)
 
-A static version with sample games from `demo/`, no server and no saved data. Upvotes stay in the visitor's browser, and the admin page is left out.
+A static version that links out to games hosted by their creators. It has no server, so there are no play counts, rankings or submissions, and upvotes stay in the visitor's browser.
+
+To add a game, add an entry to `catalog/games.json`. The first game in the list is the homepage spotlight. `thumbnailUrl` can point at the creator's own preview image, or at a file in `catalog/public/`. `videoUrl` can be empty. `thumbnailPosition` (optional) picks which part of a wide image shows on the box art.
 
 ```bash
 npm run dev:demo     # preview it locally
@@ -32,6 +34,8 @@ npm run build:demo   # writes dist-demo/
 ```
 
 `.github/workflows/demo.yml` deploys it on every push to `main` once **Settings > Pages > Source** is set to **GitHub Actions**. Pages needs a public repository on the GitHub Free plan.
+
+`demo/data.json` holds invented sample games for local development of the full site (`npm run seed:local`).
 
 ## Production Deployment (Cloudflare Workers)
 

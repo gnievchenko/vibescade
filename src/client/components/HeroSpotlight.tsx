@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { formatCompactNumber, type GameItem } from "../../shared/types";
-import { getPlayUrl, PLAY_LINK_TARGET } from "../lib/demoMode";
+import { getPlayUrl, IS_DEMO } from "../lib/demoMode";
 import { Logo } from "./Logo";
 import { SunsetScene } from "./SunsetScene";
 import { UpvoteButton } from "./UpvoteButton";
@@ -50,19 +50,19 @@ export const HeroSpotlight: React.FC<{
             </h2>
             <p className="mt-2 text-[17px]">{game.tagline}</p>
             <p className="mt-2 text-blush">
-              The hottest game right now, by{" "}
+              {IS_DEMO ? "Our pick right now" : "The hottest game right now"}, by{" "}
               <Link
                 to={`/creators/${game.creator.handle}`}
                 className="font-semibold underline underline-offset-4 hover:text-sun"
               >
                 {game.creator.displayName}
               </Link>
-              . {formatCompactNumber(game.playCount)} plays.
+              .{!IS_DEMO && ` ${formatCompactNumber(game.playCount)} plays.`}
             </p>
             <div className="mt-5 flex flex-wrap gap-4">
               <a
-                href={getPlayUrl(game.slug)}
-                target={PLAY_LINK_TARGET}
+                href={getPlayUrl(game)}
+                target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-hot min-h-[50px] px-7 text-[22px]"
               >

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { CreatorDetailPayload } from "../../shared/types";
+import { IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { GameCard } from "../components/GameCard";
@@ -110,7 +111,9 @@ export const CreatorProfilePage: React.FC = () => {
             <dl className="w-full space-y-3 bg-void p-5 font-pixel text-sm sm:w-80">
               {[
                 { label: "Games", value: creator.gameCount, color: "text-white" },
-                { label: "Plays", value: creator.totalPlays, color: "text-aqua" },
+                ...(IS_DEMO
+                  ? []
+                  : [{ label: "Plays", value: creator.totalPlays, color: "text-aqua" }]),
                 { label: "Upvotes", value: creator.totalUpvotes, color: "text-sun" },
               ].map((stat) => (
                 <div

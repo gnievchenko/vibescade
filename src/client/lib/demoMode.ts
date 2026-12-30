@@ -1,9 +1,13 @@
-/** True in the static demo build (`npm run build:demo`), which has no server. */
+import type { GameItem } from "../../shared/types";
+
+/**
+ * True in the static build (`npm run build:demo`), which GitHub Pages serves.
+ * It lists the linked games in catalog/games.json and has no server, so it
+ * cannot count plays, rank games or receive submissions.
+ */
 export const IS_DEMO = import.meta.env.MODE === "demo";
 
-/** Live: tracked redirect to the external game. Demo: an explainer page. */
-export function getPlayUrl(slug: string): string {
-  return IS_DEMO ? `#/play/${slug}` : `/play/${slug}`;
+/** Live: tracked redirect to the external game. Static: the game itself. */
+export function getPlayUrl(game: Pick<GameItem, "slug" | "gameUrl">): string {
+  return IS_DEMO ? game.gameUrl : `/play/${game.slug}`;
 }
-
-export const PLAY_LINK_TARGET = IS_DEMO ? undefined : "_blank";
