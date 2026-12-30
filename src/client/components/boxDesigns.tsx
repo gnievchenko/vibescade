@@ -358,6 +358,32 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // A ride down the whole front, with the resort on a piste sign
+  "open-snow": {
+    spine: "bg-[#2f6fb8] text-white",
+    front: "bg-[#2f6fb8] text-white",
+    art: { top: 0, height: 133.4, crop: { x: 28.5, y: 0, w: 36.2 } },
+    stickerTop: 52,
+    print: () => (
+      <>
+        <Shape
+          area={{ top: 0, height: 62 }}
+          className="bg-gradient-to-b from-[#1d4f8f] via-[#1d4f8fb3] to-transparent"
+        />
+        <Print top={4} left={6} size={26.5} className="font-extrabold">
+          OPEN
+        </Print>
+        <Print top={26} left={6} size={24.8} className="font-extrabold">
+          SNOW
+        </Print>
+        <Shape area={{ top: 119, height: 14.4 }} className="bg-[#e8431f]" />
+        <Print top={122.4} left={6} size={7.4} className="font-bold tracking-[0.08em]">
+          LES 2 ALPES
+        </Print>
+      </>
+    ),
+  },
+
   // A gold box, the way the big adventures used to be sold
   "dust-crown": {
     spine: "box-gold text-[#3b2005]",

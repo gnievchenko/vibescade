@@ -109,6 +109,15 @@
       "socialUrl": "https://x.com/korodesign",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2137845846788218880/rQR-VHp4_400x400.jpg"
+    },
+    {
+      "id": "edfazolo",
+      "handle": "edfazolo",
+      "displayName": "Eduardo Fazolo",
+      "bio": "Automation and product engineer from Brazil who open-sources everything. Made Open Snow.",
+      "socialUrl": "https://x.com/edfazolo",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2128587954226388992/ks3XmxVT_400x400.jpg"
     }
   ],
   "games": [
@@ -204,7 +213,7 @@
       "creatorId": "korodesign",
       "thumbnailUrl": "https://tome-gamma-nine.vercel.app/assets/ogp.jpg",
       "thumbnailPosition": "88% 50%",
-      "videoUrl": "",
+      "videoUrl": "videos/tome.mp4",
       "xVideoPostId": "2138112187659088327",
       "controls": ["keyboard", "mouse", "touch"],
       "addedAt": "2026-12-30T22:36:00Z"
@@ -272,6 +281,23 @@
       "videoUrl": "videos/no-flat-ground.mp4",
       "controls": ["keyboard", "touch"],
       "addedAt": "2026-12-30T19:00:00Z"
+    },
+    {
+      "slug": "open-snow",
+      "title": "Open Snow",
+      "tagline": "Snowboard down the real Les 2 Alpes, at its real size.",
+      "description": "Ride a full-size copy of a French ski resort, built from survey data, with its real slopes, lifts and village. There is no score and no timer: take the lift up, change the hour or the weather, and go where you like. The site also has fast maps of eleven other resorts, from Zermatt to Niseko. The game is open source, so anyone can help build it.\n\nControls: A and D to carve, W to let it run, S to brake, Space to jump and grab, X to take the board off, F to take the lift, M for the map, V to see through the rider's eyes, R to go back a little, Esc to pause. Works with a gamepad.\n\nNeeds an up-to-date Chrome or Edge on a computer with a good graphics chip, and downloads about 280 MB the first time. On a phone, open the maps at open-snow.org instead.",
+      "gameUrl": "https://open-snow.org/play",
+      "category": "sports",
+      "moreCategories": ["simulation"],
+      "tags": ["snowboard", "snowboarding", "ski", "winter", "mountain", "Alps", "open world", "open source", "relaxing"],
+      "creatorId": "edfazolo",
+      "thumbnailUrl": "https://raw.githubusercontent.com/EduardoFazolo/open-snow/main/docs/pictures/carve.jpg",
+      "thumbnailPosition": "46% 50%",
+      "videoUrl": "",
+      "xVideoPostId": "2138371998527127574",
+      "controls": ["keyboard", "mouse", "gamepad"],
+      "addedAt": "2026-12-30T22:41:00Z"
     },
     {
       "slug": "dust-crown",
