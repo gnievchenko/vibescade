@@ -6,9 +6,9 @@ import { cloudflare } from "@cloudflare/vite-plugin";
 export default defineConfig(({ mode }) =>
   mode === "demo"
     ? {
-        // Static demo for GitHub Pages: no Worker, sample data, relative URLs
+        // Static site for GitHub Pages: no Worker, linked games only, relative URLs
         base: "./",
-        publicDir: "demo/public",
+        publicDir: "catalog/public",
         build: { outDir: "dist-demo" },
         plugins: [react(), tailwindcss()],
       }

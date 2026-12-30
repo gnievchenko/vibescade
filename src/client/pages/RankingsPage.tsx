@@ -6,7 +6,7 @@ import {
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
-import { getPlayUrl, PLAY_LINK_TARGET } from "../lib/demoMode";
+import { getPlayUrl } from "../lib/demoMode";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { PageHeader } from "../components/PageHeader";
 import { pixelRowColor } from "../components/PixelTable";
@@ -156,8 +156,8 @@ export const RankingsPage: React.FC = () => {
                 </div>
                 <Score index={idx} plays={game.playCount} upvotes={game.upvoteCount} />
                 <a
-                  href={getPlayUrl(game.slug)}
-                  target={PLAY_LINK_TARGET}
+                  href={getPlayUrl(game)}
+                  target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`Play ${game.title}`}
                   className="btn btn-hot hidden sm:inline-flex"

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { formatCompactNumber, type CreatorSummary } from "../../shared/types";
+import { IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { PageHeader } from "../components/PageHeader";
@@ -19,8 +20,12 @@ export const CreatorsPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-10">
       <PageHeader
-        title="Top creators"
-        intro="Ranked by plays and upvotes across everything they have on the shelves."
+        title={IS_DEMO ? "Creators" : "Top creators"}
+        intro={
+          IS_DEMO
+            ? "The people behind the games on the shelves."
+            : "Ranked by plays and upvotes across everything they have on the shelves."
+        }
       />
 
       <div className="mt-9 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
@@ -46,17 +51,24 @@ export const CreatorsPage: React.FC = () => {
                     </h2>
                     <p className="truncate text-lilac">@{creator.handle}</p>
                   </div>
-                  <span className="self-start font-pixel text-sun">{idx + 1}</span>
+                  {!IS_DEMO && (
+                    <span className="self-start font-pixel text-sun">{idx + 1}</span>
+                  )}
                 </div>
 
                 {creator.bio && <p className="mt-4 line-clamp-2">{creator.bio}</p>}
 
                 <p className="mt-auto pt-5 text-lilac">
-                  {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"},{" "}
-                  <strong className="font-semibold text-aqua">
-                    {formatCompactNumber(creator.totalPlays)} plays
-                  </strong>
-                  , {formatCompactNumber(creator.totalUpvotes)} upvotes
+                  {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"}
+                  {!IS_DEMO && (
+                    <>
+                      ,{" "}
+                      <strong className="font-semibold text-aqua">
+                        {formatCompactNumber(creator.totalPlays)} plays
+                      </strong>
+                      , {formatCompactNumber(creator.totalUpvotes)} upvotes
+                    </>
+                  )}
                 </p>
               </Link>
             ))}

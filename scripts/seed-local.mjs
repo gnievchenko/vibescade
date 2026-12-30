@@ -10,7 +10,7 @@ const now = Date.now();
 const hour = 3_600_000;
 const day = 24 * hour;
 
-// Sample catalog shared with the static demo build (npm run build:demo)
+// Invented sample catalog, for local development only
 const { creators, games: sampleGames } = JSON.parse(
   readFileSync(path.join(root, "demo", "data.json"), "utf8"),
 );

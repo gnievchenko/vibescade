@@ -18,6 +18,7 @@ export const TapeCard: React.FC<{ game: GameItem }> = ({ game }) => (
       src={game.thumbnailUrl}
       alt=""
       loading="lazy"
+      style={{ objectPosition: game.thumbnailPosition }}
       className="h-[92px] w-28 object-cover"
     />
     <span className="block border-t-[10px] border-hot bg-paper px-3.5 py-2 text-night">

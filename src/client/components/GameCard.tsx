@@ -5,6 +5,7 @@ import {
   getCategoryMeta,
   type GameItem,
 } from "../../shared/types";
+import { IS_DEMO } from "../lib/demoMode";
 import { getCategoryColor } from "./CategoryIcon";
 import { UpvoteButton } from "./UpvoteButton";
 
@@ -70,6 +71,7 @@ export const GameCard: React.FC<GameCardProps> = ({
               src={game.thumbnailUrl}
               alt=""
               loading="lazy"
+              style={{ objectPosition: game.thumbnailPosition }}
               className="absolute inset-0 h-full w-full object-cover"
             />
             {game.videoUrl && (
@@ -86,9 +88,11 @@ export const GameCard: React.FC<GameCardProps> = ({
                 }`}
               />
             )}
-            <span className={`absolute bottom-3 left-0 px-3 py-0.5 font-semibold ${color}`}>
-              {formatCompactNumber(game.playCount)} plays
-            </span>
+            {!IS_DEMO && (
+              <span className={`absolute bottom-3 left-0 px-3 py-0.5 font-semibold ${color}`}>
+                {formatCompactNumber(game.playCount)} plays
+              </span>
+            )}
           </span>
         </span>
       </Link>

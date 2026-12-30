@@ -7,6 +7,7 @@ export const GAME_CATEGORIES = [
   { id: "strategy", label: "Strategy", emoji: "♟️" },
   { id: "multiplayer", label: "Multiplayer", emoji: "🌐" },
   { id: "sports", label: "Sports", emoji: "⚽" },
+  { id: "simulation", label: "Simulation", emoji: "🩺" },
 ] as const;
 
 export type GameCategoryId = (typeof GAME_CATEGORIES)[number]["id"];
@@ -40,6 +41,8 @@ export interface GameItem {
   gameUrl: string;
   category: GameCategoryId;
   thumbnailUrl: string;
+  /** CSS object-position that keeps the subject in view when box art is cropped. */
+  thumbnailPosition?: string;
   videoUrl: string;
   status: GameStatus;
   isFeatured: boolean;

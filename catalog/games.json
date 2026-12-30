@@ -1,0 +1,138 @@
+{
+  "creators": [
+    {
+      "id": "alexmichael",
+      "handle": "alexmichael",
+      "displayName": "Alex Michael",
+      "bio": "Made Cold Bore, a set of cinematic military games that link up into one eight-mission campaign.",
+      "socialUrl": "https://x.com/alexmichael",
+      "websiteUrl": "https://coldbore.alexmichael.net/"
+    },
+    {
+      "id": "wyzga",
+      "handle": "wyzga",
+      "displayName": "Dariusz Wyżga",
+      "bio": "Made Sanki ’90, a sledding game set among the Polish apartment blocks of the 1990s.",
+      "socialUrl": "https://x.com/wyzga",
+      "websiteUrl": "https://web.wyzga.com/sanki90/"
+    },
+    {
+      "id": "ganma_cat",
+      "handle": "ganma_cat",
+      "displayName": "ganma_cat",
+      "bio": "Made Lethal Reflex, a one-hit sword duel for the browser.",
+      "socialUrl": "https://x.com/ganma_cat",
+      "websiteUrl": "https://lethalreflex.com/en"
+    },
+    {
+      "id": "samaralihussain",
+      "handle": "SamarAliHussain",
+      "displayName": "Samar Ali Hussain",
+      "bio": "Resident surgeon who made OpenSurgery with Aamal Abbas Hussain.",
+      "socialUrl": "https://x.com/SamarAliHussain",
+      "websiteUrl": "https://www.opensurgery.com/"
+    }
+  ],
+  "games": [
+    {
+      "slug": "hot-run",
+      "title": "Hot Run",
+      "tagline": "Raise the periscope, line up your torpedoes and sink the flagship.",
+      "description": "A submarine hunt at sunset, and the first mission of the Cold Bore campaign. Carry on afterwards and it leads into the other seven missions.\n\nControls: mouse to aim and fire, F to steer a torpedo, Space to dive, N for night view. Plays by touch on a phone.",
+      "gameUrl": "https://coldbore.alexmichael.net/submarine/",
+      "category": "action",
+      "creatorId": "alexmichael",
+      "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-hotrun-1920.webp",
+      "thumbnailPosition": "85% 50%",
+      "videoUrl": "https://coldbore.alexmichael.net/media/clip-hotrun.mp4",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "sanki-90",
+      "title": "Sanki ’90",
+      "tagline": "Grab a sled and hit the hill behind the flats in 1990s Poland.",
+      "description": "Walk up the hill, jump on and see how far and how fast you can go. Your score is metres times top speed, with bonuses for jumps, near misses and belly rides. There are two hills, plus a plastic saucer and a ski bob to try.\n\nControls: WASD to walk and mouse to look, Space to jump on sitting, E to go belly down, W to push off, A and D to steer, S to brake. Hold F to pack a snowball. G pets the dog.",
+      "gameUrl": "https://web.wyzga.com/sanki90/",
+      "category": "sports",
+      "creatorId": "wyzga",
+      "thumbnailUrl": "thumbnails/sanki-90.jpg",
+      "thumbnailPosition": "2% 50%",
+      "videoUrl": "",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "lethal-reflex",
+      "title": "Lethal Reflex",
+      "tagline": "One-hit sword duels where everyone has the same six skills.",
+      "description": "No health bars and nothing to unlock: land one clean hit to score. Play a stranger 1v1, set up a lobby of up to 5v5 with friends, or practise against six levels of computer opponent.\n\nControls: choose click-to-move or WASD when you start. Runs on a phone held sideways. You only need to sign in for rankings and cosmetic skins.",
+      "gameUrl": "https://lethalreflex.com/en",
+      "category": "multiplayer",
+      "creatorId": "ganma_cat",
+      "thumbnailUrl": "https://lethalreflex.com/card.jpg",
+      "thumbnailPosition": "10% 50%",
+      "videoUrl": "",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "white-hot",
+      "title": "White Hot",
+      "tagline": "Man the guns of an AC-130 and stop the convoy from above.",
+      "description": "Circle the target and pick off vehicles through a black-and-white thermal camera. Its missions start with Convoy.\n\nControls: mouse to aim, click to fire, scroll to zoom, 1, 2 and 3 to switch guns. Plays by touch on a phone.",
+      "gameUrl": "https://coldbore.alexmichael.net/gunship/?ac130",
+      "category": "3d-flight",
+      "creatorId": "alexmichael",
+      "thumbnailUrl": "https://coldbore.alexmichael.net/media/gunship-1400.webp",
+      "videoUrl": "https://coldbore.alexmichael.net/media/gunship.mp4",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "opensurgery",
+      "title": "OpenSurgery",
+      "tagline": "Take out a gallbladder by keyhole surgery, right in your browser.",
+      "description": "A keyhole surgery simulator. The trial covers the first three phases of the operation with no account. A free account opens all seven, plus hand tracking through your webcam and voice control.\n\nBest on a computer with a mouse.",
+      "gameUrl": "https://www.opensurgery.com/try",
+      "category": "simulation",
+      "creatorId": "samaralihussain",
+      "thumbnailUrl": "https://www.opensurgery.com/opensurgery-browser.png",
+      "videoUrl": "",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "cold-bore",
+      "title": "Cold Bore",
+      "tagline": "One sniper, one snowy mountain range, one long shot.",
+      "description": "Find your spot in the snow, settle the scope and take the shot.\n\nControls: WASD to move, Shift to run, mouse to look, click to zoom in and click again to fire, right click to zoom out, scroll to magnify. Plays by touch on a phone.",
+      "gameUrl": "https://coldbore.alexmichael.net/sniper/",
+      "category": "action",
+      "creatorId": "alexmichael",
+      "thumbnailUrl": "https://coldbore.alexmichael.net/media/og.jpg",
+      "thumbnailPosition": "0% 50%",
+      "videoUrl": "",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "danger-close",
+      "title": "Danger Close",
+      "tagline": "Fly an attack helicopter through a blizzard and destroy the convoy.",
+      "description": "Mission seven of the Cold Bore campaign, playable on its own.\n\nControls: mouse to aim and fire, 1 for the cannon, 2 for rockets, Space to drop. Plays by touch on a phone.",
+      "gameUrl": "https://coldbore.alexmichael.net/apache/",
+      "category": "3d-flight",
+      "creatorId": "alexmichael",
+      "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-apache-1920.webp",
+      "videoUrl": "https://coldbore.alexmichael.net/media/clip-apache.mp4",
+      "addedAt": "2026-12-30"
+    },
+    {
+      "slug": "backwater",
+      "title": "Backwater",
+      "tagline": "Take a boat through a frozen river village and stop the barge.",
+      "description": "Mission six of the Cold Bore campaign, playable on its own. Plays with a mouse and keyboard, or by touch on a phone.",
+      "gameUrl": "https://coldbore.alexmichael.net/boat/",
+      "category": "action",
+      "creatorId": "alexmichael",
+      "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-boat-1920.webp",
+      "videoUrl": "https://coldbore.alexmichael.net/media/clip-boat.mp4",
+      "addedAt": "2026-12-30"
+    }
+  ]
+}

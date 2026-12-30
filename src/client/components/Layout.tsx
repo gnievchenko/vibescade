@@ -81,9 +81,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <Link to="/" className={navLinkClass("/")}>
               Arcade
             </Link>
-            <Link to="/rankings" className={navLinkClass("/rankings")}>
-              Rankings
-            </Link>
+            {!IS_DEMO && (
+              <Link to="/rankings" className={navLinkClass("/rankings")}>
+                Rankings
+              </Link>
+            )}
             <Link to="/creators" className={navLinkClass("/creators")}>
               Creators
             </Link>
@@ -131,10 +133,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-7 gap-y-2 px-5 py-7">
           <span className="mr-auto">
             Vibescade, a curated arcade of AI-made web games.
-            {IS_DEMO && " This is a demo with sample games and made-up numbers."}
+            {IS_DEMO && " Games open on their creators’ own sites. Your upvotes are only saved in this browser."}
           </span>
           {[
-            ["/rankings", "Rankings"],
+            ...(IS_DEMO ? [] : [["/rankings", "Rankings"]]),
             ["/creators", "Creators"],
             ["/submit", "Submit"],
             ...(IS_DEMO ? [] : [["/admin", "Admin"]]),
