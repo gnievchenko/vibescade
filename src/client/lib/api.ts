@@ -5,6 +5,8 @@ import type {
   GameItem,
   HomePayload,
 } from "../../shared/types";
+import { demoApi } from "./demoApi";
+import { IS_DEMO } from "./demoMode";
 
 async function requestJson<T>(
   url: string,
@@ -21,7 +23,7 @@ async function requestJson<T>(
   return data;
 }
 
-export const api = {
+const liveApi = {
   getConfig: () =>
     requestJson<{ appName: string; turnstileSiteKey: string }>("/api/config"),
 
@@ -154,3 +156,8 @@ export const api = {
       body: JSON.stringify({ sourceId, targetId }),
     }),
 };
+
+export type Api = typeof liveApi;
+
+/** The static demo build answers every call in the browser from sample data. */
+export const api: Api = IS_DEMO ? demoApi : liveApi;

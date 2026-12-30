@@ -16,7 +16,8 @@ export async function renderSpaWithOg(
     url: string;
   },
 ): Promise<Response> {
-  const indexUrl = new URL("/index.html", request.url);
+  // Static Assets redirects "/index.html" to "/", which would send visitors home
+  const indexUrl = new URL("/", request.url);
   const assetResponse = await env.ASSETS.fetch(new Request(indexUrl, request));
 
   if (!assetResponse.ok) {

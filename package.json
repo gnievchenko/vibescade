@@ -7,12 +7,14 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.worker.json",
     "cf-typegen": "wrangler types",
     "db:migrate:local": "wrangler d1 migrations apply vibescade-db --local -y",
     "db:migrate:remote": "wrangler d1 migrations apply vibescade-db --remote",
     "seed:local": "node scripts/seed-local.mjs",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "dev:demo": "vite --mode demo",
+    "build:demo": "vite build --mode demo"
   },
   "dependencies": {
     "hono": "^4.7.0",

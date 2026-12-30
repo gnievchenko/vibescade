@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { GAME_CATEGORIES } from "../../shared/types";
 import { api } from "../lib/api";
+import { PageHeader } from "../components/PageHeader";
 
 export const SubmitPage: React.FC = () => {
   const [title, setTitle] = useState("");
@@ -92,21 +93,21 @@ export const SubmitPage: React.FC = () => {
 
   if (submittedSlug) {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-emerald-400/30 bg-[#111522] p-8 sm:p-10 text-center shadow-2xl">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-500/20 text-emerald-400">
+      <div className="mx-auto my-12 max-w-xl panel p-8 sm:p-10 text-center">
+        <div className="mx-auto flex h-14 w-14 items-center justify-center bg-panel text-aqua">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h1 className="mt-4 font-display text-2xl font-bold text-white">
+        <h1 className="mt-4 heading text-2xl">
           Submitted to Vibescade!
         </h1>
-        <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+        <p className="mt-2 text-sm text-lilac leading-relaxed">
           Your game is now in the curator review queue. Once approved, it will go
           live on Vibescade and start climbing the Hottest & Most Played charts.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link
             to="/"
-            className="rounded-xl bg-cyan-400 px-5 py-2.5 text-sm font-bold text-slate-950 hover:brightness-110"
+            className="btn btn-hot"
           >
             Back to Arcade
           </Link>
@@ -122,7 +123,7 @@ export const SubmitPage: React.FC = () => {
               setVideoUrl("");
               setSubmitterNote("");
             }}
-            className="rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white hover:bg-white/10"
+            className="btn btn-dark"
           >
             Submit Another
           </button>
@@ -132,23 +133,18 @@ export const SubmitPage: React.FC = () => {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
-      <div>
-        <h1 className="font-display text-3xl font-bold text-white">
-          Submit a Game
-        </h1>
-        <p className="mt-1.5 text-sm text-slate-400">
-          Share your own vibecoded game — or nominate a favorite you spotted online.
-          No account needed; approved games appear in the arcade and creator rankings.
-        </p>
-      </div>
+    <div className="mx-auto max-w-3xl space-y-8 px-5 py-10">
+      <PageHeader
+        title="Submit a game"
+        intro="Share your own vibecoded game, or nominate a favourite you spotted online. No account needed. Approved games go on the shelves and count towards creator rankings."
+      />
 
       <form
         onSubmit={handleSubmit}
-        className="space-y-6 rounded-3xl border border-white/10 bg-[#111522] p-6 sm:p-8 shadow-xl"
+        className="space-y-6 panel p-6 sm:p-8"
       >
         {error && (
-          <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+          <div className="bg-hot px-4 py-3 font-semibold text-night">
             {error}
           </div>
         )}
@@ -170,7 +166,7 @@ export const SubmitPage: React.FC = () => {
         {/* Game Basics */}
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <label className="label">
               Game Title *
             </label>
             <input
@@ -180,22 +176,22 @@ export const SubmitPage: React.FC = () => {
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Neon Drift 3000"
-              className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+              className="field mt-1.5"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <label className="label">
               Category *
             </label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0B0E17] px-3.5 py-2.5 text-sm text-white outline-none focus:border-cyan-400/60"
+              className="field mt-1.5"
             >
               {GAME_CATEGORIES.map((cat) => (
                 <option key={cat.id} value={cat.id}>
-                  {cat.emoji} {cat.label}
+                  {cat.label}
                 </option>
               ))}
             </select>
@@ -203,7 +199,7 @@ export const SubmitPage: React.FC = () => {
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+          <label className="label">
             Playable Game URL (HTTPS) *
           </label>
           <input
@@ -212,12 +208,12 @@ export const SubmitPage: React.FC = () => {
             value={gameUrl}
             onChange={(e) => setGameUrl(e.target.value)}
             placeholder="https://your-game.example.com"
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+            className="field mt-1.5"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+          <label className="label">
             One-line Hook / Tagline *
           </label>
           <input
@@ -227,12 +223,12 @@ export const SubmitPage: React.FC = () => {
             value={tagline}
             onChange={(e) => setTagline(e.target.value)}
             placeholder="Fast-paced browser canyon flight with live multiplayer rings."
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+            className="field mt-1.5"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300">
+          <label className="label">
             Full Description & Controls
           </label>
           <textarea
@@ -241,17 +237,17 @@ export const SubmitPage: React.FC = () => {
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Tell players how to play, controls (WASD / mouse / mobile touch), and what makes it fun..."
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+            className="field mt-1.5"
           />
         </div>
 
         {/* Media Uploads: Thumbnail + Optional Gameplay Clip */}
-        <div className="grid gap-5 sm:grid-cols-2 border-t border-white/10 pt-5">
+        <div className="grid gap-5 sm:grid-cols-2 border-t border-[#8d63bd] pt-5">
           {/* Thumbnail */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <label className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                <ImageIcon className="h-3.5 w-3.5 text-cyan-400" />
+              <label className="inline-flex items-center gap-2 font-semibold text-blush">
+                <ImageIcon className="h-3.5 w-3.5 text-aqua" />
                 Thumbnail * (16:9)
               </label>
               <button
@@ -259,7 +255,7 @@ export const SubmitPage: React.FC = () => {
                 onClick={() =>
                   setThumbMode((m) => (m === "upload" ? "url" : "upload"))
                 }
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300 hover:text-cyan-200"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-aqua hover:text-aqua"
               >
                 <Link2 className="h-3 w-3" />
                 {thumbMode === "upload" ? "Use URL" : "Upload file"}
@@ -267,17 +263,17 @@ export const SubmitPage: React.FC = () => {
             </div>
 
             {thumbMode === "upload" ? (
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-black/25 p-5 text-center transition hover:border-cyan-400/50">
+              <label className="flex cursor-pointer flex-col items-center justify-center border border-dashed border-[#8d63bd] bg-panel p-5 text-center transition hover:border-sun">
                 {uploadingThumb ? (
-                  <Loader2 className="h-6 w-6 animate-spin text-cyan-400" />
+                  <Loader2 className="h-6 w-6 animate-spin text-aqua" />
                 ) : (
-                  <Upload className="h-6 w-6 text-slate-400" />
+                  <Upload className="h-6 w-6 text-lilac" />
                 )}
-                <span className="mt-2 text-xs font-semibold text-slate-200">
+                <span className="mt-2 text-sm font-semibold text-white">
                   {uploadingThumb ? "Uploading..." : "Click to upload PNG/JPG/WebP"}
                 </span>
-                <span className="mt-0.5 text-[11px] text-slate-500">
-                  Max 3 MB · stored on Cloudflare R2
+                <span className="mt-0.5 text-sm text-lilac">
+                  Max 3 MB · keep the action centred, box art crops the sides
                 </span>
                 <input
                   type="file"
@@ -294,12 +290,12 @@ export const SubmitPage: React.FC = () => {
                 value={thumbnailUrl}
                 onChange={(e) => setThumbnailUrl(e.target.value)}
                 placeholder="https://.../thumbnail.png"
-                className="w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                className="field"
               />
             )}
 
             {thumbnailUrl && (
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
+              <div className="overflow-hidden border border-[#8d63bd] bg-black">
                 <img
                   src={thumbnailUrl}
                   alt="Thumbnail preview"
@@ -312,8 +308,8 @@ export const SubmitPage: React.FC = () => {
           {/* Gameplay Video */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <label className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                <Film className="h-3.5 w-3.5 text-fuchsia-400" />
+              <label className="inline-flex items-center gap-2 font-semibold text-blush">
+                <Film className="h-3.5 w-3.5 text-aqua" />
                 Gameplay Clip (Optional)
               </label>
               <button
@@ -321,7 +317,7 @@ export const SubmitPage: React.FC = () => {
                 onClick={() =>
                   setVideoMode((m) => (m === "upload" ? "url" : "upload"))
                 }
-                className="inline-flex items-center gap-1 text-[11px] font-semibold text-cyan-300 hover:text-cyan-200"
+                className="inline-flex items-center gap-1 text-sm font-semibold text-aqua hover:text-aqua"
               >
                 <Link2 className="h-3 w-3" />
                 {videoMode === "upload" ? "Use URL" : "Upload file"}
@@ -329,16 +325,16 @@ export const SubmitPage: React.FC = () => {
             </div>
 
             {videoMode === "upload" ? (
-              <label className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border border-dashed border-white/20 bg-black/25 p-5 text-center transition hover:border-fuchsia-400/50">
+              <label className="flex cursor-pointer flex-col items-center justify-center border border-dashed border-[#8d63bd] bg-panel p-5 text-center transition hover:border-sun">
                 {uploadingVideo ? (
-                  <Loader2 className="h-6 w-6 animate-spin text-fuchsia-400" />
+                  <Loader2 className="h-6 w-6 animate-spin text-aqua" />
                 ) : (
-                  <Upload className="h-6 w-6 text-slate-400" />
+                  <Upload className="h-6 w-6 text-lilac" />
                 )}
-                <span className="mt-2 text-xs font-semibold text-slate-200">
+                <span className="mt-2 text-sm font-semibold text-white">
                   {uploadingVideo ? "Uploading..." : "Upload short MP4 or WebM clip"}
                 </span>
-                <span className="mt-0.5 text-[11px] text-slate-500">
+                <span className="mt-0.5 text-sm text-lilac">
                   Max 15 MB · auto-loops on card hover
                 </span>
                 <input
@@ -354,12 +350,12 @@ export const SubmitPage: React.FC = () => {
                 value={videoUrl}
                 onChange={(e) => setVideoUrl(e.target.value)}
                 placeholder="https://.../gameplay.mp4"
-                className="w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                className="field"
               />
             )}
 
             {videoUrl && (
-              <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
+              <div className="overflow-hidden border border-[#8d63bd] bg-black">
                 <video
                   src={videoUrl}
                   muted
@@ -374,13 +370,13 @@ export const SubmitPage: React.FC = () => {
         </div>
 
         {/* Creator Attribution */}
-        <div className="space-y-4 border-t border-white/10 pt-5">
-          <h2 className="font-display text-sm font-bold uppercase tracking-wider text-slate-300">
+        <div className="space-y-4 border-t border-[#8d63bd] pt-5">
+          <h2 className="heading text-2xl">
             Creator Attribution
           </h2>
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <label className="label">
                 Creator Handle (X or GitHub) *
               </label>
               <input
@@ -389,12 +385,12 @@ export const SubmitPage: React.FC = () => {
                 value={creatorHandle}
                 onChange={(e) => setCreatorHandle(e.target.value)}
                 placeholder="@kairo_dev"
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                className="field mt-1.5"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <label className="label">
                 Creator Display Name
               </label>
               <input
@@ -402,13 +398,13 @@ export const SubmitPage: React.FC = () => {
                 value={creatorDisplayName}
                 onChange={(e) => setCreatorDisplayName(e.target.value)}
                 placeholder="Kairo Chen"
-                className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+                className="field mt-1.5"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <label className="label">
               Creator Social or Website Link (Optional)
             </label>
             <input
@@ -416,12 +412,12 @@ export const SubmitPage: React.FC = () => {
               value={creatorSocialUrl}
               onChange={(e) => setCreatorSocialUrl(e.target.value)}
               placeholder="https://x.com/kairo_dev"
-              className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+              className="field mt-1.5"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+            <label className="label">
               Note for Curator (Optional, private)
             </label>
             <input
@@ -430,13 +426,13 @@ export const SubmitPage: React.FC = () => {
               value={submitterNote}
               onChange={(e) => setSubmitterNote(e.target.value)}
               placeholder="Anything helpful for review (e.g. best played with sound on)"
-              className="mt-1.5 w-full rounded-xl border border-white/10 bg-black/30 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none focus:border-cyan-400/60"
+              className="field mt-1.5"
             />
           </div>
         </div>
 
         {turnstileSiteKey && (
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-lilac">
             Protected by Cloudflare Turnstile.
           </p>
         )}
@@ -444,14 +440,14 @@ export const SubmitPage: React.FC = () => {
         <div className="flex items-center justify-end gap-3 pt-2">
           <Link
             to="/"
-            className="rounded-xl border border-white/10 px-4 py-2.5 text-sm font-semibold text-slate-300 hover:bg-white/5"
+            className="btn btn-dark"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={submitting || uploadingThumb || uploadingVideo}
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 px-6 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110 disabled:opacity-50"
+            className="btn btn-hot"
           >
             {submitting ? (
               <Loader2 className="h-4 w-4 animate-spin" />

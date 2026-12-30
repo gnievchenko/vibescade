@@ -1,13 +1,6 @@
 import React from "react";
 
-const GRADIENTS = [
-  "from-cyan-400 to-blue-600",
-  "from-fuchsia-500 to-purple-600",
-  "from-amber-400 to-orange-600",
-  "from-emerald-400 to-teal-600",
-  "from-rose-500 to-pink-600",
-  "from-indigo-400 to-violet-600",
-];
+const COLORS = ["bg-hot", "bg-sun", "bg-aqua", "bg-paper", "bg-peach"];
 
 function hashString(str: string): number {
   let h = 0;
@@ -25,22 +18,22 @@ export const CreatorAvatar: React.FC<{
 }> = ({ handle, displayName, avatarUrl, size = "md" }) => {
   const sizeClass =
     size === "sm"
-      ? "h-7 w-7 text-xs"
+      ? "h-9 w-9 text-sm"
       : size === "lg"
-        ? "h-16 w-16 text-xl"
-        : "h-10 w-10 text-sm";
+        ? "h-24 w-24 text-4xl"
+        : "h-14 w-14 text-xl";
 
   if (avatarUrl) {
     return (
       <img
         src={avatarUrl}
         alt={displayName}
-        className={`${sizeClass} rounded-full object-cover ring-2 ring-white/15 shrink-0`}
+        className={`${sizeClass} object-cover shrink-0`}
       />
     );
   }
 
-  const gradient = GRADIENTS[hashString(handle) % GRADIENTS.length];
+  const color = COLORS[hashString(handle) % COLORS.length];
   const initials = (displayName || handle)
     .replace(/^@/, "")
     .split(/\s+|_|-/)
@@ -51,7 +44,7 @@ export const CreatorAvatar: React.FC<{
 
   return (
     <div
-      className={`${sizeClass} rounded-full bg-gradient-to-br ${gradient} flex items-center justify-center font-display font-bold text-white shadow-inner ring-2 ring-white/15 shrink-0 select-none`}
+      className={`${sizeClass} heading ${color} flex items-center justify-center text-night shrink-0 select-none`}
     >
       {initials || "VC"}
     </div>

@@ -1,23 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import { ArrowLeft, Check, ExternalLink, Share2 } from "lucide-react";
 import {
-  ArrowLeft,
-  ArrowUp,
-  Check,
-  ExternalLink,
-  Flame,
-  Globe,
-  Play,
-  Share2,
-} from "lucide-react";
-import {
-  formatCompactNumber,
   getCategoryMeta,
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
+import { getPlayUrl, PLAY_LINK_TARGET } from "../lib/demoMode";
 import { CreatorAvatar } from "../components/CreatorAvatar";
+import { CategoryIcon, getCategoryColor } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
+import { NotFoundPanel } from "../components/NotFoundPanel";
+import { UpvoteButton } from "../components/UpvoteButton";
 
 export const GameDetailPage: React.FC = () => {
   const { slug } = useParams<{ slug: string }>();
@@ -26,7 +20,6 @@ export const GameDetailPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
-  const [voting, setVoting] = useState(false);
 
   useEffect(() => {
     if (!slug) return;
@@ -53,20 +46,11 @@ export const GameDetailPage: React.FC = () => {
     };
   }, [slug]);
 
-  const handleUpvote = async () => {
-    if (!game || voting) return;
-    setVoting(true);
-    try {
-      const res = await api.toggleUpvote(game.slug);
-      setGame({
-        ...game,
-        upvotedByMe: res.upvoted,
-        upvoteCount: res.upvoteCount,
-      });
-    } finally {
-      setVoting(false);
-    }
-  };
+  const handleUpvoteChange = (
+    _slug: string,
+    upvotedByMe: boolean,
+    upvoteCount: number,
+  ) => setGame((prev) => (prev ? { ...prev, upvotedByMe, upvoteCount } : prev));
 
   const handleCopyShare = async () => {
     try {
@@ -80,30 +64,20 @@ export const GameDetailPage: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="space-y-6 animate-pulse">
-        <div className="h-6 w-32 rounded bg-white/5" />
-        <div className="aspect-video max-w-4xl rounded-3xl bg-white/[0.04]" />
+      <div className="mx-auto max-w-[1280px] px-5 py-8 motion-safe:animate-pulse">
+        <div className="aspect-video max-w-4xl bg-panel" />
       </div>
     );
   }
 
   if (error || !game) {
     return (
-      <div className="rounded-3xl border border-white/10 bg-[#111522] p-12 text-center">
-        <h1 className="font-display text-2xl font-bold text-white">
-          Game not found
-        </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          {error || "This game may have been removed or is still pending review."}
-        </p>
-        <Link
-          to="/"
-          className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-cyan-400 px-4 py-2 text-sm font-bold text-slate-950"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Arcade
-        </Link>
-      </div>
+      <NotFoundPanel
+        title="Game not found"
+        message={error || "This game may have been removed or is still pending review."}
+        backTo="/"
+        backLabel="Back to the arcade"
+      />
     );
   }
 
@@ -116,19 +90,19 @@ export const GameDetailPage: React.FC = () => {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="mx-auto max-w-[1280px] px-5 py-6">
       <Link
         to="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-400 hover:text-white transition"
+        className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-sun"
       >
-        <ArrowLeft className="h-4 w-4" />
-        Back to Arcade
+        <ArrowLeft aria-hidden="true" className="h-5 w-5" />
+        Back to the arcade
       </Link>
 
-      <div className="grid gap-8 lg:grid-cols-12 items-start">
-        {/* Left: Gameplay Video / Thumbnail Stage */}
-        <div className="lg:col-span-8 space-y-5">
-          <div className="overflow-hidden rounded-3xl border border-white/15 bg-slate-950 shadow-2xl">
+      <div className="mt-3 grid items-start gap-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr]">
+        <div className="min-w-0 lg:col-span-8">
+          {/* TV set playing the gameplay clip */}
+          <div className="bg-ink p-3 shadow-[10px_12px_0_#0b041899] sm:p-5">
             {game.videoUrl ? (
               <video
                 src={game.videoUrl}
@@ -138,7 +112,7 @@ export const GameDetailPage: React.FC = () => {
                 muted
                 loop
                 playsInline
-                className="aspect-video w-full object-cover bg-black"
+                className="aspect-video w-full bg-black object-cover"
               />
             ) : (
               <img
@@ -148,170 +122,123 @@ export const GameDetailPage: React.FC = () => {
               />
             )}
           </div>
-
-          <div className="rounded-2xl border border-white/10 bg-[#111522] p-6">
-            <h2 className="font-display text-lg font-bold text-white">
-              About {game.title}
-            </h2>
-            <p className="mt-2.5 whitespace-pre-line text-sm leading-relaxed text-slate-300">
-              {game.description || game.tagline}
-            </p>
-          </div>
         </div>
 
-        {/* Right: Play CTA + Stats + Creator Card */}
-        <aside className="lg:col-span-4 space-y-4">
-          <div className="rounded-3xl border border-cyan-400/20 bg-gradient-to-b from-[#13192B] to-[#101420] p-6 space-y-5 shadow-xl">
-            <div className="flex flex-wrap items-center gap-2">
+        <aside className="space-y-7 lg:col-span-4 lg:row-span-2">
+          <div className="panel p-6">
+            <div className="flex flex-wrap gap-2">
               <Link
                 to={`/?category=${game.category}`}
-                className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-semibold text-slate-200 hover:border-cyan-400/40"
+                className={`inline-flex items-center gap-2 px-3 py-1 font-semibold text-night hover:brightness-110 ${getCategoryColor(game.category)}`}
               >
-                {category.emoji} {category.label}
+                <CategoryIcon category={game.category} className="h-4 w-4" />
+                {category.label}
               </Link>
               {game.isFeatured && (
-                <span className="inline-flex items-center gap-1 rounded-lg bg-orange-500/20 px-2.5 py-1 text-xs font-bold text-orange-300">
-                  <Flame className="h-3.5 w-3.5 fill-current" />
-                  Featured
-                </span>
+                <span className="bg-panel px-3 py-1 font-semibold text-sun">Featured</span>
               )}
             </div>
 
-            <div>
-              <h1 className="font-display text-3xl font-bold text-white">
-                {game.title}
-              </h1>
-              <p className="mt-1.5 text-sm text-slate-300">{game.tagline}</p>
-            </div>
+            <h1 className="heading mt-4 text-[clamp(34px,4vw,44px)] text-sun">
+              {game.title}
+            </h1>
+            <p className="mt-3 text-[17px]">{game.tagline}</p>
 
-            {/* Prominent Outbound Play Button */}
             <a
-              href={`/play/${game.slug}`}
-              target="_blank"
+              href={getPlayUrl(game.slug)}
+              target={PLAY_LINK_TARGET}
               rel="noopener noreferrer"
               onClick={() =>
                 setGame((prev) =>
                   prev ? { ...prev, playCount: prev.playCount + 1 } : prev,
                 )
               }
-              className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 px-5 py-3.5 text-base font-extrabold text-slate-950 shadow-lg shadow-cyan-500/25 transition hover:brightness-110 active:scale-[0.99]"
+              className="btn btn-hot mt-6 flex min-h-[58px] w-full text-2xl"
             >
-              <Play className="h-5 w-5 fill-current" />
-              Play Game
-              <ExternalLink className="h-4 w-4" />
+              Play now
             </a>
+            <p className="mt-3 text-center text-lilac">
+              Opens at <span className="text-white">{gameHost}</span>
+            </p>
 
-            <div className="flex items-center justify-center gap-1.5 text-xs text-slate-400">
-              <Globe className="h-3.5 w-3.5" />
-              Opens external game at{" "}
-              <span className="font-medium text-slate-200">{gameHost}</span>
-            </div>
-
-            <div className="grid grid-cols-2 gap-2.5 pt-1">
-              <button
-                type="button"
-                onClick={handleUpvote}
-                className={`flex items-center justify-center gap-1.5 rounded-xl border py-2.5 text-sm font-bold transition ${
-                  game.upvotedByMe
-                    ? "border-orange-400/60 bg-orange-500/20 text-orange-300"
-                    : "border-white/10 bg-white/5 text-slate-200 hover:border-orange-400/40 hover:text-orange-200"
-                }`}
-              >
-                <ArrowUp className="h-4 w-4" />
-                {formatCompactNumber(game.upvoteCount)}
-              </button>
-
+            <div className="mt-5 grid grid-cols-2 gap-3">
+              <UpvoteButton game={game} onUpvoteChange={handleUpvoteChange} />
               <button
                 type="button"
                 onClick={handleCopyShare}
-                className="flex items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/5 py-2.5 text-sm font-semibold text-slate-200 hover:bg-white/10 transition"
+                className="inline-flex min-h-11 items-center justify-center gap-2 bg-panel font-semibold transition hover:brightness-125"
               >
                 {copied ? (
                   <>
-                    <Check className="h-4 w-4 text-emerald-400" />
-                    Copied!
+                    <Check aria-hidden="true" className="h-4 w-4 text-aqua" />
+                    Link copied
                   </>
                 ) : (
                   <>
-                    <Share2 className="h-4 w-4" />
+                    <Share2 aria-hidden="true" className="h-4 w-4" />
                     Share
                   </>
                 )}
               </button>
             </div>
 
-            <div className="grid grid-cols-2 gap-3 border-t border-white/10 pt-4 text-center">
-              <div className="rounded-xl bg-white/[0.03] p-3">
-                <div className="font-display text-xl font-bold text-cyan-300">
-                  {formatCompactNumber(game.playCount)}
-                </div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                  Total Plays
-                </div>
+            <dl className="mt-6 space-y-3 bg-void p-4 font-pixel text-[13px]">
+              <div className="flex justify-between gap-3 text-aqua">
+                <dt>Plays</dt>
+                <dd>{game.playCount.toLocaleString("en-US")}</dd>
               </div>
-              <div className="rounded-xl bg-white/[0.03] p-3">
-                <div className="font-display text-xl font-bold text-orange-300">
-                  {formatCompactNumber(game.upvoteCount)}
-                </div>
-                <div className="text-[11px] uppercase tracking-wider text-slate-400">
-                  Upvotes
-                </div>
+              <div className="flex justify-between gap-3 text-sun">
+                <dt>Upvotes</dt>
+                <dd>{game.upvoteCount.toLocaleString("en-US")}</dd>
               </div>
-            </div>
+            </dl>
           </div>
 
-          {/* Creator Card */}
-          <div className="rounded-2xl border border-white/10 bg-[#111522] p-5">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-              Creator
-            </div>
+          <div className="panel p-6">
             <Link
               to={`/creators/${game.creator.handle}`}
-              className="mt-3 flex items-center gap-3 group"
+              className="group flex items-center gap-4"
             >
               <CreatorAvatar
                 handle={game.creator.handle}
                 displayName={game.creator.displayName}
                 avatarUrl={game.creator.avatarUrl}
-                size="md"
               />
-              <div className="min-w-0 flex-1">
-                <div className="font-display text-base font-bold text-white group-hover:text-cyan-300 transition truncate">
+              <span className="min-w-0">
+                <span className="block text-lilac">Made by</span>
+                <span className="block truncate text-xl font-semibold group-hover:text-sun">
                   {game.creator.displayName}
-                </div>
-                <div className="text-xs text-slate-400">@{game.creator.handle}</div>
-              </div>
+                </span>
+              </span>
             </Link>
-            <div className="mt-4 flex gap-2">
-              <Link
-                to={`/creators/${game.creator.handle}`}
-                className="flex-1 rounded-xl border border-white/10 bg-white/5 py-2 text-center text-xs font-semibold text-white hover:bg-white/10 transition"
+            {game.creator.socialUrl && (
+              <a
+                href={game.creator.socialUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-sun"
               >
-                View Profile
-              </Link>
-              {game.creator.socialUrl && (
-                <a
-                  href={game.creator.socialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-xs font-semibold text-cyan-300 hover:bg-white/10 transition"
-                >
-                  Social
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
-            </div>
+                Follow @{game.creator.handle}
+                <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </aside>
+
+        <section className="min-w-0 lg:col-span-8">
+          <h2 className="heading text-3xl">About this game</h2>
+          <p className="mt-3 max-w-[70ch] whitespace-pre-line text-[17px] leading-relaxed text-lilac">
+            {game.description || game.tagline}
+          </p>
+        </section>
       </div>
 
-      {/* Related Games */}
       {related.length > 0 && (
-        <section className="space-y-4">
-          <h2 className="font-display text-xl font-bold text-white">
-            More in {category.emoji} {category.label}
+        <section className="mt-14">
+          <h2 className="heading mb-6 text-[clamp(30px,4vw,42px)]">
+            More {category.label.toLowerCase()} games
           </h2>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="shelf-grid">
             {related.map((item) => (
               <GameCard key={item.id} game={item} />
             ))}
