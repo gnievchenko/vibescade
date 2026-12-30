@@ -1,0 +1,454 @@
+import React from "react";
+import type { GameItem } from "../../shared/types";
+
+/**
+ * Packaging for the VHS boxes, one design per game, keyed by slug.
+ *
+ * Every length is in cqw, hundredths of the box's own width, so a design looks the
+ * same on the big shelf, the small shelves and phones. A box is 100 x 133.3 cqw; the
+ * front, where designs are drawn, is 86 x 133.3 cqw to the right of the spine.
+ *
+ * The games' own artwork is only cropped, never redrawn. Crops keep a logo whole or
+ * leave it out, and where one is whole the design does not print the title again.
+ */
+
+/** Part of a picture to show: left edge, top edge and width, in % of the picture. */
+export interface Crop {
+  x: number;
+  y: number;
+  w: number;
+}
+
+/** Where something sits on the front, in cqw. */
+interface Area {
+  top: number;
+  left?: number;
+  width?: number;
+  height: number;
+}
+
+export interface BoxDesign {
+  /** Colours and pattern of the spine, as classes from index.css. */
+  spine: string;
+  /** Background of the front. */
+  front: string;
+  art: Area & { crop: Crop; src?: string; className?: string };
+  /** Top of the stickers in cqw. */
+  stickerTop?: number;
+  /** Everything printed around and over the art. */
+  print: (game: GameItem) => React.ReactNode;
+}
+
+export const FRONT_WIDTH = 86;
+
+const cqw = (value: number) => `${value}cqw`;
+
+export const areaStyle = ({ top, left = 0, width = FRONT_WIDTH, height }: Area) => ({
+  top: cqw(top),
+  left: cqw(left),
+  width: cqw(width),
+  height: cqw(height),
+});
+
+export const cropStyle = ({ x, y, w }: Crop): React.CSSProperties => ({
+  width: `${10_000 / w}%`,
+  maxWidth: "none",
+  transform: `translate(${-x}%, ${-y}%)`,
+});
+
+/** Lettering placed on the front. `size` is the font size in cqw. */
+const Print: React.FC<{
+  top: number;
+  left?: number;
+  size: number;
+  className?: string;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
+}> = ({ top, left = 6, size, className = "", style, children }) => (
+  <span
+    className={`absolute whitespace-nowrap leading-none ${className}`}
+    style={{ top: cqw(top), left: cqw(left), fontSize: cqw(size), ...style }}
+  >
+    {children}
+  </span>
+);
+
+const Shape: React.FC<{ area: Area; className?: string; children?: React.ReactNode }> = ({
+  area,
+  className = "",
+  children,
+}) => (
+  <span className={`absolute ${className}`} style={areaStyle(area)}>
+    {children}
+  </span>
+);
+
+/** The five Cold Bore games share one livery, so they line up as a set. */
+const coldBore = (
+  accent: string,
+  crop: Crop,
+  [first, second]: [string, string?],
+  size: number,
+): BoxDesign => ({
+  spine: `box-campaign-spine ${accent}`,
+  front: `bg-[#14171a] text-[#f3ead6] ${accent}`,
+  art: { top: 13, height: 82, crop },
+  stickerTop: 17,
+  print: () => (
+    <>
+      <Print top={4.4} size={5} className="font-semibold tracking-[0.12em]">
+        COLD BORE CAMPAIGN
+      </Print>
+      <Shape area={{ top: 93, height: 4.5 }} className="box-campaign-stripes" />
+      <Print top={second ? 101 : 107} size={size} className="font-stencil">
+        {first}
+        {second && (
+          <>
+            <br />
+            {second}
+          </>
+        )}
+      </Print>
+    </>
+  ),
+});
+
+export const BOX_DESIGNS: Record<string, BoxDesign> = {
+  "hot-run": coldBore(
+    "[--accent:#ff7a2f]",
+    { x: 34, y: 0, w: 66 },
+    ["HOT", "RUN"],
+    15.5,
+  ),
+  "white-hot": coldBore(
+    "[--accent:#ffffff]",
+    { x: 8, y: 26, w: 72 },
+    ["WHITE", "HOT"],
+    15.5,
+  ),
+  "cold-bore": coldBore(
+    "[--accent:#5aa9ff]",
+    { x: 10, y: 12, w: 86 },
+    ["COLD", "BORE"],
+    15.5,
+  ),
+  "danger-close": coldBore(
+    "[--accent:#ffd23f]",
+    { x: 21, y: 0, w: 58 },
+    ["DANGER", "CLOSE"],
+    15.5,
+  ),
+  backwater: coldBore(
+    "[--accent:#6fd0b8]",
+    { x: 1, y: 0, w: 58 },
+    ["BACKWATER"],
+    11.4,
+  ),
+
+  // A knitted winter jumper around the creator's own logo
+  "sanki-90": {
+    spine: "box-knit text-white",
+    front: "box-knit",
+    art: { top: 15, height: 103.4, crop: { x: 0, y: 0, w: 46 } },
+    stickerTop: 19,
+    print: () => null,
+  },
+
+  // Skate deck colours, with a title running down the hill
+  "downhill-sf": {
+    spine: "bg-[#ff5a36] text-night",
+    front: "bg-[#ffcf33]",
+    art: { top: 0, height: 110, crop: { x: 23.5, y: 0, w: 41.1 } },
+    stickerTop: 4,
+    print: () => (
+      <>
+        <Shape area={{ top: 0, height: 133.4 }} className="box-hill" />
+        <Print
+          top={100}
+          left={5}
+          size={12.4}
+          className="origin-top-left rotate-[8deg] font-skate text-[#1c1140]"
+        >
+          DOWNHILL
+        </Print>
+        <Print
+          top={115}
+          left={6}
+          size={13}
+          className="origin-top-left rotate-[8deg] font-skate text-[#d92b12]"
+        >
+          SF
+        </Print>
+      </>
+    ),
+  },
+
+  // Eighties arcade racer: speed lines, slanted lettering and a chequered flag
+  "real-formula-racing": {
+    spine: "bg-[#e1172b] text-white",
+    front: "bg-[#e1172b] text-white",
+    art: { top: 47, height: 75, crop: { x: 19, y: 0, w: 64 } },
+    stickerTop: 51,
+    print: () => (
+      <>
+        <Shape area={{ top: 0, height: 47 }} className="box-speed-lines" />
+        <Print top={6} left={5} size={8.5} className="font-race">
+          REAL
+        </Print>
+        <Print top={14.5} left={5} size={17} className="font-race text-[#ffe14d]">
+          FORMULA
+        </Print>
+        <Print top={31.5} left={5} size={11} className="font-race">
+          RACING
+        </Print>
+        <Shape area={{ top: 45, height: 3 }} className="bg-white" />
+        <Shape area={{ top: 121.4, height: 12 }} className="box-chequers" />
+      </>
+    ),
+  },
+
+  // A still from the game, cut in two by a single stroke
+  "lethal-reflex": {
+    spine: "bg-[#c4161c] text-white",
+    front: "bg-[#0d0d12] text-white",
+    art: {
+      top: 0,
+      height: 108,
+      crop: { x: 0, y: 0, w: 100 },
+      src: "thumbnails/lethal-reflex-box.jpg",
+    },
+    print: () => (
+      <>
+        <Shape
+          area={{ top: 80, height: 30 }}
+          className="bg-gradient-to-t from-[#0d0d12] to-transparent"
+        />
+        <Print top={92} left={6} size={26} className="font-poster">
+          LETHAL
+        </Print>
+        <Shape
+          area={{ top: 105, left: -4, width: 94, height: 1.6 }}
+          className="-rotate-6 bg-[#ff3b30]"
+        />
+        <Print top={121} left={6.5} size={7} className="tracking-[0.92em]">
+          REFLEX
+        </Print>
+      </>
+    ),
+  },
+
+  // Dam engineering: concrete, a gauge along the edge and the orange of the turbine
+  tordam: {
+    spine: "bg-[#f26a1b] text-night",
+    front: "bg-[#ece5d8] text-[#22201d]",
+    art: { top: 0, height: 84, crop: { x: 44.5, y: 0, w: 31 } },
+    stickerTop: 72,
+    print: () => (
+      <>
+        <Shape area={{ top: 84, height: 3 }} className="bg-[#f26a1b]" />
+        <Print top={93} left={6} size={23.5} className="font-poster tracking-[0.02em]">
+          TORDAM
+        </Print>
+        <Shape area={{ top: 125.4, height: 8 }} className="box-gauge" />
+      </>
+    ),
+  },
+
+  // Two worlds on one box: turn it over and the other one is the right way up
+  "fall-up": {
+    spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",
+    front: "bg-[#160a33]",
+    art: { top: 78, height: 55.4, crop: { x: 17, y: 27, w: 56 } },
+    stickerTop: 4,
+    print: (game) => (
+      <>
+        <Shape area={{ top: 0, height: 55.4 }} className="rotate-180 overflow-hidden">
+          <img
+            src={game.thumbnailUrl}
+            alt=""
+            loading="lazy"
+            className="absolute left-0 top-0 h-auto"
+            style={cropStyle({ x: 17, y: 27, w: 56 })}
+          />
+        </Shape>
+        <Shape
+          area={{ top: 55.4, height: 22.6 }}
+          className="border-y-[0.8cqw] border-[#2ee6e6] border-b-[#ff6ad5]"
+        />
+        <Print top={59.6} left={7} size={17} className="font-extrabold text-[#8df6ff]">
+          FALL
+        </Print>
+        <Print top={56.8} left={53} size={17} className="font-extrabold text-[#ff8fe0]">
+          UP
+        </Print>
+      </>
+    ),
+  },
+
+  // The creator's logo in full, over the height profile of the ride
+  "no-flat-ground": {
+    spine: "bg-[#dcff1a] text-night",
+    front: "bg-[#101010] text-[#dcff1a]",
+    art: { top: 0, height: 88, crop: { x: 14.6, y: 0, w: 78 } },
+    stickerTop: 72,
+    print: () => (
+      <>
+        <svg
+          viewBox="0 0 86 45.4"
+          className="absolute left-0"
+          style={areaStyle({ top: 88, height: 45.4 })}
+        >
+          <path
+            d="M0 6 L14 9 L22 9 L34 19 L46 21 L55 30 L68 32 L86 41 V46 H0Z"
+            fill="#dcff1a"
+          />
+          <path d="M0 0H86V1.4H0Z" fill="#dcff1a" />
+        </svg>
+        <Print top={95} left={41} size={7.2} className="font-bold">
+          427 m long
+        </Print>
+        <Print top={122} left={6} size={7.2} className="font-bold text-[#101010]">
+          72 m down
+        </Print>
+      </>
+    ),
+  },
+
+  // A gold box, the way the big adventures used to be sold
+  "dust-crown": {
+    spine: "box-gold text-[#3b2005]",
+    front: "box-gold text-[#3b2005]",
+    art: {
+      top: 46,
+      left: 8,
+      width: 70,
+      height: 79,
+      crop: { x: 17, y: 5, w: 47 },
+      className: "rounded-t-[35cqw] border-[1cqw] border-[#3b2005]",
+    },
+    stickerTop: 104,
+    print: () => (
+      <>
+        <Shape
+          area={{ top: 3.5, left: 3.5, width: 79, height: 126.4 }}
+          className="border-[0.7cqw] border-[#3b2005]"
+        />
+        <Print top={9} left={0} size={15.5} className="w-[86cqw] text-center font-crown">
+          DUST
+        </Print>
+        <Print top={25} left={0} size={15.5} className="w-[86cqw] text-center font-crown">
+          CROWN
+        </Print>
+      </>
+    ),
+  },
+
+  // Sterile packaging, with the creator's logo in full
+  opensurgery: {
+    spine: "bg-[#12908c] text-white",
+    front: "bg-[#f4f8f8] text-[#0c4f55]",
+    art: { top: 25, height: 79, crop: { x: 23, y: 2, w: 54 } },
+    stickerTop: 29,
+    print: () => (
+      <>
+        <Print top={5} size={7.6} className="font-bold">
+          Keyhole surgery
+        </Print>
+        <Print top={13.8} size={5.6}>
+          Take out a gallbladder
+        </Print>
+        <Shape area={{ top: 22, height: 3 }} className="bg-[#12908c]" />
+        <svg
+          viewBox="0 0 86 29.4"
+          className="absolute"
+          style={areaStyle({ top: 104, height: 29.4 })}
+        >
+          <path
+            d="M0 16H22L26 11L30 16H36L40 21L46 4L52 26L56 16H64L68 12L72 16H86"
+            fill="none"
+            stroke="#12908c"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </>
+    ),
+  },
+
+  // A folded city map
+  "true-scale-earth": {
+    spine: "bg-[#1f7a5c] text-white",
+    front: "box-map text-[#15382d]",
+    art: {
+      top: 57,
+      left: 6,
+      width: 74,
+      height: 62,
+      crop: { x: 2, y: 3, w: 58 },
+      className: "border-[1.4cqw] border-white shadow-[0_1cqw_2cqw_#0004]",
+    },
+    stickerTop: 61,
+    print: () => (
+      <>
+        <Print top={6} size={16.8} className="font-poster">
+          TRUE SCALE
+        </Print>
+        <Print top={29} size={16.8} className="font-poster">
+          EARTH
+        </Print>
+        <Print
+          top={29.5}
+          left={50}
+          size={9}
+          className="bg-[#e4572e] px-[2.4cqw] py-[2cqw] font-bold text-white"
+        >
+          1 : 1
+        </Print>
+        <Print top={123} size={6.4} className="font-bold">
+          Vancouver
+        </Print>
+        <Print top={123.8} left={47} size={5}>
+          49° N 123° W
+        </Print>
+      </>
+    ),
+  },
+
+  // An airmail envelope, for a game about a paper airplane
+  "thirty-floors-up": {
+    spine: "bg-[#1f55c4] text-white",
+    front: "box-airmail text-[#1b3f9c]",
+    art: { top: 57, left: 6, width: 74, height: 70.4, crop: { x: 36.6, y: 27.6, w: 42.4 } },
+    stickerTop: 61,
+    print: () => (
+      <>
+        <Shape area={{ top: 6, left: 6, width: 74, height: 51 }} className="bg-[#fffdf7]" />
+        <Print top={12} left={10} size={13.4} className="heading">
+          Thirty
+        </Print>
+        <Print top={25} left={10} size={13.4} className="heading">
+          Floors
+        </Print>
+        <Print top={38} left={10} size={13.4} className="heading">
+          Up
+        </Print>
+        <svg
+          viewBox="0 0 24 34"
+          className="absolute"
+          style={areaStyle({ top: 10, left: 55, width: 21, height: 29.75 })}
+        >
+          <path
+            d="M1 1H23V33H1Z"
+            fill="#fffdf7"
+            stroke="#d3342f"
+            strokeWidth="1.6"
+            strokeDasharray="1.6 1.2"
+          />
+          <path d="M4 4H20V30H4Z" fill="#9cd0f5" />
+          <path d="M5.500 19L18.500 10L14.500 23L11.500 19.500Z" fill="#fff" />
+          <path d="M18.500 10L11.500 19.500L11 23.500L13 21.200Z" fill="#1b3f9c" />
+        </svg>
+      </>
+    ),
+  },
+};
