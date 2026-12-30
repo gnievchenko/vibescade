@@ -11,7 +11,7 @@ import { scoresReachable } from "../lib/scores";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { PageHeader } from "../components/PageHeader";
 import { PlayLink } from "../components/PlayLink";
-import { pixelRowColor } from "../components/PixelTable";
+import { pixelRowColor } from "../components/RankingsPanel";
 
 type TabId = "hottest" | "most-played" | "most-upvoted" | "creators";
 
