@@ -118,6 +118,15 @@
       "socialUrl": "https://x.com/edfazolo",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2128587954226388992/ks3XmxVT_400x400.jpg"
+    },
+    {
+      "id": "humphrey_hack",
+      "handle": "humphrey_hack",
+      "displayName": "Psyduck",
+      "bio": "Made Slice That Fish!",
+      "socialUrl": "https://x.com/humphrey_hack",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1490149242031071234/vSHBhtKd_400x400.jpg"
     }
   ],
   "games": [
@@ -313,6 +322,22 @@
       "videoUrl": "https://neongamewall.com/media/dust-crown-ride.mp4",
       "controls": ["keyboard", "gamepad"],
       "addedAt": "2026-12-30T20:00:00Z"
+    },
+    {
+      "slug": "slice-that-fish",
+      "title": "Slice That Fish!",
+      "tagline": "Chop your dinner before it starts dancing.",
+      "description": "Be the chef and chase 14 kinds of fish across a chopping board, through 20 levels. They hop, fake a jump and charge the spot you just chopped, and if you miss a few swings they put on a show. Or be the fish: pick one of 18 knives to dodge and see how long you last.\n\nControls: click, tap or press Space to slice or dodge, T to taunt, WASD or arrow keys to move around the board, F to find the fish, R to retry, P to pause, M for sound. On a phone, hold it sideways. In English and Chinese.",
+      "gameUrl": "https://humpy2887.itch.io/slice-that-fish",
+      "category": "arcade",
+      "tags": ["fish", "cooking", "kitchen", "chef", "knife", "food", "music", "funny", "reaction"],
+      "creatorId": "humphrey_hack",
+      "thumbnailUrl": "https://img.itch.zone/aW1nLzM1MTEzMTMyLmpwZw==/original/fNYt1k.jpg",
+      "videoUrl": "",
+      "xVideoPostId": "2138147886370300349",
+      "controls": ["mouse", "keyboard", "touch"],
+      "landscape": true,
+      "addedAt": "2026-12-30T22:48:00Z"
     },
     {
       "slug": "opensurgery",
