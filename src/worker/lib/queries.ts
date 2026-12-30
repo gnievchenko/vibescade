@@ -9,6 +9,7 @@ import {
   VALID_CATEGORY_IDS,
 } from "../../shared/types";
 import { computeHotScore, rankGames, sortGames, type GameSort } from "../../shared/ranking";
+import { matchesSearch } from "../../shared/search";
 import { slugify } from "./security";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -158,22 +159,15 @@ export async function listPublishedGames(
     bindings.push(options.category);
   }
 
-  if (options.search && options.search.trim().length > 0) {
-    const q = `%${options.search.trim().toLowerCase()}%`;
-    conditions.push(
-      "(LOWER(g.title) LIKE ? OR LOWER(g.tagline) LIKE ? OR LOWER(g.description) LIKE ? OR LOWER(c.display_name) LIKE ? OR LOWER(c.handle) LIKE ?)",
-    );
-    bindings.push(q, q, q, q, q);
-  }
-
   const sql = `${BASE_GAME_SELECT} WHERE ${conditions.join(" AND ")}`;
   const { results } = await db
     .prepare(sql)
     .bind(...bindings)
     .all<RawGameRow>();
 
+  const { search } = options;
   const games = sortGames(
-    (results ?? []).map(mapGameRow),
+    (results ?? []).map(mapGameRow).filter((game) => !search || matchesSearch(game, search)),
     options.sort ?? "hottest",
   );
 

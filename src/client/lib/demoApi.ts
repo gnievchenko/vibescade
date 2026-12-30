@@ -13,6 +13,7 @@ import {
   rankGames,
   sortGames,
 } from "../../shared/ranking";
+import { matchesSearch } from "../../shared/search";
 import { fetchScores, SCORES_URL, sendVote } from "./scores";
 import { fetchSubmittedGames } from "./submissions";
 import type { Api } from "./api";
@@ -39,7 +40,8 @@ function saveUpvotes(upvotes: Set<string>) {
 const upvotes = loadUpvotes();
 
 type Creator = (typeof catalog.creators)[number];
-type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt" | "controls"> & {
+type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt" | "controls" | "tags"> & {
+  tags?: string[];
   controls?: string[];
   addedAt: number;
   creator: Creator;
@@ -102,6 +104,7 @@ async function buildGames(): Promise<GameItem[]> {
       gameUrl: game.gameUrl,
       category: game.category as GameCategoryId,
       moreCategories: game.moreCategories as GameCategoryId[] | undefined,
+      tags: game.tags,
       thumbnailUrl: game.thumbnailUrl,
       thumbnailPosition: game.thumbnailPosition,
       videoUrl: game.videoUrl,
@@ -178,18 +181,10 @@ export const demoApi: Api = {
   },
 
   getGames: async ({ category, q, sort }) => {
-    const query = q?.trim().toLowerCase();
     const games = (await buildGames()).filter(
       (game) =>
         (!category || getGameCategories(game).some((id) => id === category)) &&
-        (!query ||
-          [
-            game.title,
-            game.tagline,
-            game.description,
-            game.creator.displayName,
-            game.creator.handle,
-          ].some((text) => text.toLowerCase().includes(query))),
+        (!q || matchesSearch(game, q)),
     );
     return { games: sortGames(games, parseGameSort(sort)) };
   },
