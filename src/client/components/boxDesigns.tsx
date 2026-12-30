@@ -413,6 +413,48 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // Straight off the chopping board, with the last word cut in two
+  "slice-that-fish": {
+    spine: "bg-[#1f6f8b] text-white",
+    front: "bg-[#f7efdc] text-[#4a2412]",
+    art: {
+      top: 0,
+      height: 88,
+      crop: { x: 34.8, y: 5, w: 30 },
+      src: "https://img.itch.zone/aW1hZ2UvNTc5NDU2My8zNTExMzE1OC5qcGc=/original/vjUrlA.jpg",
+    },
+    stickerTop: 70,
+    print: () => (
+      <>
+        <Shape
+          area={{ top: 88, height: 4.4 }}
+          className="border-y-[1cqw] border-[#1f6f8b] bg-[#f7efdc]"
+        />
+        <Print top={95.5} left={6} size={12.4} className="font-extrabold">
+          SLICE THAT
+        </Print>
+        <Print
+          top={105}
+          left={4.6}
+          size={29}
+          className="font-extrabold text-[#e0482a]"
+          style={{ clipPath: "polygon(0 0, 100% 0, 100% 44%, 0 60%)" }}
+        >
+          FISH!
+        </Print>
+        <Print
+          top={106.6}
+          left={7.6}
+          size={29}
+          className="font-extrabold text-[#e0482a]"
+          style={{ clipPath: "polygon(0 60%, 100% 44%, 100% 110%, 0 110%)" }}
+        >
+          FISH!
+        </Print>
+      </>
+    ),
+  },
+
   // Sterile packaging, with the creator's logo in full
   opensurgery: {
     spine: "bg-[#12908c] text-white",
