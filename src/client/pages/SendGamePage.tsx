@@ -188,11 +188,12 @@ export const SendGamePage: React.FC = () => {
             <span className="mt-2 font-semibold">
               {video ? "Choose a different video" : "Choose a video"}
             </span>
-            <span className="text-lilac">MP4, MOV or WebM, up to 25 MB. It plays without sound on the shelf.</span>
+            <span className="text-lilac">MP4, MOV or WebM, up to 25 MB</span>
             <input
               type="file"
               accept={VIDEO_TYPES.join(",")}
               aria-labelledby="clip-label"
+              aria-describedby="clip-tips"
               className="sr-only"
               onChange={(e) => {
                 pickVideo(e.target.files?.[0]);
@@ -200,6 +201,12 @@ export const SendGamePage: React.FC = () => {
               }}
             />
           </label>
+          <p id="clip-tips" className="mt-2 text-lilac">
+            <strong className="font-semibold text-white">Works best:</strong> 10 to 20 seconds of
+            gameplay as an MP4 (H.264), in landscape 16:9 at 1280 × 720 or 1920 × 1080. Keep the
+            action in the middle, because the box on the shelf cuts off the sides. It plays without
+            sound.
+          </p>
         </div>
 
         <div>
