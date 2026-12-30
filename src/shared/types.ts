@@ -47,6 +47,8 @@ export interface GameItem {
   /** CSS object-position that keeps the subject in view when box art is cropped. */
   thumbnailPosition?: string;
   videoUrl: string;
+  /** Id of an X post whose video plays on the game page instead of videoUrl. */
+  xVideoPostId?: string;
   status: GameStatus;
   isFeatured: boolean;
   playCount: number;

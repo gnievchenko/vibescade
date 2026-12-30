@@ -104,7 +104,16 @@ export const GameDetailPage: React.FC = () => {
         <div className="min-w-0 lg:col-span-8">
           {/* TV set playing the gameplay clip */}
           <div className="bg-ink p-3 shadow-[10px_12px_0_#0b041899] sm:p-5">
-            {game.videoUrl ? (
+            {game.xVideoPostId ? (
+              <iframe
+                src={`https://twitter.com/i/videos/tweet/${game.xVideoPostId}`}
+                title={`${game.title} video on X`}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                scrolling="no"
+                className="block aspect-video w-full border-0 bg-black"
+              />
+            ) : game.videoUrl ? (
               <video
                 src={game.videoUrl}
                 poster={game.thumbnailUrl}

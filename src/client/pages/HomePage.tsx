@@ -290,7 +290,7 @@ export const HomePage: React.FC = () => {
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-6 px-5 py-11">
           <div className="max-w-[640px]">
             <h2 className="heading text-[clamp(34px,4vw,48px)]">
-              Built a vibecoded game?
+              Vibecoded a game?
             </h2>
             <p className="mt-2 text-[19px] font-medium">
               {IS_DEMO
@@ -302,7 +302,7 @@ export const HomePage: React.FC = () => {
             to="/submit"
             className="btn btn-sun px-8 text-[22px]"
           >
-            Submit a game
+            Submit it!
           </Link>
         </div>
       </section>
