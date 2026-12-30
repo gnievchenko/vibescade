@@ -17,6 +17,8 @@ export const VALID_CATEGORY_IDS = new Set<string>(
   GAME_CATEGORIES.map((c) => c.id),
 );
 
+export type GameControl = "keyboard" | "mouse" | "touch" | "gamepad";
+
 export type GameStatus = "pending" | "published" | "rejected";
 
 export interface CreatorSummary {
@@ -48,6 +50,10 @@ export interface GameItem {
   videoUrl: string;
   /** Id of an X post whose video plays on the game page instead of videoUrl. */
   xVideoPostId?: string;
+  /** What the game can be played with. Missing when nobody has checked. */
+  controls?: GameControl[];
+  /** True when phones have to be held sideways. */
+  landscape?: boolean;
   status: GameStatus;
   isFeatured: boolean;
   playCount: number;
@@ -128,6 +134,8 @@ export interface GameScore {
 export interface HomePayload {
   /** Hand-picked games for the carousel at the top of the homepage, in order. */
   curated: GameItem[];
+  /** Themed shelves below the main one. Only the static site has them. */
+  collections?: { title: string; games: GameItem[] }[];
   hottest: GameItem[];
   mostPlayed: GameItem[];
   mostUpvoted: GameItem[];
@@ -176,6 +184,23 @@ export function getCategoryLabels(
     .map((id) => getCategoryMeta(id).label)
     .join(", ");
 }
+
+/** Whether a game is known to play by touch. */
+export const playsOnPhone = (game: Pick<GameItem, "controls">): boolean =>
+  Boolean(game.controls?.includes("touch"));
+
+/** What a game is played with, such as "Keyboard or gamepad". */
+export function getControlsLabel(game: Pick<GameItem, "controls">): string {
+  const controls = game.controls ?? [];
+  if (controls.includes("touch")) return "Phone or computer";
+  const label = controls.includes("gamepad")
+    ? [controls.slice(0, -1).join(", "), controls.at(-1)].join(" or ")
+    : controls.join(" and ");
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+
+/** Below this, a play count says more about the site's age than about the game. */
+export const MIN_PLAYS_SHOWN = 10;
 
 export function formatCompactNumber(value: number): string {
   if (value >= 1_000_000) {

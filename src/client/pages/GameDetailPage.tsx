@@ -7,7 +7,7 @@ import {
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
-import { HAS_SCORES } from "../lib/demoMode";
+import { ControlsNote } from "../components/ControlsNote";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { CategoryIcon, getCategoryColor } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
@@ -169,11 +169,12 @@ export const GameDetailPage: React.FC = () => {
               Play now
             </PlayLink>
             <p className="mt-3 text-center text-lilac">
-              Game website: <span className="text-white">{gameHost}</span>
+              Opens <span className="text-white">{gameHost}</span> in a new tab
             </p>
+            <ControlsNote game={game} detailed className="mt-1 justify-center" />
 
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <UpvoteButton game={game} onUpvoteChange={handleUpvoteChange} />
+              <UpvoteButton labelled game={game} onUpvoteChange={handleUpvoteChange} />
               <button
                 type="button"
                 onClick={handleCopyShare}
@@ -193,18 +194,22 @@ export const GameDetailPage: React.FC = () => {
               </button>
             </div>
 
+            {game.playCount + game.upvoteCount > 0 && (
             <dl className="mt-6 space-y-3 bg-void p-4 font-pixel text-[13px]">
-              {HAS_SCORES && (
+              {game.playCount > 0 && (
                 <div className="flex justify-between gap-3 text-aqua">
                   <dt>Plays</dt>
                   <dd>{game.playCount.toLocaleString("en-US")}</dd>
                 </div>
               )}
-              <div className="flex justify-between gap-3 text-sun">
-                <dt>Upvotes</dt>
-                <dd>{game.upvoteCount.toLocaleString("en-US")}</dd>
-              </div>
+              {game.upvoteCount > 0 && (
+                <div className="flex justify-between gap-3 text-sun">
+                  <dt>Upvotes</dt>
+                  <dd>{game.upvoteCount.toLocaleString("en-US")}</dd>
+                </div>
+              )}
             </dl>
+            )}
           </div>
 
           <div className="panel p-6">

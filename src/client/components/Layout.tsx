@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { Search, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { Logo } from "./Logo";
 
@@ -53,6 +53,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     navigate(qs ? `/?${qs}` : "/");
   };
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => setMenuOpen(false), [location]);
+
+  const links = [
+    ["/", "Arcade"],
+    ...(HAS_SCORES ? [["/rankings", "Game rankings"]] : []),
+    ["/creators", "Creators"],
+  ];
+
   // The homepage shows the large logo in its hero instead; search results have no hero.
   const showLogo = location.pathname !== "/" || Boolean(urlQ);
 
@@ -68,32 +77,26 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="z-40 bg-dusk sm:sticky sm:top-0">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-4 gap-y-2 px-5 py-3 sm:gap-x-6">
+      <header className="sticky top-0 z-40 bg-dusk">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-2 md:gap-6 md:py-3">
           {showLogo && (
             <Link to="/" className="shrink-0" aria-label="Vibescade home">
-              <Logo className="block h-9 w-auto" />
+              <Logo className="block h-6 w-auto md:h-9" />
             </Link>
           )}
 
-          <nav className="mr-auto flex items-center gap-5">
-            <Link to="/" className={navLinkClass("/")}>
-              Arcade
-            </Link>
-            {HAS_SCORES && (
-              <Link to="/rankings" className={navLinkClass("/rankings")}>
-                Game rankings
+          <nav className="mr-auto hidden items-center gap-5 md:flex">
+            {links.map(([to, label]) => (
+              <Link key={to} to={to} className={navLinkClass(to)}>
+                {label}
               </Link>
-            )}
-            <Link to="/creators" className={navLinkClass("/creators")}>
-              Creators
-            </Link>
+            ))}
           </nav>
 
           <form
             onSubmit={handleSearchSubmit}
             role="search"
-            className="relative min-w-0 flex-[1_1_130px] sm:max-w-[280px]"
+            className="relative min-w-0 flex-1 md:max-w-[280px]"
           >
             <Search
               aria-hidden="true"
@@ -105,7 +108,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
               aria-label="Search games or creators"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Search games"
+              placeholder="Search"
               className="field pl-9 pr-11"
             />
             {searchValue && (
@@ -120,10 +123,41 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             )}
           </form>
 
-          <Link to="/submit" className="btn btn-sun">
+          <Link to="/submit" className="btn btn-dark hidden shrink-0 md:inline-flex">
             Submit a game
           </Link>
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-expanded={menuOpen}
+            aria-controls="phone-menu"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            className="btn btn-dark w-11 shrink-0 px-0 md:hidden"
+          >
+            {menuOpen ? (
+              <X aria-hidden="true" className="h-6 w-6" />
+            ) : (
+              <Menu aria-hidden="true" className="h-6 w-6" />
+            )}
+          </button>
         </div>
+
+        {menuOpen && (
+          <nav
+            id="phone-menu"
+            className="absolute inset-x-0 top-full flex flex-col bg-ink px-5 pb-5 pt-2 text-lg shadow-[0_8px_0_#15052788] md:hidden"
+          >
+            {links.map(([to, label]) => (
+              <Link key={to} to={to} onClick={() => setMenuOpen(false)} className={navLinkClass(to)}>
+                {label}
+              </Link>
+            ))}
+            <Link to="/submit" onClick={() => setMenuOpen(false)} className="btn btn-hot mt-4">
+              Submit a game
+            </Link>
+          </nav>
+        )}
       </header>
 
       <main className="flex-1">{children}</main>

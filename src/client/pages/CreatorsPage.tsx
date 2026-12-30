@@ -64,7 +64,7 @@ export const CreatorsPage: React.FC = () => {
                     {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"}
                   </span>
                   {/* Same arrow and number as the games' upvote button, but only a total */}
-                  {HAS_SCORES && (
+                  {HAS_SCORES && creator.totalUpvotes > 0 && (
                     <span className="inline-flex items-center gap-1 font-semibold">
                       <ArrowUp aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
                       {formatCompactNumber(creator.totalUpvotes)}

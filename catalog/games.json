@@ -1,5 +1,15 @@
 {
   "curated": ["hot-run", "sanki-90", "no-flat-ground"],
+  "collections": [
+    {
+      "title": "All downhill from here",
+      "games": ["sanki-90", "downhill-sf", "no-flat-ground"]
+    },
+    {
+      "title": "The Cold Bore campaign",
+      "games": ["cold-bore", "hot-run", "backwater", "danger-close", "white-hot"]
+    }
+  ],
   "creators": [
     {
       "id": "alexmichael",
@@ -104,6 +114,7 @@
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-hotrun-1920.webp",
       "thumbnailPosition": "85% 50%",
       "videoUrl": "https://coldbore.alexmichael.net/media/clip-hotrun.mp4",
+      "controls": ["mouse", "keyboard", "touch"],
       "addedAt": "2026-12-30"
     },
     {
@@ -117,6 +128,7 @@
       "thumbnailUrl": "https://downhill-sf.pages.dev/preview.jpg",
       "thumbnailPosition": "45% 50%",
       "videoUrl": "videos/downhill-sf.mp4",
+      "controls": ["keyboard"],
       "addedAt": "2026-12-30T19:00:00Z"
     },
     {
@@ -130,6 +142,7 @@
       "thumbnailUrl": "thumbnails/sanki-90.jpg",
       "thumbnailPosition": "2% 50%",
       "videoUrl": "videos/sanki-90.mp4",
+      "controls": ["keyboard", "mouse"],
       "addedAt": "2026-12-30"
     },
     {
@@ -143,6 +156,7 @@
       "thumbnailUrl": "thumbnails/real-formula-racing.jpg",
       "thumbnailPosition": "50% 50%",
       "videoUrl": "videos/real-formula-racing.mp4",
+      "controls": ["keyboard", "gamepad", "touch"],
       "addedAt": "2026-12-30T19:00:00Z"
     },
     {
@@ -159,6 +173,8 @@
       "thumbnailUrl": "https://lethalreflex.com/card.jpg",
       "thumbnailPosition": "10% 50%",
       "videoUrl": "videos/lethal-reflex.mp4",
+      "controls": ["mouse", "keyboard", "touch"],
+      "landscape": true,
       "addedAt": "2026-12-30",
       "xVideoPostId": "2137504162640499110"
     },
@@ -171,8 +187,9 @@
       "category": "action",
       "creatorId": "higgsfield_ai",
       "thumbnailUrl": "https://tordam.pages.dev/bu7cxgtbff4g/start/card.jpg",
-      "thumbnailPosition": "50% 50%",
+      "thumbnailPosition": "82% 50%",
       "videoUrl": "https://neongamewall.com/media/tordam-match.mp4",
+      "controls": ["keyboard", "mouse"],
       "addedAt": "2026-12-30T20:00:00Z"
     },
     {
@@ -189,6 +206,7 @@
       "thumbnailUrl": "https://kerem-turhan.github.io/fall-up/card.jpg",
       "thumbnailPosition": "38% 50%",
       "videoUrl": "videos/fall-up.mp4",
+      "controls": ["keyboard", "touch"],
       "addedAt": "2026-12-30T19:00:00Z"
     },
     {
@@ -201,6 +219,7 @@
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/gunship-1400.webp",
       "videoUrl": "https://coldbore.alexmichael.net/media/gunship.mp4",
+      "controls": ["mouse", "keyboard", "touch"],
       "addedAt": "2026-12-30"
     },
     {
@@ -216,6 +235,7 @@
       "creatorId": "split82",
       "thumbnailUrl": "https://img.itch.zone/aW1nLzM0MDUxODY0LnBuZw==/original/zeHOvp.png",
       "videoUrl": "videos/no-flat-ground.mp4",
+      "controls": ["keyboard", "touch"],
       "addedAt": "2026-12-30T19:00:00Z"
     },
     {
@@ -227,8 +247,9 @@
       "category": "racing",
       "creatorId": "higgsfield_ai",
       "thumbnailUrl": "https://neongamewall.com/covers/dust-crown.jpg",
-      "thumbnailPosition": "50% 50%",
+      "thumbnailPosition": "44% 50%",
       "videoUrl": "https://neongamewall.com/media/dust-crown-ride.mp4",
+      "controls": ["keyboard", "gamepad"],
       "addedAt": "2026-12-30T20:00:00Z"
     },
     {
@@ -241,6 +262,7 @@
       "creatorId": "samaralihussain",
       "thumbnailUrl": "https://www.opensurgery.com/opensurgery-browser.png",
       "videoUrl": "https://www.opensurgery.com/media/simulator-demo.mp4",
+      "controls": ["mouse"],
       "addedAt": "2026-12-30"
     },
     {
@@ -254,6 +276,8 @@
       "thumbnailUrl": "https://truescale.earth/preview.jpg",
       "thumbnailPosition": "30% 50%",
       "videoUrl": "videos/true-scale-earth.mp4",
+      "controls": ["keyboard", "mouse", "touch"],
+      "landscape": true,
       "addedAt": "2026-12-30T19:00:00Z"
     },
     {
@@ -264,9 +288,10 @@
       "gameUrl": "https://coldbore.alexmichael.net/sniper/",
       "category": "action",
       "creatorId": "alexmichael",
-      "thumbnailUrl": "https://coldbore.alexmichael.net/media/og.jpg",
-      "thumbnailPosition": "0% 50%",
+      "thumbnailUrl": "https://coldbore.alexmichael.net/media/sniper-1400.webp",
+      "thumbnailPosition": "58% 100%",
       "videoUrl": "https://coldbore.alexmichael.net/media/sniper.mp4",
+      "controls": ["keyboard", "mouse", "touch"],
       "addedAt": "2026-12-30"
     },
     {
@@ -278,8 +303,9 @@
       "category": "3d-flight",
       "creatorId": "danielmagill_",
       "thumbnailUrl": "https://cdn.vibegamer.io/submissions/dcc10e0d-735b-4ba2-ad62-64eebcd41d81-thirty-floors-up-cover.jpg",
-      "thumbnailPosition": "78% 50%",
+      "thumbnailPosition": "62% 50%",
       "videoUrl": "https://cdn.vibegamer.io/submissions/821bb5d3-cec4-4295-8fe4-fcb1637d5626-thirty-floors-up-trailer.mp4",
+      "controls": ["keyboard", "mouse", "gamepad"],
       "addedAt": "2026-12-30T19:00:00Z"
     },
     {
@@ -295,6 +321,7 @@
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-apache-1920.webp",
       "videoUrl": "https://coldbore.alexmichael.net/media/clip-apache.mp4",
+      "controls": ["mouse", "keyboard", "touch"],
       "addedAt": "2026-12-30"
     },
     {
@@ -306,7 +333,9 @@
       "category": "action",
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/s-boat-1920.webp",
+      "thumbnailPosition": "12% 50%",
       "videoUrl": "https://coldbore.alexmichael.net/media/clip-boat.mp4",
+      "controls": ["mouse", "keyboard", "touch"],
       "addedAt": "2026-12-30"
     }
   ]

@@ -1,4 +1,5 @@
 import React from "react";
+import { ExternalLink } from "lucide-react";
 import type { GameItem } from "../../shared/types";
 import { getPlayUrl, IS_DEMO } from "../lib/demoMode";
 import { countPlay } from "../lib/scores";
@@ -27,6 +28,8 @@ export const PlayLink: React.FC<{
       }}
     >
       {children}
+      <ExternalLink aria-hidden="true" className="h-[0.8em] w-[0.8em] shrink-0" strokeWidth={2.5} />
+      <span className="sr-only">(opens in a new tab)</span>
     </a>
   );
 };
