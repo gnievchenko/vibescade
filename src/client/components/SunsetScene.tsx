@@ -5,6 +5,15 @@ export const HERO_GRID =
   "mx-auto grid max-w-[1280px] gap-x-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]";
 
 /**
+ * Gaps across the sun, which is 470 units tall. They start just above its middle, thin,
+ * and get thicker toward the bottom. The logo's edges fall between two gaps.
+ */
+const SUN_GAPS = Array.from({ length: 13 }, (_, i) => ({
+  y: 203 + i * 20,
+  height: 2.5 + i * 0.9,
+}));
+
+/**
  * Decorative sunset, grid and palm trees behind the homepage hero. The sun follows the
  * logo's column, so the carousel never covers it, and sets on a horizon at a fixed height.
  */
@@ -21,18 +30,19 @@ export const SunsetScene: React.FC = () => (
               <stop offset="0" stopColor="#fff0a0" />
               <stop offset="1" stopColor="#ff5a6e" />
             </linearGradient>
-            {/* The gaps stay clear of the logo's top and bottom edges at every window size,
-                or a gap and the letters would read as one line */}
-            <clipPath id="sunset-stripes">
-              <path d="M0 0h470V209H0zM0 221h470V286H0zM0 302h470V316H0zM0 334h470V374H0zM0 396h470V470H0z" />
-            </clipPath>
+            <mask id="sunset-stripes">
+              <rect width="470" height="470" fill="#fff" />
+              {SUN_GAPS.map(({ y, height }) => (
+                <rect key={y} y={y} width="470" height={height} fill="#000" />
+              ))}
+            </mask>
           </defs>
           <circle
             cx="235"
             cy="235"
             r="235"
             fill="url(#sunset-sun)"
-            clipPath="url(#sunset-stripes)"
+            mask="url(#sunset-stripes)"
           />
         </svg>
       </div>
