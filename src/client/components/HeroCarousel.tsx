@@ -19,7 +19,7 @@ export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
 
     <div className="relative mx-auto max-w-[1000px] px-5 pb-14 pt-6 sm:pt-8">
       <h1>
-        <Logo tagline="the arcade for vibecoded games" className="mx-auto block w-full max-w-[900px]" />
+        <Logo tagline="play in your browser" className="mx-auto block w-full max-w-[900px]" />
       </h1>
 
       {games.length > 0 && <Carousel games={games} />}
