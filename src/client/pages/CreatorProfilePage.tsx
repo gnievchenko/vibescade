@@ -58,7 +58,7 @@ export const CreatorProfilePage: React.FC = () => {
   const { creator, games } = data;
   const links = [
     { url: creator.socialUrl, label: "Social profile" },
-    { url: creator.websiteUrl, label: "Website" },
+    { url: creator.websiteUrl, label: `${creator.displayName}’s website` },
   ].filter((link) => link.url);
 
   return (

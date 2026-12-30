@@ -36,6 +36,7 @@ interface RawGameRow {
   creator_display_name: string;
   creator_avatar_url: string;
   creator_social_url: string;
+  creator_website_url: string;
   recent_plays: number;
   recent_upvotes: number;
   upvoted_by_me?: number;
@@ -84,6 +85,7 @@ function mapGameRow(row: RawGameRow): GameItem {
       displayName: row.creator_display_name,
       avatarUrl: row.creator_avatar_url,
       socialUrl: row.creator_social_url,
+      websiteUrl: row.creator_website_url,
     },
   };
 }
@@ -129,6 +131,7 @@ const BASE_GAME_SELECT = `
     c.display_name AS creator_display_name,
     c.avatar_url AS creator_avatar_url,
     c.social_url AS creator_social_url,
+    c.website_url AS creator_website_url,
     (SELECT COUNT(*) FROM play_events pe WHERE pe.game_id = g.id AND pe.created_at >= ?) AS recent_plays,
     (SELECT COUNT(*) FROM upvotes u WHERE u.game_id = g.id AND u.created_at >= ?) AS recent_upvotes,
     (SELECT COUNT(*) FROM upvotes u2 WHERE u2.game_id = g.id AND u2.visitor_hash = ?) AS upvoted_by_me

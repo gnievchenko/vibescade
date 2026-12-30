@@ -64,6 +64,7 @@ export interface GameItem {
     displayName: string;
     avatarUrl: string;
     socialUrl: string;
+    websiteUrl: string;
   };
 }
 

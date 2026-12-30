@@ -161,7 +161,7 @@ export const GameDetailPage: React.FC = () => {
               Play now
             </a>
             <p className="mt-3 text-center text-lilac">
-              Opens at <span className="text-white">{gameHost}</span>
+              Game website: <span className="text-white">{gameHost}</span>
             </p>
 
             <div className="mt-5 grid grid-cols-2 gap-3">
@@ -216,17 +216,31 @@ export const GameDetailPage: React.FC = () => {
                 </span>
               </span>
             </Link>
-            {game.creator.socialUrl && (
-              <a
-                href={game.creator.socialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-sun"
-              >
-                Follow @{game.creator.handle}
-                <ExternalLink aria-hidden="true" className="h-4 w-4" />
-              </a>
-            )}
+            <div className="mt-3 flex flex-col items-start">
+              {[
+                {
+                  url: game.creator.socialUrl,
+                  label: `Follow @${game.creator.handle}`,
+                },
+                {
+                  url: game.creator.websiteUrl,
+                  label: `${game.creator.displayName}’s website`,
+                },
+              ]
+                .filter((link) => link.url)
+                .map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-sun"
+                  >
+                    {link.label}
+                    <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </a>
+                ))}
+            </div>
           </div>
         </aside>
 

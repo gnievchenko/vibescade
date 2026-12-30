@@ -22,7 +22,7 @@
       "displayName": "ganma_cat",
       "bio": "Made Lethal Reflex, a one-hit sword duel for the browser.",
       "socialUrl": "https://x.com/ganma_cat",
-      "websiteUrl": "https://lethalreflex.com/en"
+      "websiteUrl": ""
     },
     {
       "id": "samaralihussain",
@@ -30,7 +30,7 @@
       "displayName": "Samar Ali Hussain",
       "bio": "Resident surgeon who made OpenSurgery with Aamal Abbas Hussain.",
       "socialUrl": "https://x.com/SamarAliHussain",
-      "websiteUrl": "https://www.opensurgery.com/"
+      "websiteUrl": ""
     },
     {
       "id": "higgsfield_ai",
@@ -38,7 +38,7 @@
       "displayName": "Higgsfield AI",
       "bio": "AI video and game studio. Made Downhill SF.",
       "socialUrl": "https://x.com/higgsfield_ai",
-      "websiteUrl": "https://downhill-sf.pages.dev/"
+      "websiteUrl": "https://higgsfield.ai/"
     },
     {
       "id": "danielmagill_",
@@ -46,7 +46,7 @@
       "displayName": "Daniel Magill",
       "bio": "Made Thirty Floors Up, a paper airplane flight over Manhattan.",
       "socialUrl": "https://x.com/danielmagill_",
-      "websiteUrl": "https://claude.ai/artifact/7oqt7kpFXbzUNrziLSJQ9C"
+      "websiteUrl": "https://danielmagill.com/"
     },
     {
       "id": "mddevad",
@@ -54,7 +54,7 @@
       "displayName": "Dev",
       "bio": "Made Real Formula Racing.",
       "socialUrl": "https://x.com/MDdevaD",
-      "websiteUrl": "https://f1-race-theta.vercel.app/"
+      "websiteUrl": "https://devadhathan.com/"
     },
     {
       "id": "casualisaiah",
@@ -62,7 +62,7 @@
       "displayName": "Isaiah Macadam",
       "bio": "Building True Scale Earth, an open source copy of real cities at full size.",
       "socialUrl": "https://x.com/casualisaiah",
-      "websiteUrl": "https://truescale.earth/"
+      "websiteUrl": ""
     },
     {
       "id": "mkeremturhan",
@@ -70,15 +70,15 @@
       "displayName": "Kerem Turhan",
       "bio": "Made Fall Up.",
       "socialUrl": "https://x.com/mkeremturhan",
-      "websiteUrl": "https://kerem-turhan.github.io/fall-up/"
+      "websiteUrl": ""
     },
     {
       "id": "split82",
-      "handle": "split82",
-      "displayName": "Split82",
-      "bio": "Made No Flat Ground.",
-      "socialUrl": "https://x.com/split82",
-      "websiteUrl": "https://split82.itch.io/no-flat-ground"
+      "handle": "Split82",
+      "displayName": "Jan “Split” Ilavsky",
+      "bio": "Creator of Beat Saber. Made No Flat Ground.",
+      "socialUrl": "https://x.com/Split82",
+      "websiteUrl": ""
     }
   ],
   "games": [
