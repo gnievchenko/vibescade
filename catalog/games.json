@@ -6,7 +6,8 @@
       "displayName": "Alex Michael",
       "bio": "Made Cold Bore, a set of cinematic military games that link up into one eight-mission campaign.",
       "socialUrl": "https://x.com/alexmichael",
-      "websiteUrl": "https://coldbore.alexmichael.net/"
+      "websiteUrl": "https://alexmichael.net/",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2102545078887530496/DFaZHwA4_400x400.jpg"
     },
     {
       "id": "wyzga",
@@ -14,7 +15,8 @@
       "displayName": "Dariusz Wyżga",
       "bio": "Made Sanki ’90, a sledding game set among the Polish apartment blocks of the 1990s.",
       "socialUrl": "https://x.com/wyzga",
-      "websiteUrl": "https://web.wyzga.com/sanki90/"
+      "websiteUrl": "https://wyzga.com/",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2079272166147727360/mlP1uJBg_400x400.jpg"
     },
     {
       "id": "ganma_cat",
@@ -22,7 +24,8 @@
       "displayName": "ganma_cat",
       "bio": "Made Lethal Reflex, a one-hit sword duel for the browser.",
       "socialUrl": "https://x.com/ganma_cat",
-      "websiteUrl": "https://lethalreflex.com/en"
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2092799864438652929/bUOzxszg_400x400.jpg"
     },
     {
       "id": "samaralihussain",
@@ -30,15 +33,17 @@
       "displayName": "Samar Ali Hussain",
       "bio": "Resident surgeon who made OpenSurgery with Aamal Abbas Hussain.",
       "socialUrl": "https://x.com/SamarAliHussain",
-      "websiteUrl": "https://www.opensurgery.com/"
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1943718345330552832/f2JkujDk_400x400.jpg"
     },
     {
       "id": "higgsfield_ai",
       "handle": "higgsfield_ai",
       "displayName": "Higgsfield AI",
-      "bio": "AI video and game studio. Made Downhill SF.",
+      "bio": "AI video and game studio. Made Downhill SF, Dust Crown and Tordam.",
       "socialUrl": "https://x.com/higgsfield_ai",
-      "websiteUrl": "https://downhill-sf.pages.dev/"
+      "websiteUrl": "https://higgsfield.ai/",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1906739239183630336/907a7JTU_400x400.jpg"
     },
     {
       "id": "danielmagill_",
@@ -46,7 +51,8 @@
       "displayName": "Daniel Magill",
       "bio": "Made Thirty Floors Up, a paper airplane flight over Manhattan.",
       "socialUrl": "https://x.com/danielmagill_",
-      "websiteUrl": "https://claude.ai/artifact/7oqt7kpFXbzUNrziLSJQ9C"
+      "websiteUrl": "https://danielmagill.com/",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2108280571436691456/5FH4lLRj_400x400.jpg"
     },
     {
       "id": "mddevad",
@@ -54,7 +60,8 @@
       "displayName": "Dev",
       "bio": "Made Real Formula Racing.",
       "socialUrl": "https://x.com/MDdevaD",
-      "websiteUrl": "https://f1-race-theta.vercel.app/"
+      "websiteUrl": "https://devadhathan.com/",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2135803657577021440/boe3xZTI_400x400.jpg"
     },
     {
       "id": "casualisaiah",
@@ -62,7 +69,8 @@
       "displayName": "Isaiah Macadam",
       "bio": "Building True Scale Earth, an open source copy of real cities at full size.",
       "socialUrl": "https://x.com/casualisaiah",
-      "websiteUrl": "https://truescale.earth/"
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2137392359159787520/KXlDFLde_400x400.jpg"
     },
     {
       "id": "mkeremturhan",
@@ -70,15 +78,17 @@
       "displayName": "Kerem Turhan",
       "bio": "Made Fall Up.",
       "socialUrl": "https://x.com/mkeremturhan",
-      "websiteUrl": "https://kerem-turhan.github.io/fall-up/"
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2133899939717492736/k8U66IFL_400x400.png"
     },
     {
       "id": "split82",
-      "handle": "split82",
-      "displayName": "Split82",
-      "bio": "Made No Flat Ground.",
-      "socialUrl": "https://x.com/split82",
-      "websiteUrl": "https://split82.itch.io/no-flat-ground"
+      "handle": "Split82",
+      "displayName": "Jan “Split” Ilavsky",
+      "bio": "Creator of Beat Saber. Made No Flat Ground.",
+      "socialUrl": "https://x.com/Split82",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/1868337648076464128/ggwnBHJy_400x400.jpg"
     }
   ],
   "games": [
@@ -148,7 +158,21 @@
       "thumbnailUrl": "https://lethalreflex.com/card.jpg",
       "thumbnailPosition": "10% 50%",
       "videoUrl": "https://lethalreflex.com/about-r.mp4",
-      "addedAt": "2026-12-30"
+      "addedAt": "2026-12-30",
+      "xVideoPostId": "2137504162640499110"
+    },
+    {
+      "slug": "tordam",
+      "title": "Tordam",
+      "tagline": "A 3v3 shooter over the rooftops of an old town behind a dam.",
+      "description": "You and two bots against three more, fighting to hold Node 09 in the middle of town. Holding it earns one percent a second, and the first crew to 100 wins. You fly over the roofs with a hook and wing jets.\n\nControls: WASD to move, mouse to look, left click to fire, right click to aim, Space to jump and hold for wing jets, E to hook, Shift to brake in the air, R to reload, C to slide, F to kick, M for the map. Needs a computer with a keyboard and mouse.",
+      "gameUrl": "https://tordam.pages.dev/bu7cxgtbff4g/",
+      "category": "action",
+      "creatorId": "higgsfield_ai",
+      "thumbnailUrl": "https://tordam.pages.dev/bu7cxgtbff4g/start/card.jpg",
+      "thumbnailPosition": "50% 50%",
+      "videoUrl": "https://neongamewall.com/media/tordam-match.mp4",
+      "addedAt": "2026-12-30T20:00:00Z"
     },
     {
       "slug": "fall-up",
@@ -194,6 +218,19 @@
       "addedAt": "2026-12-30T19:00:00Z"
     },
     {
+      "slug": "dust-crown",
+      "title": "Dust Crown",
+      "tagline": "Race a dust storm up a dam city on a three-wheeled cargo bike.",
+      "description": "Carry a lamp glass to the beacon through a city built into a dam, ahead of a wall of dust. Higgsfield also showed a bigger version made with Unreal Engine; this is the light one for the browser.\n\nControls: WASD or arrow keys to ride, Space to drift, Shift to boost, hold E to brace and let go to hop, F for the horn, C to look back, R to get back on the road, T to restart, Esc to pause. Needs a keyboard or gamepad.",
+      "gameUrl": "https://dust-crown.higgsfield.app/",
+      "category": "racing",
+      "creatorId": "higgsfield_ai",
+      "thumbnailUrl": "https://neongamewall.com/covers/dust-crown.jpg",
+      "thumbnailPosition": "50% 50%",
+      "videoUrl": "https://neongamewall.com/media/dust-crown-ride.mp4",
+      "addedAt": "2026-12-30T20:00:00Z"
+    },
+    {
       "slug": "opensurgery",
       "title": "OpenSurgery",
       "tagline": "Take out a gallbladder by keyhole surgery, right in your browser.",
@@ -228,7 +265,7 @@
       "creatorId": "alexmichael",
       "thumbnailUrl": "https://coldbore.alexmichael.net/media/og.jpg",
       "thumbnailPosition": "0% 50%",
-      "videoUrl": "",
+      "videoUrl": "https://coldbore.alexmichael.net/media/sniper.mp4",
       "addedAt": "2026-12-30"
     },
     {

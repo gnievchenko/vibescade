@@ -26,7 +26,7 @@ Local admin passphrase (configured in `.dev.vars`): `vibescade-admin`
 
 A static version that links out to games hosted by their creators. It cannot take submissions. Plays and upvotes go to a small score counter on Cloudflare (below), which feeds the rankings.
 
-To add a game, add an entry to `catalog/games.json`. The first game in the list is the homepage spotlight. `thumbnailUrl` can point at the creator's own preview image, or at a file in `catalog/public/`. `videoUrl` can be empty. `category` is the main category, and `moreCategories` (optional) lists any others the game should also show up under. `thumbnailPosition` (optional) picks which part of a wide image shows on the box art.
+To add a game, add an entry to `catalog/games.json`. The first game in the list is the homepage spotlight. `thumbnailUrl` can point at the creator's own preview image, or at a file in `catalog/public/`. `videoUrl` can be empty. `category` is the main category, and `moreCategories` (optional) lists any others the game should also show up under. A creator's `websiteUrl` is their own site, never the game's; leave it empty if they have none. `avatarUrl` is their public profile picture; initials show if it stops loading. `xVideoPostId` (optional) plays the video from that X post on the game page. `thumbnailPosition` (optional) picks which part of a wide image shows on the box art.
 
 ```bash
 npm run dev:demo     # preview it locally

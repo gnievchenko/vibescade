@@ -6,6 +6,7 @@ import {
   type GameItem,
 } from "../../shared/types";
 import { getCategoryColor } from "./CategoryIcon";
+import { CreatorAvatar } from "./CreatorAvatar";
 import { UpvoteButton } from "./UpvoteButton";
 
 interface GameCardProps {
@@ -102,9 +103,15 @@ export const GameCard: React.FC<GameCardProps> = ({
       <div className="flex items-center justify-between gap-2 pt-2">
         <Link
           to={`/creators/${game.creator.handle}`}
-          className="min-w-0 truncate py-2 hover:text-sun"
+          className="flex min-w-0 flex-col gap-1 py-1 hover:text-sun sm:flex-row sm:items-center sm:gap-2 sm:py-2"
         >
-          @{game.creator.handle}
+          <CreatorAvatar
+            handle={game.creator.handle}
+            displayName={game.creator.displayName}
+            avatarUrl={game.creator.avatarUrl}
+            size="xs"
+          />
+          <span className="min-w-0 truncate text-sm sm:text-base">@{game.creator.handle}</span>
         </Link>
         <UpvoteButton game={game} onUpvoteChange={onUpvoteChange} />
       </div>

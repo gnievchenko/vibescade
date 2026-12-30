@@ -61,6 +61,7 @@ async function buildGames(): Promise<GameItem[]> {
       thumbnailUrl: game.thumbnailUrl,
       thumbnailPosition: game.thumbnailPosition,
       videoUrl: game.videoUrl,
+      xVideoPostId: game.xVideoPostId,
       status: "published" as const,
       isFeatured: index === 0,
       playCount: score.plays,
@@ -79,7 +80,7 @@ async function buildGames(): Promise<GameItem[]> {
       upvotedByMe,
       publishedAt: addedAt,
       createdAt: addedAt,
-      creator: { ...creator, avatarUrl: "" },
+      creator,
     };
   });
 }
@@ -91,7 +92,6 @@ function buildCreators(games: GameItem[]): CreatorSummary[] {
     const totalUpvotes = own.reduce((sum, game) => sum + game.upvoteCount, 0);
     return {
       ...creator,
-      avatarUrl: "",
       gameCount: own.length,
       totalPlays,
       totalUpvotes,

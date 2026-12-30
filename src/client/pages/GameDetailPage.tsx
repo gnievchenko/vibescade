@@ -104,7 +104,16 @@ export const GameDetailPage: React.FC = () => {
         <div className="min-w-0 lg:col-span-8">
           {/* TV set playing the gameplay clip */}
           <div className="bg-ink p-3 shadow-[10px_12px_0_#0b041899] sm:p-5">
-            {game.videoUrl ? (
+            {game.xVideoPostId ? (
+              <iframe
+                src={`https://twitter.com/i/videos/tweet/${game.xVideoPostId}`}
+                title={`${game.title} video on X`}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                scrolling="no"
+                className="block aspect-video w-full border-0 bg-black"
+              />
+            ) : game.videoUrl ? (
               <video
                 src={game.videoUrl}
                 poster={game.thumbnailUrl}
@@ -160,7 +169,7 @@ export const GameDetailPage: React.FC = () => {
               Play now
             </PlayLink>
             <p className="mt-3 text-center text-lilac">
-              Opens at <span className="text-white">{gameHost}</span>
+              Game website: <span className="text-white">{gameHost}</span>
             </p>
 
             <div className="mt-5 grid grid-cols-2 gap-3">
@@ -215,17 +224,31 @@ export const GameDetailPage: React.FC = () => {
                 </span>
               </span>
             </Link>
-            {game.creator.socialUrl && (
-              <a
-                href={game.creator.socialUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-sun"
-              >
-                Follow @{game.creator.handle}
-                <ExternalLink aria-hidden="true" className="h-4 w-4" />
-              </a>
-            )}
+            <div className="mt-3 flex flex-col items-start">
+              {[
+                {
+                  url: game.creator.socialUrl,
+                  label: `Follow @${game.creator.handle}`,
+                },
+                {
+                  url: game.creator.websiteUrl,
+                  label: `${game.creator.displayName}’s website`,
+                },
+              ]
+                .filter((link) => link.url)
+                .map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 items-center gap-2 font-semibold underline underline-offset-4 hover:text-sun"
+                  >
+                    {link.label}
+                    <ExternalLink aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  </a>
+                ))}
+            </div>
           </div>
         </aside>
 
