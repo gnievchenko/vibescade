@@ -9,7 +9,8 @@ import type { GameScore } from "../shared/types";
  */
 interface ScoresEnv {
   DB: D1Database;
-  CATALOG_URL: string;
+  /** Comma-separated lists of the games that can be played or upvoted. */
+  CATALOG_URLS: string;
   /** Comma-separated sites whose visitors count. */
   ALLOWED_ORIGINS: string;
 }
@@ -18,23 +19,35 @@ const MINUTE = 60_000;
 const WEEK = 7 * 24 * 60 * MINUTE;
 const PLAY_DEDUP_WINDOW = 10 * MINUTE;
 const CATALOG_TTL = 5 * MINUTE;
+const MISSING_TTL = MINUTE / 2;
 
 let catalogCache: { slugs: Set<string>; readAt: number } | undefined;
 
-async function getSlugs(env: ScoresEnv): Promise<Set<string>> {
-  if (catalogCache && Date.now() - catalogCache.readAt < CATALOG_TTL) {
-    return catalogCache.slugs;
-  }
-  try {
-    const res = await fetch(env.CATALOG_URL);
-    if (!res.ok) throw new Error(`Catalog returned ${res.status}`);
-    const { games } = (await res.json()) as { games: { slug: string }[] };
-    catalogCache = { slugs: new Set(games.map((g) => g.slug)), readAt: Date.now() };
-  } catch (err) {
+async function fetchSlugs(url: string): Promise<string[]> {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Catalog returned ${res.status}`);
+  const { games } = (await res.json()) as { games: { slug: string }[] };
+  return games.map((game) => game.slug);
+}
+
+async function isListed(env: ScoresEnv, slug: string): Promise<boolean> {
+  const age = catalogCache ? Date.now() - catalogCache.readAt : Infinity;
+  const known = catalogCache?.slugs.has(slug) ?? false;
+  // A game missing from the list may just have been approved, so look again sooner
+  if (age < (known ? CATALOG_TTL : MISSING_TTL)) return known;
+
+  const lists = await Promise.allSettled(env.CATALOG_URLS.split(",").map(fetchSlugs));
+  const slugs = new Set(
+    lists.flatMap((list) => (list.status === "fulfilled" ? list.value : [])),
+  );
+  const failed = lists.find((list) => list.status === "rejected");
+  if (failed) {
     // An old list is better than losing plays
-    if (!catalogCache) throw err;
+    catalogCache?.slugs.forEach((old) => slugs.add(old));
+    if (slugs.size === 0) throw failed.reason;
   }
-  return catalogCache.slugs;
+  catalogCache = { slugs, readAt: Date.now() };
+  return slugs.has(slug);
 }
 
 async function hash(input: string): Promise<string> {
@@ -119,7 +132,7 @@ async function handle(request: Request, env: ScoresEnv): Promise<Response> {
   ) {
     return Response.json({ error: "Invalid request" }, { status: 400 });
   }
-  if (!(await getSlugs(env)).has(slug)) {
+  if (!(await isListed(env, slug))) {
     return Response.json({ error: "Game not found" }, { status: 404 });
   }
 

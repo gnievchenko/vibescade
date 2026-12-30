@@ -24,7 +24,7 @@ Local admin passphrase (configured in `.dev.vars`): `vibescade-admin`
 
 ## Public Site (GitHub Pages)
 
-A static version that links out to games hosted by their creators. It cannot take submissions. Plays and upvotes go to a small score counter on Cloudflare (below), which feeds the rankings.
+A static version that links out to games hosted by their creators. Two small services on Cloudflare stand in for a server: a score counter, which feeds the rankings, and a submission service (both below).
 
 To add a game, add an entry to `catalog/games.json`. The first game in the list is the homepage spotlight. `thumbnailUrl` can point at the creator's own preview image, or at a file in `catalog/public/`. `videoUrl` can be empty. `category` is the main category, and `moreCategories` (optional) lists any others the game should also show up under. A creator's `websiteUrl` is their own site, never the game's; leave it empty if they have none. `avatarUrl` is their public profile picture; initials show if it stops loading. `xVideoPostId` (optional) plays the video from that X post on the game page. `thumbnailPosition` (optional) picks which part of a wide image shows on the box art.
 
@@ -35,7 +35,7 @@ npm run build:demo   # writes dist-demo/
 
 ### Score counter
 
-`src/scores/index.ts` is a separate Worker with its own D1 database (`scores/`). It counts a play once per browser every ten minutes and an upvote once per browser, and caps what one IP address can add per day. It accepts only games in `catalog/games.json` on `main`, so adding a game needs no redeploy. If it is down, the site still works and the rankings say they are offline.
+`src/scores/index.ts` is a separate Worker with its own D1 database (`scores/`). It counts a play once per browser every ten minutes and an upvote once per browser, and caps what one IP address can add per day. It accepts only games in `catalog/games.json` on `main` and approved submissions, so adding a game needs no redeploy. If it is down, the site still works and the rankings say they are offline.
 
 ```bash
 npm run dev:scores                                          # counter on http://localhost:8788
@@ -43,6 +43,19 @@ VITE_SCORES_URL=http://localhost:8788 npm run dev:demo      # site that uses it
 ```
 
 To deploy a change: `npx wrangler d1 migrations apply vibescade-scores --remote -c scores/wrangler.jsonc` if there is a new migration, then `npm run deploy:scores`. `.env.demo` holds its public address.
+
+### Submissions
+
+`src/submissions/index.ts` is a third Worker, with its own D1 database and a KV namespace for files (`submissions/`). The submit page sends it a game link, a gameplay video (25 MB at most), a social link and an optional profile picture. It reads the game's title, description and preview image from the game's own page to save typing.
+
+Nothing shows on the site until it is approved at `/#/review`, which asks for the `REVIEW_PASSWORD` secret. Approved games join the shelves right away, with no redeploy. Without a password of 12 characters or more, nobody can sign in.
+
+```bash
+npm run dev:submissions                                          # service on http://localhost:8789
+VITE_SUBMISSIONS_URL=http://localhost:8789 npm run dev:demo      # site that uses it, review password "vibescade-review"
+```
+
+To deploy a change: `npx wrangler d1 migrations apply vibescade-submissions --remote -c submissions/wrangler.jsonc` if there is a new migration, then `npm run deploy:submissions`. Set the password with `npx wrangler secret put REVIEW_PASSWORD -c submissions/wrangler.jsonc`.
 
 `.github/workflows/demo.yml` deploys it on every push to `main` once **Settings > Pages > Source** is set to **GitHub Actions**. Pages needs a public repository on the GitHub Free plan.
 

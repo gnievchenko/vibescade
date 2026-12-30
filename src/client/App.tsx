@@ -3,13 +3,15 @@ import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router
 import { Layout } from "./components/Layout";
 import { NotFoundPanel } from "./components/NotFoundPanel";
 import { ScrollToTop } from "./components/ScrollToTop";
-import { HAS_SCORES, IS_DEMO } from "./lib/demoMode";
+import { HAS_SCORES, IS_DEMO, TAKES_SUBMISSIONS } from "./lib/demoMode";
 import { AdminPage } from "./pages/AdminPage";
 import { CreatorProfilePage } from "./pages/CreatorProfilePage";
 import { CreatorsPage } from "./pages/CreatorsPage";
 import { GameDetailPage } from "./pages/GameDetailPage";
 import { HomePage } from "./pages/HomePage";
 import { RankingsPage } from "./pages/RankingsPage";
+import { ReviewPage } from "./pages/ReviewPage";
+import { SendGamePage } from "./pages/SendGamePage";
 import { SubmitPage } from "./pages/SubmitPage";
 
 // Static hosts cannot rewrite deep links, so the static build keeps its routes in the hash.
@@ -26,7 +28,12 @@ export const App: React.FC = () => {
           <Route path="/creators/:handle" element={<CreatorProfilePage />} />
           <Route path="/games/:slug" element={<GameDetailPage />} />
           {HAS_SCORES && <Route path="/rankings" element={<RankingsPage />} />}
-          {IS_DEMO ? (
+          {IS_DEMO && TAKES_SUBMISSIONS ? (
+            <>
+              <Route path="/submit" element={<SendGamePage />} />
+              <Route path="/review" element={<ReviewPage />} />
+            </>
+          ) : IS_DEMO ? (
             <Route
               path="/submit"
               element={

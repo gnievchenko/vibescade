@@ -7,7 +7,7 @@ import {
   type GameItem,
   type HomePayload,
 } from "../../shared/types";
-import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
+import { HAS_SCORES, IS_DEMO, TAKES_SUBMISSIONS } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
@@ -293,9 +293,11 @@ export const HomePage: React.FC = () => {
               Vibecoded a game?
             </h2>
             <p className="mt-2 text-[19px] font-medium">
-              {IS_DEMO
+              {!TAKES_SUBMISSIONS
                 ? "Submissions open soon. We are starting with a hand-picked shelf."
-                : "Send your link, a thumbnail and a short clip. No account needed, reviewed daily."}
+                : IS_DEMO
+                  ? "Send us the link and a gameplay video. No account needed."
+                  : "Send your link, a thumbnail and a short clip. No account needed, reviewed daily."}
             </p>
           </div>
           <Link

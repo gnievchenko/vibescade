@@ -70,6 +70,54 @@ export interface GameItem {
   };
 }
 
+/** An approved submission, as the static site lists it. */
+export interface SubmittedGame {
+  slug: string;
+  title: string;
+  tagline: string;
+  description: string;
+  gameUrl: string;
+  category: GameCategoryId;
+  moreCategories: GameCategoryId[];
+  thumbnailUrl: string;
+  videoUrl: string;
+  publishedAt: number;
+  creator: {
+    handle: string;
+    displayName: string;
+    socialUrl: string;
+    avatarUrl: string;
+  };
+}
+
+/** What a reviewer can change about a submission. */
+export interface SubmissionEdit {
+  title: string;
+  tagline: string;
+  description: string;
+  gameUrl: string;
+  category: GameCategoryId;
+  moreCategories: GameCategoryId[];
+  thumbnailUrl: string;
+  handle: string;
+  displayName: string;
+  socialUrl: string;
+}
+
+/** A submission as the review page sees it. */
+export interface Submission extends SubmissionEdit {
+  id: string;
+  status: GameStatus;
+  slug: string | null;
+  videoUrl: string;
+  avatarUrl: string;
+  createdAt: number;
+}
+
+/** Largest files the submission service stores. */
+export const MAX_CLIP_BYTES = 25_000_000;
+export const MAX_AVATAR_BYTES = 3_000_000;
+
 /** What the score counter knows about one game. */
 export interface GameScore {
   plays: number;
