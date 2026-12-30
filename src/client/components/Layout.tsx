@@ -131,7 +131,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <footer className="bg-ink">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-7 gap-y-2 px-5 py-7">
           <span className="mr-auto">
-            Vibescade, the arcade for vibecoded games.
+            Vibescade, a curated arcade of AI-made web games.
             {IS_DEMO && " Games open on their creators’ own sites."}
           </span>
           {[
