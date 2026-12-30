@@ -100,6 +100,15 @@
       "socialUrl": "https://x.com/Split82",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/1868337648076464128/ggwnBHJy_400x400.jpg"
+    },
+    {
+      "id": "korodesign",
+      "handle": "korodesign",
+      "displayName": "KORO",
+      "bio": "Designer in Japan with 20 years in web, graphics, 3D and video. Made TOME.",
+      "socialUrl": "https://x.com/korodesign",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2137845846788218880/rQR-VHp4_400x400.jpg"
     }
   ],
   "games": [
@@ -182,6 +191,23 @@
       "landscape": true,
       "addedAt": "2026-12-30",
       "xVideoPostId": "2137504162640499110"
+    },
+    {
+      "slug": "tome",
+      "title": "TOME",
+      "tagline": "A grandma saves her city with a rice paddle, needle and thread.",
+      "description": "A gang in black has moved into the city, and Tome is having none of it. Throw your needle, fly along the red thread, run up the walls and knock enemies into the air with a giant rice paddle. The streets follow a real 3D map of Tenjin in Fukuoka, Japan, and the last boss waits in the park.\n\nControls: WASD to move, drag the mouse or use the arrow keys to look, J to slash, K to dash at an enemy, L to launch, I to smash, Space to throw the needle and fly, Shift to dodge, Q to lock on, Esc to pause. Plays by touch on a phone. There is an easy mode.\n\nWarning: the game has flashing lights. Pick \"Reduced flashes\" at the start if you are sensitive to them.",
+      "gameUrl": "https://tome-gamma-nine.vercel.app/",
+      "category": "action",
+      "moreCategories": ["fighting"],
+      "tags": ["grandma", "granny", "Japanese", "hack and slash", "brawler", "city", "rain"],
+      "creatorId": "korodesign",
+      "thumbnailUrl": "https://tome-gamma-nine.vercel.app/assets/ogp.jpg",
+      "thumbnailPosition": "88% 50%",
+      "videoUrl": "",
+      "xVideoPostId": "2138112187659088327",
+      "controls": ["keyboard", "mouse", "touch"],
+      "addedAt": "2026-12-30T22:36:00Z"
     },
     {
       "slug": "tordam",

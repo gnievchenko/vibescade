@@ -237,6 +237,50 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // Tome looks over her city; her needle and red thread run under the title
+  tome: {
+    spine: "bg-[#ff5a36] text-[#0b0e12]",
+    front: "bg-[#0b0e12] text-white",
+    art: { top: 0, height: 94, crop: { x: 62, y: 28, w: 35 } },
+    print: () => (
+      <>
+        <Shape
+          area={{ top: 74, height: 20.5 }}
+          className="bg-gradient-to-t from-[#0b0e12] to-transparent"
+        />
+        <Shape
+          area={{ top: 0, left: 6, width: 13, height: 33 }}
+          className="bg-[#f6efe2] shadow-[0_1cqw_2cqw_#0008]"
+        />
+        <span
+          lang="ja"
+          className="absolute flex flex-col items-center font-bold leading-[1.15] text-[#d3271c]"
+          style={{ top: cqw(6), left: cqw(6), width: cqw(13), fontSize: cqw(10) }}
+        >
+          <span>と</span>
+          <span>め</span>
+        </span>
+        <Print top={94} left={6} size={27} className="font-extrabold tracking-[0.04em]">
+          TOME
+        </Print>
+        <svg
+          viewBox="0 0 86 12"
+          className="absolute"
+          style={areaStyle({ top: 119, height: 12 })}
+        >
+          <path d="M0 6H72" stroke="#ff5a36" strokeWidth="1.3" fill="none" />
+          <path
+            d="M66 6C67 4.4 70 4.5 72 4.8L85 6L72 7.2C70 7.5 67 7.6 66 6ZM68 6.4H71.4V5.6H68Z"
+            fill="#fff"
+            stroke="#0b0e12"
+            strokeWidth="0.5"
+            fillRule="evenodd"
+          />
+        </svg>
+      </>
+    ),
+  },
+
   // Dam engineering: concrete, a gauge along the edge and the orange of the turbine
   tordam: {
     spine: "bg-[#f26a1b] text-night",
