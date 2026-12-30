@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5b1a8f"/>
+      <stop offset=".55" stop-color="#e83a84"/>
+      <stop offset="1" stop-color="#ff9a4d"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff0a0"/>
+      <stop offset=".5" stop-color="#ffd23f"/>
+      <stop offset="1" stop-color="#ff5a6e"/>
+    </linearGradient>
+    <!-- Same chrome as the wordmark in Logo.tsx, scaled to this V -->
+    <linearGradient id="chrome" gradientUnits="userSpaceOnUse" x1="0" y1="-1.1" x2="0" y2="77.9">
+      <stop offset=".12" stop-color="#fff"/>
+      <stop offset=".46" stop-color="#7fd4ff"/>
+      <stop offset=".52" stop-color="#3a1470"/>
+      <stop offset=".6" stop-color="#ff5fb0"/>
+      <stop offset=".88" stop-color="#fff0c0"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#sky)"/>
+  <circle cx="32" cy="22" r="16" fill="url(#sun)"/>
+  <path d="M7 23H21L32 44L43 23H57L39 57H25Z" fill="none" stroke="#23093f" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M7 23H21L32 44L43 23H57L39 57H25Z" fill="url(#chrome)" stroke="#fff" stroke-width="1.5"/>
+</svg>
