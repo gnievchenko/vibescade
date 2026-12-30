@@ -3,7 +3,7 @@ import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router
 import { Layout } from "./components/Layout";
 import { NotFoundPanel } from "./components/NotFoundPanel";
 import { ScrollToTop } from "./components/ScrollToTop";
-import { IS_DEMO } from "./lib/demoMode";
+import { HAS_SCORES, IS_DEMO } from "./lib/demoMode";
 import { AdminPage } from "./pages/AdminPage";
 import { CreatorProfilePage } from "./pages/CreatorProfilePage";
 import { CreatorsPage } from "./pages/CreatorsPage";
@@ -25,6 +25,7 @@ export const App: React.FC = () => {
           <Route path="/creators" element={<CreatorsPage />} />
           <Route path="/creators/:handle" element={<CreatorProfilePage />} />
           <Route path="/games/:slug" element={<GameDetailPage />} />
+          {HAS_SCORES && <Route path="/rankings" element={<RankingsPage />} />}
           {IS_DEMO ? (
             <Route
               path="/submit"
@@ -39,7 +40,6 @@ export const App: React.FC = () => {
             />
           ) : (
             <>
-              <Route path="/rankings" element={<RankingsPage />} />
               <Route path="/submit" element={<SubmitPage />} />
               <Route path="/admin" element={<AdminPage />} />
             </>

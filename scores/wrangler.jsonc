@@ -1,0 +1,23 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Counts plays and upvotes for the static site. Separate from the full site in ../wrangler.jsonc.
+  "name": "vibescade-scores",
+  "main": "../src/scores/index.ts",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "scores.vibescade.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vibescade-scores",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGINS": "https://vibescade.com,https://www.vibescade.com,https://gnievchenko.github.io",
+    // Only games listed here can be played or upvoted, so a new game needs no redeploy.
+    "CATALOG_URL": "https://raw.githubusercontent.com/gnievchenko/vibescade/main/catalog/games.json"
+  }
+}

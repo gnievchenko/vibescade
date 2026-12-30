@@ -8,7 +8,7 @@ import {
   type HomePayload,
   VALID_CATEGORY_IDS,
 } from "../../shared/types";
-import { computeHotScore } from "../../shared/ranking";
+import { computeHotScore, rankGames, sortGames, type GameSort } from "../../shared/ranking";
 import { slugify } from "./security";
 
 const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
@@ -141,7 +141,7 @@ export async function listPublishedGames(
   options: {
     category?: string;
     search?: string;
-    sort?: "hottest" | "most-played" | "newest";
+    sort?: GameSort;
     limit?: number;
     visitorHash?: string | null;
   } = {},
@@ -170,29 +170,10 @@ export async function listPublishedGames(
     .bind(...bindings)
     .all<RawGameRow>();
 
-  const games = (results ?? []).map(mapGameRow);
-
-  const sort = options.sort ?? "hottest";
-  if (sort === "most-played") {
-    games.sort(
-      (a, b) =>
-        b.playCount - a.playCount ||
-        b.upvoteCount - a.upvoteCount ||
-        b.createdAt - a.createdAt,
-    );
-  } else if (sort === "newest") {
-    games.sort(
-      (a, b) =>
-        (b.publishedAt ?? b.createdAt) - (a.publishedAt ?? a.createdAt),
-    );
-  } else {
-    games.sort(
-      (a, b) =>
-        b.hotScore - a.hotScore ||
-        b.playCount - a.playCount ||
-        b.upvoteCount - a.upvoteCount,
-    );
-  }
+  const games = sortGames(
+    (results ?? []).map(mapGameRow),
+    options.sort ?? "hottest",
+  );
 
   return options.limit ? games.slice(0, options.limit) : games;
 }
@@ -304,27 +285,14 @@ export async function getHomeData(
     listTopCreators(db, 10),
   ]);
 
-  const hottest = [...allGames];
-  const spotlight = hottest[0] ?? null;
-
-  const mostPlayed = [...allGames].sort(
-    (a, b) =>
-      b.playCount - a.playCount ||
-      b.upvoteCount - a.upvoteCount ||
-      b.hotScore - a.hotScore,
-  );
-
-  const newest = [...allGames].sort(
-    (a, b) => (b.publishedAt ?? b.createdAt) - (a.publishedAt ?? a.createdAt),
-  );
-
   const totalPlays = allGames.reduce((acc, g) => acc + g.playCount, 0);
 
   return {
-    spotlight,
-    hottest: hottest.slice(0, 12),
-    mostPlayed: mostPlayed.slice(0, 10),
-    newest: newest.slice(0, 8),
+    spotlight: allGames[0] ?? null,
+    hottest: allGames.slice(0, 12),
+    mostPlayed: rankGames(allGames, "most-played").slice(0, 10),
+    mostUpvoted: rankGames(allGames, "most-upvoted").slice(0, 10),
+    newest: sortGames(allGames, "newest").slice(0, 8),
     topCreators,
     stats: {
       totalGames: allGames.length,

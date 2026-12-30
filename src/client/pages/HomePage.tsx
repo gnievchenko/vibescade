@@ -7,7 +7,7 @@ import {
   type GameItem,
   type HomePayload,
 } from "../../shared/types";
-import { IS_DEMO } from "../lib/demoMode";
+import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
@@ -252,13 +252,17 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {homeData && !IS_DEMO && (
-        <section className="bg-void">
-          <div className="mx-auto grid max-w-[1280px] gap-14 px-5 py-14 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
+      {homeData && HAS_SCORES && (
+        <section className="bg-void px-5 py-14">
+          <h2 className="heading text-center text-[clamp(36px,4vw,50px)]">
+            Game rankings
+          </h2>
+          <div className="mx-auto mt-10 grid max-w-[1240px] gap-14 [grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr))]">
             <PixelTable
               title="Most played"
               titleClass="text-[#ff5f9a]"
               moreTo="/rankings?tab=most-played"
+              unit="plays"
               rows={homeData.mostPlayed.slice(0, 8).map((game) => ({
                 key: game.id,
                 to: `/games/${game.slug}`,
@@ -267,14 +271,15 @@ export const HomePage: React.FC = () => {
               }))}
             />
             <PixelTable
-              title="Top creators"
+              title="Most upvoted"
               titleClass="text-aqua"
-              moreTo="/creators"
-              rows={homeData.topCreators.slice(0, 8).map((creator) => ({
-                key: creator.id,
-                to: `/creators/${creator.handle}`,
-                name: creator.displayName,
-                score: creator.totalPlays,
+              moreTo="/rankings?tab=most-upvoted"
+              unit="upvotes"
+              rows={homeData.mostUpvoted.slice(0, 8).map((game) => ({
+                key: game.id,
+                to: `/games/${game.slug}`,
+                name: game.title,
+                score: game.upvoteCount,
               }))}
             />
           </div>

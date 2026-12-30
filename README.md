@@ -24,7 +24,7 @@ Local admin passphrase (configured in `.dev.vars`): `vibescade-admin`
 
 ## Public Site (GitHub Pages)
 
-A static version that links out to games hosted by their creators. It has no server, so there are no play counts, rankings or submissions, and upvotes stay in the visitor's browser.
+A static version that links out to games hosted by their creators. It cannot take submissions. Plays and upvotes go to a small score counter on Cloudflare (below), which feeds the rankings.
 
 To add a game, add an entry to `catalog/games.json`. The first game in the list is the homepage spotlight. `thumbnailUrl` can point at the creator's own preview image, or at a file in `catalog/public/`. `videoUrl` can be empty. `category` is the main category, and `moreCategories` (optional) lists any others the game should also show up under. `thumbnailPosition` (optional) picks which part of a wide image shows on the box art.
 
@@ -32,6 +32,17 @@ To add a game, add an entry to `catalog/games.json`. The first game in the list 
 npm run dev:demo     # preview it locally
 npm run build:demo   # writes dist-demo/
 ```
+
+### Score counter
+
+`src/scores/index.ts` is a separate Worker with its own D1 database (`scores/`). It counts a play once per browser every ten minutes and an upvote once per browser, and caps what one IP address can add per day. It accepts only games in `catalog/games.json` on `main`, so adding a game needs no redeploy. If it is down, the site still works and the rankings say they are offline.
+
+```bash
+npm run dev:scores                                          # counter on http://localhost:8788
+VITE_SCORES_URL=http://localhost:8788 npm run dev:demo      # site that uses it
+```
+
+First deployment: run `npx wrangler d1 create vibescade-scores`, put the id in `scores/wrangler.jsonc`, run `npx wrangler d1 migrations apply vibescade-scores --remote -c scores/wrangler.jsonc`, then `npm run deploy:scores`. `.env.demo` holds its public address.
 
 `.github/workflows/demo.yml` deploys it on every push to `main` once **Settings > Pages > Source** is set to **GitHub Actions**. Pages needs a public repository on the GitHub Free plan.
 

@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import { VALID_CATEGORY_IDS, type GameCategoryId, type GameStatus } from "../shared/types";
+import { parseGameSort } from "../shared/ranking";
 import { serveMediaFromR2, uploadMediaToR2 } from "./lib/media";
 import { renderSpaWithOg } from "./lib/og";
 import {
@@ -72,9 +73,7 @@ app.get("/api/home", async (c) => {
 app.get("/api/games", async (c) => {
   const category = c.req.query("category") || undefined;
   const search = c.req.query("q") || undefined;
-  const rawSort = c.req.query("sort") || "hottest";
-  const sort =
-    rawSort === "most-played" || rawSort === "newest" ? rawSort : "hottest";
+  const sort = parseGameSort(c.req.query("sort"));
   const visitorHash = await getReadOnlyVisitorHash(c);
   const games = await listPublishedGames(c.env.DB, {
     category,
