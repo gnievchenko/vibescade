@@ -154,6 +154,15 @@
       "socialUrl": "https://x.com/ironcarbs",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2032005443980312579/iD3fud0d_400x400.jpg"
+    },
+    {
+      "id": "martinleblanc",
+      "handle": "martinleblanc",
+      "displayName": "Martin LeBlanc",
+      "bio": "Builds AI tools for creative people at Magnific and founded Iconfinder. Made Jet Stream 3000.",
+      "socialUrl": "https://x.com/martinleblanc",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2122404421673861120/AjvSyZQZ_400x400.jpg"
     }
   ],
   "games": [
@@ -302,6 +311,23 @@
       "videoUrl": "videos/fall-up.mp4",
       "controls": ["keyboard", "touch"],
       "addedAt": "2026-12-30T19:00:00Z"
+    },
+    {
+      "slug": "jet-stream-3000",
+      "title": "Jet Stream 3000",
+      "tagline": "Anti-gravity racing with turbo, blasters and flares.",
+      "description": "Pick one of eight pilots, each with their own craft, and race flat out through neon cities. Play a championship, a quick race or a time trial, share the keyboard with a friend, or join an online race that starts every minute.\n\nControls: WASD or arrow keys to steer, climb and dive, Shift for turbo, Ctrl to brake, Z and X for the air brakes, Space for the blaster, E for the special weapon, F for flares, C for the cockpit view, P to pause. Works with a gamepad, and every key can be changed.",
+      "gameUrl": "https://jetstream3000.magnific-public.com/",
+      "category": "racing",
+      "moreCategories": ["multiplayer"],
+      "tags": ["anti-gravity", "futuristic", "sci-fi", "spaceship", "hover", "neon", "combat racing", "two players", "split screen"],
+      "creatorId": "martinleblanc",
+      "thumbnailUrl": "thumbnails/jet-stream-3000.jpg",
+      "thumbnailPosition": "70% 50%",
+      "videoUrl": "",
+      "xVideoPostId": "2138323464599580981",
+      "controls": ["keyboard", "gamepad"],
+      "addedAt": "2026-12-31T00:49:00Z"
     },
     {
       "slug": "white-hot",
