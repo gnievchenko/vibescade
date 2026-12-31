@@ -1,9 +1,9 @@
 {
-  "curated": ["white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000"],
+  "curated": ["white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000", "low-sun"],
   "collections": [
     {
       "title": "All downhill from here",
-      "games": ["sanki-90", "downhill-sf", "no-flat-ground"]
+      "games": ["sanki-90", "downhill-sf", "no-flat-ground", "low-sun"]
     },
     {
       "title": "The Cold Bore campaign",
@@ -172,6 +172,15 @@
       "socialUrl": "https://x.com/ZryMiller",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2134536117466902528/QDQGgZCI_400x400.jpg"
+    },
+    {
+      "id": "brandongalang",
+      "handle": "brandongalang",
+      "displayName": "brandon galang",
+      "bio": "Made Low Sun, a downhill longboard race that began as a tech demo.",
+      "socialUrl": "https://x.com/brandongalang",
+      "websiteUrl": "https://brandongalang.com/",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2069828344649043968/LQLQqQxG_400x400.jpg"
     }
   ],
   "games": [
@@ -254,6 +263,23 @@
       "landscape": true,
       "addedAt": "2026-12-30",
       "xVideoPostId": "2137504162640499110"
+    },
+    {
+      "slug": "low-sun",
+      "title": "Low Sun",
+      "tagline": "Bomb a coast road on a longboard and beat Nico to the bottom.",
+      "description": "Tuck for speed, slide through the bends and squeeze past oncoming cars for points. Stars unlock six more roads, from a forest to Japan, Rio, Hong Kong and Morocco, and there is a secret last one if you earn them all. When you crash, rewind and try the corner again.\n\nControls: left and right arrows to steer, hold Up to tuck, Space to slide, R to restart, H to hide the readouts.",
+      "gameUrl": "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA",
+      "category": "sports",
+      "moreCategories": ["racing"],
+      "tags": ["longboard", "longboarding", "skateboard", "skating", "downhill", "extreme", "traffic", "coast", "sunset", "Japan", "Rio", "Hong Kong", "Morocco"],
+      "creatorId": "brandongalang",
+      "thumbnailUrl": "thumbnails/low-sun.jpg",
+      "thumbnailPosition": "40% 60%",
+      "videoUrl": "",
+      "xVideoPostId": "2138635863240405178",
+      "controls": ["keyboard"],
+      "addedAt": "2026-12-31T19:13:00Z"
     },
     {
       "slug": "tome",

@@ -382,6 +382,28 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // The sun going down behind the title
+  "low-sun": {
+    spine: "bg-gradient-to-b from-[#1b8fe0] to-[#f2602b] text-white",
+    front: "bg-gradient-to-b from-[#f9b54c] from-[70%] to-[#ee4f27] text-[#2a1220]",
+    art: { top: 0, height: 92, crop: { x: 22.5, y: 0, w: 52.5 } },
+    print: () => (
+      <>
+        <svg
+          viewBox="0 0 86 41.4"
+          className="absolute left-0"
+          style={areaStyle({ top: 92, height: 41.4 })}
+        >
+          <circle cx="43" cy="41.4" r="31" fill="#ffe3a1" />
+          <path d="M0 33H86V34.2H0ZM0 37H86V39H0Z" fill="#ee4f27" />
+        </svg>
+        <Print top={100} left={5} size={18} className="font-extrabold italic">
+          LOW SUN
+        </Print>
+      </>
+    ),
+  },
+
   // Two worlds on one box: turn it over and the other one is the right way up
   "fall-up": {
     spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",
