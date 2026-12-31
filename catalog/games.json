@@ -163,6 +163,15 @@
       "socialUrl": "https://x.com/martinleblanc",
       "websiteUrl": "",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2122404421673861120/AjvSyZQZ_400x400.jpg"
+    },
+    {
+      "id": "zrymiller",
+      "handle": "ZryMiller",
+      "displayName": "Zach",
+      "bio": "Made Zero Sun, a sword duel between giant robots in a city that breaks.",
+      "socialUrl": "https://x.com/ZryMiller",
+      "websiteUrl": "",
+      "avatarUrl": "https://pbs.twimg.com/profile_images/2134536117466902528/QDQGgZCI_400x400.jpg"
     }
   ],
   "games": [
@@ -293,6 +302,23 @@
       "xVideoPostId": "2138244012855509493",
       "controls": ["keyboard", "mouse", "gamepad", "touch"],
       "addedAt": "2026-12-30T23:10:00Z"
+    },
+    {
+      "slug": "zero-sun",
+      "title": "Zero Sun",
+      "tagline": "Two giant robots, a lot of swords, and a downtown that breaks.",
+      "description": "Pick a machine as tall as a building and fight the other one, best of three against the computer. Cinder carries two swords, a railgun and rockets; Icarus throws the feathers of its steel wings and dives from the clouds with a greatsword. Cut through a tower's supports and it comes down on whoever is underneath, including you.\n\nControls: WASD to walk, mouse to aim, left click for the swords, C to block, Shift to boost, Space to jump, E to stomp, V for the cockpit view. For Cinder, hold right click for the railgun, Q fires the rockets and F the beam. Works with a gamepad.",
+      "gameUrl": "https://opengame.io/g/i76hyyd6xa",
+      "category": "fighting",
+      "moreCategories": ["action"],
+      "tags": ["robot", "giant robot", "mech", "mecha", "sword", "duel", "1v1", "city", "destruction", "sci-fi"],
+      "creatorId": "zrymiller",
+      "thumbnailUrl": "thumbnails/zero-sun.jpg",
+      "thumbnailPosition": "35% 50%",
+      "videoUrl": "",
+      "xVideoPostId": "2138427907668418846",
+      "controls": ["keyboard", "mouse", "gamepad"],
+      "addedAt": "2026-12-31T01:52:00Z"
     },
     {
       "slug": "fall-up",

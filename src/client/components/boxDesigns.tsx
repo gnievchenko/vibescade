@@ -355,6 +355,33 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // A versus poster: one machine above the title, the other below
+  "zero-sun": {
+    spine: "bg-gradient-to-b from-[#d9a441] to-[#c4161c] text-white",
+    front: "bg-[#0b0b0d] text-[#ecebe4]",
+    art: { top: 0, height: 54.6, crop: { x: 47, y: 0, w: 53 } },
+    print: (game) => (
+      <>
+        <Shape area={{ top: 74.6, height: 58.8 }} className="overflow-hidden">
+          <img
+            src={game.thumbnailUrl}
+            alt=""
+            loading="lazy"
+            className="absolute left-0 top-0 h-auto"
+            style={cropStyle({ x: 5, y: 30.2, w: 53.5 })}
+          />
+        </Shape>
+        <Shape
+          area={{ top: 54.6, height: 20 }}
+          className="border-y-[1cqw] border-t-[#d9a441] border-b-[#e0262b] bg-[#0b0b0d]"
+        />
+        <Print top={57.4} left={4.5} size={16} className="font-extrabold italic">
+          ZERO SUN
+        </Print>
+      </>
+    ),
+  },
+
   // Two worlds on one box: turn it over and the other one is the right way up
   "fall-up": {
     spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",
