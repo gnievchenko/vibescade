@@ -323,6 +323,38 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // A clean racing-team label under the key art
+  "jet-stream-3000": {
+    spine: "bg-[#ff2e6c] text-white",
+    front: "bg-[#f4f4f8] text-[#14121f]",
+    art: { top: 0, height: 95, crop: { x: 38, y: 0, w: 47 } },
+    print: () => (
+      <>
+        <Shape area={{ top: 95, height: 1.8 }} className="bg-[#ff2e6c]" />
+        <Print top={100.5} left={5} size={13} className="font-extrabold italic">
+          JET STREAM
+        </Print>
+        <Print
+          top={114}
+          left={5}
+          size={18}
+          className="font-extrabold italic text-[#ff2e6c]"
+        >
+          3000
+        </Print>
+        <svg
+          viewBox="0 0 30 12"
+          className="absolute"
+          style={areaStyle({ top: 116.5, left: 52.5, width: 30, height: 12 })}
+        >
+          <path d="M3 0H12L9 12H0Z" fill="#14121f" />
+          <path d="M15 0H20L17 12H12Z" fill="#5b4bff" />
+          <path d="M23 0H26L23 12H20Z" fill="#2ee6e6" />
+        </svg>
+      </>
+    ),
+  },
+
   // Two worlds on one box: turn it over and the other one is the right way up
   "fall-up": {
     spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",
