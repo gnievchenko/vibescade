@@ -17,12 +17,14 @@ import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { HeroCarousel } from "../components/HeroCarousel";
 import { RankingsPanel } from "../components/RankingsPanel";
-import { MiniBox } from "../components/MiniBox";
+import { MiniShelf } from "../components/MiniShelf";
+import { hasSavedPlace } from "../components/ScrollToTop";
 import { SearchForm } from "../components/SearchForm";
+import { StaffPick } from "../components/StaffPick";
 
 /** How the shelf is arranged, on top of whichever filter is on. The full site has its own sort buttons. */
 const VIEWS = [
-  { id: "featured", label: "Featured", title: "On the shelves", Icon: Star },
+  { id: "featured", label: "Featured", title: "All games", Icon: Star },
   { id: "hottest", label: "Hottest", title: "Hottest games", Icon: Flame },
   { id: "newest", label: "Recently added", title: "Recently added", Icon: Sparkles },
 ] as const;
@@ -38,6 +40,9 @@ function arrangeGames(games: GameItem[], view: ViewId, picks: GameItem[]): GameI
 }
 
 const NEW_FOR_MS = 14 * 24 * 3_600_000;
+
+/** What the homepage showed last, so coming back to it does not start from an empty page. */
+let lastHome: HomePayload | null = null;
 
 export const HomePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -56,7 +61,7 @@ export const HomePage: React.FC = () => {
     (searchParams.get("sort") as "hottest" | "most-played" | "newest") ||
     "hottest";
 
-  const [homeData, setHomeData] = useState<HomePayload | null>(null);
+  const [homeData, setHomeData] = useState<HomePayload | null>(lastHome);
   const [searchResults, setSearchResults] = useState<GameItem[]>([]);
   const [categoryGames, setCategoryGames] = useState<GameItem[] | null>(null);
   const [loading, setLoading] = useState(true);
@@ -99,6 +104,7 @@ export const HomePage: React.FC = () => {
     api
       .getHome()
       .then((res) => {
+        lastHome = res;
         if (!cancelled) setHomeData(res);
       })
       .catch((err) => {
@@ -134,7 +140,10 @@ export const HomePage: React.FC = () => {
     };
   }, [activeCategory, activeQuery, activeSort]);
 
-  // Opening a category from another page lands on the shelf, not on the hero above it
+  const location = useLocation();
+
+  // Opening a category from another page lands on the shelf, not on the hero above it.
+  // Coming back to the homepage keeps the place it was left at instead.
   useEffect(() => {
     if (activeQuery) {
       homeShown.current = false;
@@ -142,14 +151,15 @@ export const HomePage: React.FC = () => {
     }
     if (!homeData || homeShown.current) return;
     homeShown.current = true;
+    if (hasSavedPlace(location)) return;
     const shelf = shelfRef.current;
     if ((filtered || arranged) && shelf && shelf.getBoundingClientRect().top > 0) {
       shelf.scrollIntoView();
     }
-  }, [filtered, arranged, activeQuery, homeData]);
+  }, [filtered, arranged, activeQuery, homeData, location]);
 
   // The footer's game links go to the shelf, also when the homepage is already open
-  const { key, state } = useLocation();
+  const { key, state } = location;
   const navigationType = useNavigationType();
   const homeLoaded = Boolean(homeData);
   useEffect(() => {
@@ -185,6 +195,15 @@ export const HomePage: React.FC = () => {
       .slice(0, 4)
       .map((game) => game.slug),
   );
+
+  const picks = homeData?.curated ?? [];
+  const pickSlugs = new Set(picks.map((game) => game.slug));
+  const justIn = IS_DEMO
+    ? sortGames(homeData?.hottest ?? [], "newest")
+        .filter((game) => !pickSlugs.has(game.slug))
+        .slice(0, 5)
+    : [];
+  const [themeOfTheWeek, ...otherThemes] = homeData?.collections ?? [];
 
   // The static site knows every game, so it can leave out categories with nothing in them
   const categories = GAME_CATEGORIES.filter(
@@ -390,16 +409,40 @@ export const HomePage: React.FC = () => {
 
   return (
     <>
-      <HeroCarousel games={homeData?.curated ?? []} />
+      <HeroCarousel games={picks} />
+
+      {picks.length > 0 && (
+        <section className="mx-auto max-w-[1280px] px-5 pb-7 pt-4">
+          <div className="mb-3 flex items-baseline justify-between gap-4">
+            <h2 className="heading text-[clamp(26px,2.6vw,34px)]">Staff picks</h2>
+            <button
+              type="button"
+              onClick={() => shelfRef.current?.scrollIntoView()}
+              className="-my-2 min-h-11 font-semibold underline underline-offset-4 hover:text-sun"
+            >
+              See all games
+            </button>
+          </div>
+          <div className="pick-shelf">
+            {picks.map((game) => (
+              <StaffPick key={game.id} game={game} isNew={newSlugs.has(game.slug)} />
+            ))}
+          </div>
+        </section>
+      )}
+
+      {themeOfTheWeek && (
+        <section className="mx-auto grid max-w-[1280px] gap-x-11 gap-y-7 px-5 pb-9 lg:grid-cols-2">
+          <MiniShelf title="Just in" games={justIn} />
+          <MiniShelf {...themeOfTheWeek} />
+        </section>
+      )}
 
       <section
         ref={shelfRef}
         className="mx-auto max-w-[1280px] scroll-mt-14 px-5 pb-4 pt-4 md:scroll-mt-16"
       >
-        {viewTabs}
-        {categoryRail}
-        {errorBanner}
-        <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <h2 className="heading text-[clamp(28px,3vw,38px)]">{shelfTitle}</h2>
             <span role="status" className="text-lilac">
@@ -413,7 +456,8 @@ export const HomePage: React.FC = () => {
               </span>
             )}
           </div>
-          <SearchForm className="w-full sm:w-auto sm:max-w-[280px] sm:flex-1" />
+          <SearchForm className="min-w-[130px] max-w-[280px] flex-1 lg:order-last" />
+          {viewTabs}
           {activeCategory
             ? sortRail
             : !IS_DEMO && (
@@ -425,8 +469,10 @@ export const HomePage: React.FC = () => {
                 </Link>
               )}
         </div>
+        {categoryRail}
+        {errorBanner}
         {/* The minimum height keeps the page from jumping when a category has few games */}
-        <div className="min-h-[60vh]">
+        <div className="mt-4 min-h-[60vh]">
           {!shelfGames ? (
             loading && <ShelfSkeleton />
           ) : shelfGames.length > 0 ? (
@@ -469,18 +515,10 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {!filtered && Boolean(homeData?.collections?.length) && (
-        <section className="mx-auto grid max-w-[1280px] gap-x-16 gap-y-8 px-5 pb-14 pt-4 lg:grid-cols-[calc((100%-148px)*3/8+28px)_minmax(0,1fr)]">
-          {homeData?.collections?.map(({ title, games }) => (
-            <div key={title} className="min-w-0">
-              <h2 className="heading mb-4 text-[clamp(26px,2.6vw,34px)]">{title}</h2>
-              <div className="mini-shelf">
-                {games.map((game) => (
-                  <MiniBox key={game.id} game={game} />
-                ))}
-              </div>
-              <div aria-hidden="true" className="shelf-edge" />
-            </div>
+      {!filtered && otherThemes.length > 0 && (
+        <section className="mx-auto grid max-w-[1280px] gap-x-11 gap-y-8 px-5 pb-14 pt-4 lg:grid-cols-2">
+          {otherThemes.map(({ title, games }) => (
+            <MiniShelf key={title} title={title} games={games} />
           ))}
         </section>
       )}

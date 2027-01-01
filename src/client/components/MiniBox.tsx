@@ -7,7 +7,7 @@ import { GameBox } from "./GameBox";
 export const MiniBox: React.FC<{ game: GameItem }> = ({ game }) => (
   <Link
     to={`/games/${game.slug}`}
-    className="vhs block w-[138px] shrink-0 snap-start lg:w-auto lg:min-w-0 lg:flex-1"
+    className="vhs block w-[138px] shrink-0 snap-start lg:w-[calc((100%-56px)/5)]"
   >
     <GameBox game={game} />
   </Link>

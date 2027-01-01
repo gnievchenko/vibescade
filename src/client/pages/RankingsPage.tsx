@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import {
   getCategoryLabels,
+  MIN_COUNT_SHOWN,
   type CreatorSummary,
   type GameItem,
 } from "../../shared/types";
@@ -78,7 +79,7 @@ export const RankingsPage: React.FC = () => {
     <div className="mx-auto max-w-[1280px] px-5 py-10">
       <PageHeader
         title="Game rankings"
-        intro={INTRO[tab]}
+        intro={`${INTRO[tab]} Numbers show from ${MIN_COUNT_SHOWN} up.`}
       >
         <div className="flex flex-wrap gap-2">
           {TABS.map((item) => (
@@ -218,14 +219,21 @@ const Score: React.FC<{
   upvotes: number;
   leadWithUpvotes?: boolean;
 }> = ({ index, plays, upvotes, leadWithUpvotes = false }) => {
+  // Small counts stay hidden. The order still means something without them.
+  const lead = leadWithUpvotes ? upvotes : plays;
+  const second = leadWithUpvotes ? plays : upvotes;
   const playText = `${plays.toLocaleString("en-US")} ${plays === 1 ? "play" : "plays"}`;
   const upvoteText = `${upvotes.toLocaleString("en-US")} ${upvotes === 1 ? "upvote" : "upvotes"}`;
   return (
     <div className="text-right">
-      <div className={`font-pixel text-xs sm:text-base ${pixelRowColor(index)}`}>
-        {leadWithUpvotes ? upvoteText : playText}
-      </div>
-      <div className="mt-1 text-lilac">{leadWithUpvotes ? playText : upvoteText}</div>
+      {lead >= MIN_COUNT_SHOWN && (
+        <div className={`font-pixel text-xs sm:text-base ${pixelRowColor(index)}`}>
+          {leadWithUpvotes ? upvoteText : playText}
+        </div>
+      )}
+      {second >= MIN_COUNT_SHOWN && (
+        <div className="mt-1 text-lilac">{leadWithUpvotes ? playText : upvoteText}</div>
+      )}
     </div>
   );
 };

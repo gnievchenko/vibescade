@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { MIN_PLAYS_SHOWN, type GameItem } from "../../shared/types";
+import { MIN_COUNT_SHOWN, type GameItem } from "../../shared/types";
 import { scoresReachable } from "../lib/scores";
 
 const ROW_COLORS = ["text-sun", "text-white", "text-[#ff5f9a]", "text-aqua"];
@@ -22,8 +22,6 @@ export const RankingsPanel: React.FC<{
   const [chartId, setChartId] = useState<(typeof CHARTS)[number]["id"]>("most-played");
   const chart = CHARTS.find((item) => item.id === chartId) ?? CHARTS[0];
   const games = (chartId === "most-played" ? mostPlayed : mostUpvoted).slice(0, 5);
-  // The order means something from the first play; the numbers only once they add up
-  const showCounts = games.length > 0 && games[0][chart.count] >= MIN_PLAYS_SHOWN;
 
   return (
     <div className="flex flex-col bg-void px-5 pb-4 pt-6 shadow-[8px_8px_0_#23093f]">
@@ -57,7 +55,8 @@ export const RankingsPanel: React.FC<{
             >
               <span>{idx + 1}</span>
               <span>{game.title}</span>
-              {showCounts && <span>{game[chart.count].toLocaleString("en-US")}</span>}
+              {/* The order means something from the first play; the numbers only once they add up */}
+              {game[chart.count] >= MIN_COUNT_SHOWN && <span>{game[chart.count].toLocaleString("en-US")}</span>}
             </Link>
           </li>
         ))}

@@ -40,8 +40,9 @@ function saveUpvotes(upvotes: Set<string>) {
 const upvotes = loadUpvotes();
 
 type Creator = (typeof catalog.creators)[number];
-type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt" | "controls" | "tags"> & {
+type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt" | "controls" | "tags" | "pickNote"> & {
   tags?: string[];
+  pickNote?: string;
   controls?: string[];
   addedAt: number;
   creator: Creator;
@@ -100,6 +101,7 @@ async function buildGames(): Promise<GameItem[]> {
       slug: game.slug,
       title: game.title,
       tagline: game.tagline,
+      pickNote: game.pickNote,
       description: game.description,
       gameUrl: game.gameUrl,
       category: game.category as GameCategoryId,
@@ -134,6 +136,13 @@ async function buildGames(): Promise<GameItem[]> {
   });
 }
 
+/** The themed shelves, starting one further along every Monday (UTC). */
+function collectionsThisWeek() {
+  const week = Math.floor((Date.now() / 86_400_000 + 3) / 7);
+  const first = week % catalog.collections.length;
+  return [...catalog.collections.slice(first), ...catalog.collections.slice(0, first)];
+}
+
 function buildCreators(games: GameItem[]): CreatorSummary[] {
   const creators = new Map(games.map((game) => [game.creator.id, game.creator as Creator]));
   return [...creators.values()].map((creator) => {
@@ -163,7 +172,7 @@ export const demoApi: Api = {
       curated: catalog.curated.flatMap(
         (slug) => games.find((game) => game.slug === slug) ?? [],
       ),
-      collections: catalog.collections.map(({ title, games: slugs }) => ({
+      collections: collectionsThisWeek().map(({ title, games: slugs }) => ({
         title,
         games: slugs.flatMap((slug) => games.find((game) => game.slug === slug) ?? []),
       })),
