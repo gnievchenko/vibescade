@@ -88,7 +88,7 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
     >
       <div
         ref={track}
-        className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         onScroll={(e) => {
           const el = e.currentTarget;
           const nearest = Math.round(el.scrollLeft / el.clientWidth);
