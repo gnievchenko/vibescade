@@ -19,7 +19,7 @@ export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
     <SunsetScene />
 
     <div className={`${HERO_GRID} relative items-center gap-y-4 pb-6 pt-12 sm:pt-16 lg:py-5`}>
-      <h1>
+      <h1 id="hero-logo">
         <Logo
           tagline="play in your browser"
           className="mx-auto block w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[600px]"
