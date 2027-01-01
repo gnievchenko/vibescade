@@ -404,11 +404,11 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
-  // Our own drawing: the game's author asks for permission before its pictures are copied
+  // A still from the shelf clip: the game's author asks for permission before its own pictures are copied
   rave34: {
     spine: "bg-gradient-to-b from-[#dfe6ec] to-[#8fa0ae] text-[#10151b]",
     front: "bg-[#10151b] text-white",
-    art: { top: 0, height: 86.5, crop: { x: 24, y: 0, w: 52 } },
+    art: { top: 0, height: 86.5, crop: { x: 26.5, y: 0, w: 45 } },
     print: () => (
       <>
         <svg
