@@ -13,7 +13,7 @@ const SECTIONS: { title: string; links: FooterLink[] }[] = [
       { to: "/", label: "All games", shelf: true },
       ...(IS_DEMO
         ? [
-            { to: "/?show=new", label: "Just in", shelf: true },
+            { to: "/?sort=newest", label: "Recently added", shelf: true },
             { to: "/?show=phone", label: "Mobile-friendly", shelf: true },
           ]
         : []),

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
-import { LayoutGrid, Smartphone, Sparkles, X } from "lucide-react";
+import { Flame, LayoutGrid, Smartphone, Sparkles, Star, X } from "lucide-react";
 import {
   GAME_CATEGORIES,
   getCategoryMeta,
@@ -10,7 +10,9 @@ import {
   type HomePayload,
 } from "../../shared/types";
 import { HAS_SCORES, IS_DEMO, TAKES_SUBMISSIONS } from "../lib/demoMode";
+import { sortGames } from "../../shared/ranking";
 import { api } from "../lib/api";
+import { scoresReachable } from "../lib/scores";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { HeroCarousel } from "../components/HeroCarousel";
@@ -18,21 +20,36 @@ import { RankingsPanel } from "../components/RankingsPanel";
 import { MiniBox } from "../components/MiniBox";
 import { SearchForm } from "../components/SearchForm";
 
-/** Filters that are not categories. The full site has no data for them yet. */
-const EXTRA_FILTERS = [
-  { id: "phone", label: "Mobile-friendly", Icon: Smartphone },
-  { id: "new", label: "Just in", Icon: Sparkles },
+/** How the shelf is arranged, on top of whichever filter is on. The full site has its own sort buttons. */
+const VIEWS = [
+  { id: "featured", label: "Featured", title: "On the shelves", Icon: Star },
+  { id: "hottest", label: "Hottest", title: "Hottest games", Icon: Flame },
+  { id: "newest", label: "Recently added", title: "Recently added", Icon: Sparkles },
 ] as const;
+
+type ViewId = (typeof VIEWS)[number]["id"];
+
+/** Featured puts the staff picks first, and keeps the catalog's order after them. */
+function arrangeGames(games: GameItem[], view: ViewId): GameItem[] {
+  return view === "featured"
+    ? [...games].sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured))
+    : sortGames(games, view);
+}
 
 const NEW_FOR_MS = 14 * 24 * 3_600_000;
 
 export const HomePage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
   const activeCategory = searchParams.get("category") || "";
-  const activeExtra = IS_DEMO
-    ? EXTRA_FILTERS.find((item) => item.id === searchParams.get("show"))
-    : undefined;
-  const filtered = Boolean(activeCategory || activeExtra);
+  const activeShow = IS_DEMO ? searchParams.get("show") : null;
+  const phoneOnly = activeShow === "phone";
+  const filtered = Boolean(activeCategory || phoneOnly);
+  // "show=new" is the address of the "Just in" filter that Recently added replaced
+  const activeView =
+    VIEWS.find(
+      ({ id }) => id === (activeShow === "new" ? "newest" : searchParams.get("sort")),
+    ) ?? VIEWS[0];
+  const arranged = IS_DEMO && activeView.id !== "featured";
   const activeQuery = searchParams.get("q") || "";
   const activeSort =
     (searchParams.get("sort") as "hottest" | "most-played" | "newest") ||
@@ -125,10 +142,10 @@ export const HomePage: React.FC = () => {
     if (!homeData || homeShown.current) return;
     homeShown.current = true;
     const shelf = shelfRef.current;
-    if (filtered && shelf && shelf.getBoundingClientRect().top > 0) {
+    if ((filtered || arranged) && shelf && shelf.getBoundingClientRect().top > 0) {
       shelf.scrollIntoView();
     }
-  }, [filtered, activeQuery, homeData]);
+  }, [filtered, arranged, activeQuery, homeData]);
 
   // The footer's game links go to the shelf, also when the homepage is already open
   const { key, state } = useLocation();
@@ -140,25 +157,24 @@ export const HomePage: React.FC = () => {
     }
   }, [key, state, navigationType, homeLoaded]);
 
+  const matchingGames = phoneOnly
+    ? homeData?.hottest.filter(playsOnPhone)
+    : !activeCategory
+      ? homeData?.hottest
+      : (categoryGames ??
+        homeData?.hottest.filter((game) =>
+          getGameCategories(game).some((id) => id === activeCategory),
+        ));
   const shelfGames =
-    activeExtra?.id === "phone"
-      ? homeData?.hottest.filter(playsOnPhone)
-      : activeExtra?.id === "new"
-        ? homeData?.newest
-        : !activeCategory
-          ? homeData?.hottest
-          : (categoryGames ??
-            homeData?.hottest.filter((game) =>
-              getGameCategories(game).some((id) => id === activeCategory),
-            ));
-  const shelfTitle = activeExtra
-    ? activeExtra.id === "phone"
-      ? "Plays on your phone"
-      : "Just in"
+    IS_DEMO && matchingGames
+      ? arrangeGames(matchingGames, activeView.id)
+      : matchingGames;
+  const shelfTitle = phoneOnly
+    ? "Plays on your phone"
     : activeCategory
       ? `${getCategoryMeta(activeCategory).label} games`
       : IS_DEMO
-        ? "On the shelves"
+        ? activeView.title
         : "Hottest games";
 
   // Only the latest few, so the sticker still says something when many arrive at once
@@ -179,8 +195,18 @@ export const HomePage: React.FC = () => {
   );
   const shelfLoading = !IS_DEMO && Boolean(activeCategory) && !categoryGames && !error;
 
-  const selectCategory = (catId: string) => {
+  /** The current address, with the old "show=new" turned into the view it stands for. */
+  const currentParams = () => {
     const next = new URLSearchParams(searchParams);
+    if (activeShow === "new") {
+      next.delete("show");
+      next.set("sort", "newest");
+    }
+    return next;
+  };
+
+  const selectCategory = (catId: string) => {
+    const next = currentParams();
     next.delete("show");
     if (catId) {
       next.set("category", catId);
@@ -190,10 +216,17 @@ export const HomePage: React.FC = () => {
     setSearchParams(next);
   };
 
-  const selectExtra = (id: string) => {
-    const next = new URLSearchParams(searchParams);
+  const selectPhoneOnly = () => {
+    const next = currentParams();
     next.delete("category");
-    next.set("show", id);
+    next.set("show", "phone");
+    setSearchParams(next);
+  };
+
+  const selectView = (id: ViewId) => {
+    const next = currentParams();
+    if (id === "featured") next.delete("sort");
+    else next.set("sort", id);
     setSearchParams(next);
   };
 
@@ -218,20 +251,17 @@ export const HomePage: React.FC = () => {
         <LayoutGrid aria-hidden="true" className="h-5 w-5" />
         All games
       </button>
-      {IS_DEMO &&
-        !activeQuery &&
-        EXTRA_FILTERS.map(({ id, label, Icon }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => selectExtra(id)}
-            aria-pressed={activeExtra?.id === id}
-            className={`chip ${activeExtra?.id === id ? "chip-on" : ""}`}
-          >
-            <Icon aria-hidden="true" className="h-5 w-5" />
-            {label}
-          </button>
-        ))}
+      {IS_DEMO && !activeQuery && (
+        <button
+          type="button"
+          onClick={selectPhoneOnly}
+          aria-pressed={phoneOnly}
+          className={`chip ${phoneOnly ? "chip-on" : ""}`}
+        >
+          <Smartphone aria-hidden="true" className="h-5 w-5" />
+          Mobile-friendly
+        </button>
+      )}
       {categories.map((cat) => (
         <button
           key={cat.id}
@@ -242,6 +272,23 @@ export const HomePage: React.FC = () => {
         >
           <CategoryIcon category={cat.id} />
           {cat.label}
+        </button>
+      ))}
+    </div>
+  );
+
+  const viewTabs = IS_DEMO && (
+    <div role="group" aria-label="Arrange games" className="view-tabs">
+      {VIEWS.map(({ id, label, Icon }) => (
+        <button
+          key={id}
+          type="button"
+          onClick={() => selectView(id)}
+          aria-pressed={activeView.id === id}
+          className={`view-tab ${activeView.id === id ? "view-tab-on" : ""}`}
+        >
+          <Icon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
+          {label}
         </button>
       ))}
     </div>
@@ -348,6 +395,7 @@ export const HomePage: React.FC = () => {
         ref={shelfRef}
         className="mx-auto max-w-[1280px] scroll-mt-14 px-5 pb-4 pt-4 md:scroll-mt-16"
       >
+        {viewTabs}
         {categoryRail}
         {errorBanner}
         <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
@@ -358,6 +406,11 @@ export const HomePage: React.FC = () => {
                 ? `${shelfGames.length} ${shelfGames.length === 1 ? "game" : "games"}`
                 : ""}
             </span>
+            {IS_DEMO && activeView.id === "hottest" && shelfGames && !scoresReachable && (
+              <span role="status" className="text-lilac">
+                Play counts are not loading right now
+              </span>
+            )}
           </div>
           <SearchForm className="w-full sm:w-auto sm:max-w-[280px] sm:flex-1" />
           {activeCategory
