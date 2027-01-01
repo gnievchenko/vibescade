@@ -10,6 +10,22 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => setMenuOpen(false), [location]);
 
+  // The homepage starts with a large logo, so the small one waits until that has scrolled
+  // under the header. Search results have no large logo.
+  const hasHero = location.pathname === "/" && !new URLSearchParams(location.search).get("q");
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    setPastHero(false);
+    const heroLogo = hasHero && document.getElementById("hero-logo");
+    if (!heroLogo) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setPastHero(!entry.isIntersecting),
+      { rootMargin: "-60px 0px 0px" },
+    );
+    observer.observe(heroLogo);
+    return () => observer.disconnect();
+  }, [hasHero]);
+
   const links = [
     ["/", "Arcade"],
     ...(HAS_SCORES ? [["/rankings", "Game rankings"]] : []),
@@ -33,7 +49,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <Link
             to="/"
             onClick={() => window.scrollTo(0, 0)}
-            className="mr-auto min-w-0 md:mr-0 md:shrink-0"
+            className={`mr-auto min-w-0 transition-[opacity,visibility] duration-200 motion-reduce:transition-none md:shrink-0 ${
+              hasHero && !pastHero ? "invisible opacity-0" : ""
+            }`}
             aria-label="Vibescade home"
           >
             <Logo className="block h-auto w-[137px] max-w-full md:h-9 md:w-auto" />
