@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { HAS_SCORES } from "../lib/demoMode";
+import { EnjoyedPrompt } from "./EnjoyedPrompt";
 import { Footer } from "./Footer";
 import { Logo } from "./Logo";
 import { SearchForm } from "./SearchForm";
@@ -108,6 +109,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <main className="flex-1">{children}</main>
 
       <Footer />
+      <EnjoyedPrompt />
     </div>
   );
 };

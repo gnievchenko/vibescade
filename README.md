@@ -59,6 +59,8 @@ To deploy a change: `npx wrangler d1 migrations apply vibescade-submissions --re
 
 `.github/workflows/demo.yml` deploys it on every push to `main` once **Settings > Pages > Source** is set to **GitHub Actions**. Pages needs a public repository on the GitHub Free plan.
 
+Recently played games are kept in the visitor's browser only (`src/client/lib/myGames.ts`).
+
 `demo/data.json` holds invented sample games for local development of the full site (`npm run seed:local`).
 
 ## Production Deployment (Cloudflare Workers)
