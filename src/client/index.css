@@ -192,6 +192,7 @@
   /* The main choice above the filters: one joined bar, pink where the filters are yellow */
   .view-tabs {
     display: flex;
+    width: 100%;
     background: var(--color-panel);
     box-shadow: 4px 4px 0 var(--color-ink);
   }
@@ -204,8 +205,8 @@
     justify-content: center;
     gap: 2px;
     min-height: 60px;
-    padding: 0.4rem 0.5rem;
-    font-size: 16px;
+    padding: 0.4rem 0.25rem;
+    font-size: clamp(14px, 4vw, 16px);
     font-weight: 700;
     line-height: 1.2;
   }
@@ -220,7 +221,7 @@
     color: var(--color-night);
   }
 
-  @media (width >= 40rem) {
+  @media (width >= 48rem) {
     .view-tabs {
       width: fit-content;
     }
@@ -229,7 +230,7 @@
       flex-direction: row;
       gap: 0.6rem;
       min-height: 54px;
-      padding: 0.4rem 1.6rem;
+      padding: 0.4rem 1.3rem;
       font-size: 20px;
     }
   }
