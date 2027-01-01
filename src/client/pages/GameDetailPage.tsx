@@ -11,6 +11,7 @@ import { api } from "../lib/api";
 import { ControlsNote } from "../components/ControlsNote";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { CategoryIcon, getCategoryColor } from "../components/CategoryIcon";
+import { FavouriteButton } from "../components/FavouriteButton";
 import { GameCard } from "../components/GameCard";
 import { NotFoundPanel } from "../components/NotFoundPanel";
 import { PlayLink } from "../components/PlayLink";
@@ -177,10 +178,11 @@ export const GameDetailPage: React.FC = () => {
 
             <div className="mt-5 grid grid-cols-2 gap-3">
               <UpvoteButton labelled game={game} onUpvoteChange={handleUpvoteChange} />
+              <FavouriteButton game={game} />
               <button
                 type="button"
                 onClick={handleCopyShare}
-                className="btn btn-dark"
+                className="btn btn-dark col-span-2"
               >
                 {copied ? (
                   <>

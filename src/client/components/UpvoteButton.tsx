@@ -3,6 +3,9 @@ import { ThumbsUp } from "lucide-react";
 import { formatCompactNumber, MIN_COUNT_SHOWN, type GameItem } from "../../shared/types";
 import { api } from "../lib/api";
 
+/** Tells the other buttons for the same game about a vote, such as the one behind the prompt. */
+const votes = new EventTarget();
+
 /** Upvote toggle with an optimistic count that rolls back if the request fails. */
 export const UpvoteButton: React.FC<{
   game: GameItem;
@@ -20,6 +23,16 @@ export const UpvoteButton: React.FC<{
     setUpvoteCount(game.upvoteCount);
   }, [game.slug, game.upvotedByMe, game.upvoteCount]);
 
+  useEffect(() => {
+    const onVote = (e: Event) => {
+      const vote = (e as CustomEvent<{ upvoted: boolean; upvoteCount: number }>).detail;
+      setUpvoted(vote.upvoted);
+      setUpvoteCount(vote.upvoteCount);
+    };
+    votes.addEventListener(game.slug, onVote);
+    return () => votes.removeEventListener(game.slug, onVote);
+  }, [game.slug]);
+
   const showCount = upvoteCount >= MIN_COUNT_SHOWN;
 
   const handleUpvote = async () => {
@@ -30,8 +43,7 @@ export const UpvoteButton: React.FC<{
     setUpvoteCount(Math.max(0, upvoteCount + (next ? 1 : -1)));
     try {
       const res = await api.toggleUpvote(game.slug);
-      setUpvoted(res.upvoted);
-      setUpvoteCount(res.upvoteCount);
+      votes.dispatchEvent(new CustomEvent(game.slug, { detail: res }));
       onUpvoteChange?.(game.slug, res.upvoted, res.upvoteCount);
     } catch {
       setUpvoted(upvoted);
