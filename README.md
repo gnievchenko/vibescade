@@ -46,7 +46,7 @@ To deploy a change: `npx wrangler d1 migrations apply vibescade-scores --remote 
 
 ### Submissions
 
-`src/submissions/index.ts` is a third Worker, with its own D1 database and a KV namespace for files (`submissions/`). The submit page sends it a game link, a gameplay video (25 MB at most), an optional cover for the box (1290 × 2000), two screenshots for making one (10 MB each), a social link and an optional profile picture. It reads the game's title, description and preview image from the game's own page to save typing.
+`src/submissions/index.ts` is a third Worker, with its own D1 database and a KV namespace for files (`submissions/`). The submit page sends it a game link, a gameplay video (25 MB at most), an optional cover for the box (1290 × 2000), two screenshots for making one (10 MB each), a social link and an optional profile picture. It also asks for an About text, how to play, and what the game is played with, which sets its device label and the Mobile-friendly filter. It reads the game's title, description and preview image from the game's own page to save typing.
 
 Nothing shows on the site until it is approved at `/#/review`, which asks for the `REVIEW_PASSWORD` secret. Approved games join the shelves right away, with no redeploy. Without a password of 12 characters or more, nobody can sign in.
 

@@ -1,4 +1,4 @@
-import type { Submission, SubmissionEdit, SubmittedGame } from "../../shared/types";
+import type { GameControl, Submission, SubmissionEdit, SubmittedGame } from "../../shared/types";
 
 /** Address of the service that takes submissions for the static site. */
 export const SUBMISSIONS_URL = import.meta.env.VITE_SUBMISSIONS_URL ?? "";
@@ -64,6 +64,9 @@ export async function sendSubmission(
   form: {
     gameUrl: string;
     socialUrl: string;
+    description: string;
+    controls: GameControl[];
+    landscape: boolean;
     website: string;
     video: File;
     cover: File | null;
@@ -72,13 +75,13 @@ export async function sendSubmission(
   },
   onProgress: (percent: number) => void,
 ): Promise<void> {
-  const { gameUrl, socialUrl, website, video, cover, screenshots, avatar } = form;
+  const { video, cover, screenshots, avatar, ...details } = form;
   const { id, uploadToken } = await request<{ id: string; uploadToken: string }>(
     "/submissions",
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ gameUrl, socialUrl, website }),
+      body: JSON.stringify(details),
     },
   );
   // The clip goes last: its arrival puts the game in the review queue

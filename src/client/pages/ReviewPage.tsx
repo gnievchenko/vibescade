@@ -2,11 +2,13 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Camera, ExternalLink, Loader2, Lock } from "lucide-react";
 import {
   GAME_CATEGORIES,
+  MAX_DESCRIPTION_LENGTH,
   type GameCategoryId,
   type GameStatus,
   type Submission,
   type SubmissionEdit,
 } from "../../shared/types";
+import { ControlsPicker } from "../components/ControlsPicker";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { GameBox } from "../components/GameBox";
 import { PageHeader } from "../components/PageHeader";
@@ -247,12 +249,12 @@ const ReviewCard: React.FC<{
   const save = (nextStatus: GameStatus, message: string) =>
     run(async () => {
       const {
-        title, tagline, description, gameUrl, category,
-        moreCategories, thumbnailUrl, useCover, handle, displayName, socialUrl,
+        title, tagline, description, gameUrl, category, moreCategories, controls,
+        landscape, thumbnailUrl, useCover, handle, displayName, socialUrl,
       } = edit;
       const saved = await updateSubmission(id, {
-        title, tagline, description, gameUrl, category,
-        moreCategories, thumbnailUrl, useCover, handle, displayName, socialUrl,
+        title, tagline, description, gameUrl, category, moreCategories, controls,
+        landscape, thumbnailUrl, useCover, handle, displayName, socialUrl,
         status: nextStatus,
       });
       setEdit(saved);
@@ -297,6 +299,8 @@ const ReviewCard: React.FC<{
   );
 
   const name = edit.title || "Untitled game";
+  const about = edit.description.trim();
+  const sameText = about !== "" && about.toLowerCase() === edit.tagline.trim().toLowerCase();
 
   return (
     <article aria-label={name} className="panel space-y-6 p-5 sm:p-7">
@@ -431,17 +435,35 @@ const ReviewCard: React.FC<{
       {textField("tagline", "One-line description", 140)}
       <div>
         <label htmlFor={`description-${id}`} className="label">
-          Longer description and controls (optional)
+          About this game, with its controls
         </label>
         <textarea
           id={`description-${id}`}
-          rows={3}
-          maxLength={2000}
+          rows={6}
+          maxLength={MAX_DESCRIPTION_LENGTH}
           value={edit.description}
           onChange={(e) => set("description", e.target.value)}
           className="field mt-1.5"
         />
+        {(!about || sameText) && (
+          <p className="mt-1.5 font-semibold text-sun">
+            {sameText
+              ? "This repeats the one-line description. Say more here, or leave it empty."
+              : "Empty, so the game’s page has no About section."}
+          </p>
+        )}
       </div>
+
+      <ControlsPicker
+        value={edit}
+        onChange={(value) => setEdit((now) => ({ ...now, ...value }))}
+      >
+        {edit.controls.length === 0 && (
+          <p className="mt-1.5 font-semibold text-sun">
+            Nothing picked, so the game has no device label and is not under Mobile-friendly.
+          </p>
+        )}
+      </ControlsPicker>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
