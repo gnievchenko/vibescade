@@ -15,6 +15,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     ["/", "Arcade"],
     ...(HAS_SCORES ? [["/rankings", "Game rankings"]] : []),
     ["/creators", "Creators"],
+    ["/about", "About"],
   ];
 
   const navLinkClass = (path: string) => {
@@ -37,10 +38,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             className="mr-auto min-w-0 md:mr-0 md:shrink-0"
             aria-label="Vibescade home"
           >
-            <Logo className="block h-auto w-[137px] max-w-full md:h-9 md:w-auto" />
+            <Logo className="block h-auto w-[137px] max-w-full md:h-7 md:w-auto lg:h-9" />
           </Link>
 
-          <nav className="mr-auto hidden items-center gap-5 md:flex">
+          <nav className="mr-auto hidden items-center gap-5 whitespace-nowrap md:flex">
             {links.map(([to, label]) => (
               <Link key={to} to={to} className={navLinkClass(to)}>
                 {label}
