@@ -61,7 +61,7 @@ export const PlayableBox: React.FC<PlayableBoxProps> = ({
             <>
               {isPick && (
                 <span className="-rotate-3 bg-sun px-2 py-1 shadow-[2px_2px_0_#150527]">
-                  Staff pick
+                  Our pick
                 </span>
               )}
               {isNew && (

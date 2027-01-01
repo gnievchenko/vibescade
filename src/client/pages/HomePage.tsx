@@ -434,7 +434,7 @@ export const HomePage: React.FC = () => {
       {picks.length > 0 && (
         <section className="mx-auto max-w-[1280px] px-5 pb-7 pt-4">
           <div className="mb-3 flex items-baseline justify-between gap-4">
-            <h2 className="heading text-[clamp(26px,2.6vw,34px)]">Staff picks</h2>
+            <h2 className="heading text-[clamp(26px,2.6vw,34px)]">Our picks</h2>
             <button
               type="button"
               onClick={() => shelfRef.current?.scrollIntoView()}
