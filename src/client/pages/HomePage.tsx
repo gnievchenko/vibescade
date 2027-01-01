@@ -29,11 +29,12 @@ const VIEWS = [
 
 type ViewId = (typeof VIEWS)[number]["id"];
 
-/** Featured puts the staff picks first, and keeps the catalog's order after them. */
-function arrangeGames(games: GameItem[], view: ViewId): GameItem[] {
-  return view === "featured"
-    ? [...games].sort((a, b) => Number(b.isFeatured) - Number(a.isFeatured))
-    : sortGames(games, view);
+/** Featured opens with the staff picks in carousel order, and keeps the catalog's order after them. */
+function arrangeGames(games: GameItem[], view: ViewId, picks: GameItem[]): GameItem[] {
+  if (view !== "featured") return sortGames(games, view);
+  const place = new Map(picks.map((game, index) => [game.slug, index]));
+  const placeOf = (game: GameItem) => place.get(game.slug) ?? picks.length;
+  return [...games].sort((a, b) => placeOf(a) - placeOf(b));
 }
 
 const NEW_FOR_MS = 14 * 24 * 3_600_000;
@@ -167,7 +168,7 @@ export const HomePage: React.FC = () => {
         ));
   const shelfGames =
     IS_DEMO && matchingGames
-      ? arrangeGames(matchingGames, activeView.id)
+      ? arrangeGames(matchingGames, activeView.id, homeData?.curated ?? [])
       : matchingGames;
   const shelfTitle = phoneOnly
     ? "Plays on your phone"
