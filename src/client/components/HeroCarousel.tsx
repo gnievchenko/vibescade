@@ -216,7 +216,7 @@ const Slide: React.FC<{
 
     <div className="flex min-w-0 flex-1 items-center gap-4 px-4 pt-3 sm:px-5 lg:flex-col lg:items-start lg:justify-center lg:gap-3">
       <div className="min-w-0 flex-1 lg:w-full lg:flex-none">
-        <h2 className="heading truncate pr-1 text-[26px] leading-tight text-sun sm:text-[32px] lg:text-[28px]">
+        <h2 className="heading line-clamp-2 pr-1 text-[26px] leading-tight text-sun sm:text-[32px] lg:text-[28px]">
           <Link to={`/games/${game.slug}`}>{game.title}</Link>
         </h2>
         <p className="truncate text-blush">
