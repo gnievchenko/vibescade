@@ -16,6 +16,7 @@ import { GameCard } from "../components/GameCard";
 import { HeroCarousel } from "../components/HeroCarousel";
 import { RankingsPanel } from "../components/RankingsPanel";
 import { MiniBox } from "../components/MiniBox";
+import { SearchForm } from "../components/SearchForm";
 
 /** Filters that are not categories. The full site has no data for them yet. */
 const EXTRA_FILTERS = [
@@ -275,6 +276,7 @@ export const HomePage: React.FC = () => {
   if (activeQuery) {
     return (
       <div className="mx-auto max-w-[1280px] px-5 py-8">
+        <SearchForm className="mb-4 md:max-w-[420px]" />
         {categoryRail}
         {errorBanner}
 
@@ -348,7 +350,7 @@ export const HomePage: React.FC = () => {
       >
         {categoryRail}
         {errorBanner}
-        <div className="mb-3 mt-4 flex flex-wrap items-end justify-between gap-3 sm:mb-4">
+        <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-3 sm:mb-4">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
             <h2 className="heading text-[clamp(28px,3vw,38px)]">{shelfTitle}</h2>
             <span role="status" className="text-lilac">
@@ -357,6 +359,7 @@ export const HomePage: React.FC = () => {
                 : ""}
             </span>
           </div>
+          <SearchForm className="w-full sm:w-auto sm:max-w-[280px] sm:flex-1" />
           {activeCategory
             ? sortRail
             : !IS_DEMO && (
