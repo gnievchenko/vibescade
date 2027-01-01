@@ -21,7 +21,7 @@ export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
     <div className={`${HERO_GRID} relative items-center gap-y-5 pb-4 pt-[43px] sm:pt-14 lg:py-4`}>
       <h1 id="hero-logo" className="lg:-mt-[5px]">
         <Logo
-          tagline="play in your browser"
+          tagline="the internet’s weirdest little arcade"
           className="mx-auto block w-full max-w-[270px] sm:max-w-[400px] lg:max-w-[416px]"
         />
       </h1>
