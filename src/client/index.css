@@ -100,6 +100,12 @@
     color: var(--color-night);
   }
 
+  /* The music button's cassette */
+  .reel {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
   /* For the sunset footer, where the other buttons would blend in */
   .btn-night {
     --btn-shadow: #97195a;
@@ -435,7 +441,17 @@
   }
 }
 
+@keyframes reel {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .reel-on {
+    animation: reel 4s linear infinite;
+  }
+
   .vhs {
     transition: transform 0.25s;
   }
