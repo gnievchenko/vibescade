@@ -18,11 +18,11 @@ export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
   <section className="relative overflow-hidden bg-dusk">
     <SunsetScene />
 
-    <div className={`${HERO_GRID} relative items-center gap-y-4 pb-6 pt-12 sm:pt-16 lg:py-5`}>
-      <h1>
+    <div className={`${HERO_GRID} relative items-center gap-y-5 pb-4 pt-[43px] sm:pt-14 lg:py-4`}>
+      <h1 id="hero-logo" className="lg:-mt-[5px]">
         <Logo
-          tagline="play in your browser"
-          className="mx-auto block w-full max-w-[330px] sm:max-w-[460px] lg:max-w-[600px]"
+          tagline="the internet’s weirdest little arcade"
+          className="mx-auto block w-full max-w-[270px] sm:max-w-[400px] lg:max-w-[416px]"
         />
       </h1>
 
@@ -82,7 +82,7 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
       role="region"
       aria-roledescription="carousel"
       aria-label="Our picks"
-      className="mx-auto w-full min-w-0 max-w-[600px] bg-ink shadow-[8px_8px_0_#15052788]"
+      className="mx-auto w-full min-w-0 max-w-[660px] bg-ink shadow-[8px_8px_0_#15052788]"
       onFocus={(e) => setFocused(e.target.matches(":focus-visible"))}
       onBlur={() => setFocused(false)}
     >
@@ -118,8 +118,8 @@ const Carousel: React.FC<{ games: GameItem[] }> = ({ games }) => {
       </div>
 
       {many && (
-        <div className="flex items-center gap-1 px-2 pb-2 sm:px-3">
-          <span className="mr-auto pl-1 font-semibold text-blush sm:pl-2">Staff picks</span>
+        <div className="flex items-center justify-center gap-1 px-2 sm:px-3">
+          <span className="mr-auto hidden whitespace-nowrap pl-2 font-semibold text-blush sm:block">Now playing</span>
           <button
             type="button"
             onClick={() => goTo(target.current - 1)}
@@ -186,12 +186,12 @@ const Slide: React.FC<{
     aria-roledescription="slide"
     aria-label={label}
     inert={!active}
-    className="flex w-full shrink-0 snap-start snap-always flex-col"
+    className="flex w-full shrink-0 snap-start snap-always flex-col lg:flex-row"
   >
     <Link
       to={`/games/${game.slug}`}
       aria-label={`About ${game.title}`}
-      className="relative mx-2.5 mt-2.5 block aspect-[2/1] sm:aspect-[2.2/1]"
+      className="relative mx-2.5 mt-2.5 block aspect-[2/1] sm:aspect-[2.2/1] lg:mr-0 lg:aspect-auto lg:h-[204px] lg:w-[58%]"
     >
       {/* Only the game on show loads and plays its clip */}
       {game.videoUrl && active ? (
@@ -214,9 +214,9 @@ const Slide: React.FC<{
       )}
     </Link>
 
-    <div className="flex min-w-0 flex-1 items-center gap-4 px-4 pt-3 sm:px-5">
-      <div className="min-w-0 flex-1">
-        <h2 className="heading truncate pr-1 text-[26px] leading-tight text-sun sm:text-[32px]">
+    <div className="flex min-w-0 flex-1 items-center gap-4 px-4 pt-3 sm:px-5 lg:flex-col lg:items-start lg:justify-center lg:gap-3">
+      <div className="min-w-0 flex-1 lg:w-full lg:flex-none">
+        <h2 className="heading line-clamp-2 pr-1 text-[26px] leading-tight text-sun sm:text-[32px] lg:text-[28px]">
           <Link to={`/games/${game.slug}`}>{game.title}</Link>
         </h2>
         <p className="truncate text-blush">
@@ -230,7 +230,7 @@ const Slide: React.FC<{
         </p>
         <ControlsNote game={game} className="mt-0.5 text-sm" />
       </div>
-      <PlayLink game={game} className="btn btn-hot min-h-[50px] shrink-0 px-5 text-xl">
+      <PlayLink game={game} className="btn btn-hot min-h-[50px] shrink-0 px-4 text-lg sm:px-5 sm:text-xl">
         Play now
       </PlayLink>
     </div>

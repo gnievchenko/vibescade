@@ -1,14 +1,11 @@
 {
-  "curated": ["white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000", "low-sun"],
+  "curated": ["gruby-na-bramke", "rave34", "low-sun", "white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000"],
   "collections": [
-    {
-      "title": "All downhill from here",
-      "games": ["sanki-90", "downhill-sf", "no-flat-ground", "low-sun"]
-    },
-    {
-      "title": "The Cold Bore campaign",
-      "games": ["cold-bore", "hot-run", "backwater", "danger-close", "white-hot"]
-    }
+    { "title": "The Cold Bore campaign", "games": ["cold-bore", "hot-run", "backwater", "danger-close", "white-hot"] },
+    { "title": "Feet off the ground", "games": ["thirty-floors-up", "alpine-viper", "jet-stream-3000", "danger-close", "white-hot"] },
+    { "title": "Five minutes until your next meeting", "games": ["slice-that-fish", "fall-up", "lethal-reflex", "cold-bore", "no-flat-ground"] },
+    { "title": "Games that shouldn’t run in a browser", "games": ["theater-of-operations", "volta", "true-scale-earth", "alpine-viper", "opensurgery"] },
+    { "title": "All downhill from here", "games": ["sanki-90", "downhill-sf", "no-flat-ground", "low-sun", "open-snow"] }
   ],
   "creators": [
     {
@@ -24,7 +21,7 @@
       "id": "wyzga",
       "handle": "wyzga",
       "displayName": "Dariusz Wyżga",
-      "bio": "Made Sanki ’90, a sledding game set among the Polish apartment blocks of the 1990s.",
+      "bio": "Made Sanki ’90 and Gruby na bramkę, games set among the Polish apartment blocks of the 1990s and 2000s.",
       "socialUrl": "https://x.com/wyzga",
       "websiteUrl": "https://wyzga.com/",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2079272166147727360/mlP1uJBg_400x400.jpg"
@@ -181,6 +178,15 @@
       "socialUrl": "https://x.com/brandongalang",
       "websiteUrl": "https://brandongalang.com/",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2069828344649043968/LQLQqQxG_400x400.jpg"
+    },
+    {
+      "id": "kamenev72",
+      "handle": "kamenev.72",
+      "displayName": "Roman Kamenev",
+      "bio": "Made RAVE34, a winter night drive in an old BMW, on their own in under two weeks.",
+      "socialUrl": "https://www.instagram.com/kamenev.72/",
+      "websiteUrl": "",
+      "avatarUrl": ""
     }
   ],
   "games": [
@@ -218,6 +224,7 @@
       "slug": "sanki-90",
       "title": "Sanki ’90",
       "tagline": "Grab a sled and hit the hill behind the flats in 1990s Poland.",
+      "pickNote": "Sledding behind Polish apartment blocks in the 1990s. Belly rides earn bonus points.",
       "description": "Walk up the hill, jump on and see how far and how fast you can go. Your score is metres times top speed, with bonuses for jumps, near misses and belly rides. There are two hills, plus a plastic saucer and a ski bob to try.\n\nControls: WASD to walk and mouse to look, Space to jump on sitting, E to go belly down, W to push off, A and D to steer, S to brake. Hold F to pack a snowball. G pets the dog.",
       "gameUrl": "https://web.wyzga.com/sanki90/",
       "category": "sports",
@@ -265,9 +272,44 @@
       "xVideoPostId": "2137504162640499110"
     },
     {
+      "slug": "gruby-na-bramke",
+      "title": "Gruby na bramkę",
+      "tagline": "Three-a-side football on a Polish housing estate, around the year 2000.",
+      "pickNote": "Backyard football between Polish tower blocks, by the maker of Sanki ’90. The goal can be two backpacks.",
+      "description": "Six kids, a dog and a worn-out pitch between the blocks. Play three-a-side with keepers, a one-goal free-for-all, free kicks, a one on one against Rudy, or three matches in a row that get tougher. You choose the pitch, the goals and the weather, or skip the football and just walk around the estate.\n\nControls: arrow keys to run, E to sprint, S to pass, A for a lofted pass, W for a through ball, hold D to shoot, Space to jump, V to switch between the side and first-person camera, Esc to pause. Skill moves are on I, J, K and L. Works with a gamepad, and plays by touch on a phone. In English and Polish.",
+      "gameUrl": "https://grubynabramke.com/",
+      "category": "sports",
+      "tags": ["football", "soccer", "gruby na bramke", "goal", "goalkeeper", "kids", "backyard", "street football", "three-a-side", "Poland", "Polish", "90s", "2000s", "retro", "nostalgia"],
+      "creatorId": "wyzga",
+      "thumbnailUrl": "thumbnails/gruby-na-bramke.jpg",
+      "thumbnailPosition": "68% 50%",
+      "videoUrl": "videos/gruby-na-bramke.mp4",
+      "controls": ["keyboard", "touch", "gamepad"],
+      "addedAt": "2027-01-01T19:11:00Z"
+    },
+    {
+      "slug": "rave34",
+      "title": "RAVE34",
+      "tagline": "Slide an old BMW through a blizzard on an empty forest road.",
+      "pickNote": "An old BMW, a blizzard and a forest road at night, made by one person in under two weeks.",
+      "description": "It is night, the snow is coming in sideways, and you are at the wheel of a BMW. Endless rally has no finish line, and the six stages are against the clock with a shared leaderboard. Drift points open up more cars, and short driving lessons teach you to catch a slide.\n\nControls: hold E to start the engine, W and S or the up and down arrows for gas and brake, A and D or the left and right arrows to steer, Space for the handbrake, B for high beams, Z for the wipers, R to go back to the start, Esc to pause. With a manual gearbox, C and V shift and Shift is the clutch. Plays by touch or tilt on a phone, and works with a gamepad or a racing wheel.",
+      "gameUrl": "https://rave34.com/",
+      "category": "racing",
+      "moreCategories": ["simulation"],
+      "tags": ["car", "driving", "drift", "drifting", "BMW", "rally", "snow", "winter", "night", "blizzard", "forest", "steering wheel"],
+      "creatorId": "kamenev72",
+      "thumbnailUrl": "thumbnails/rave34-clip.jpg",
+      "thumbnailPosition": "50% 60%",
+      "videoUrl": "videos/rave34.mp4",
+      "xVideoPostId": "2138981773254209810",
+      "controls": ["keyboard", "mouse", "touch", "gamepad"],
+      "addedAt": "2027-01-01T16:30:00Z"
+    },
+    {
       "slug": "low-sun",
       "title": "Low Sun",
       "tagline": "Bomb a coast road on a longboard and beat Nico to the bottom.",
+      "pickNote": "Slide a longboard past oncoming cars, and rewind when one of them gets you.",
       "description": "Tuck for speed, slide through the bends and squeeze past oncoming cars for points. Stars unlock six more roads, from a forest to Japan, Rio, Hong Kong and Morocco, and there is a secret last one if you earn them all. When you crash, rewind and try the corner again.\n\nControls: left and right arrows to steer, hold Up to tuck, Space to slide, R to restart, H to hide the readouts.",
       "gameUrl": "https://claude.ai/artifact/Ad1AgixsAzWAp4y6p6zkCA",
       "category": "sports",
@@ -302,6 +344,7 @@
       "slug": "tordam",
       "title": "Tordam",
       "tagline": "A 3v3 shooter over the rooftops of an old town behind a dam.",
+      "pickNote": "A team shooter where you hook and jet your way over the rooftops of an old town.",
       "description": "You and two bots against three more, fighting to hold Node 09 in the middle of town. Holding it earns one percent a second, and the first crew to 100 wins. You fly over the roofs with a hook and wing jets.\n\nControls: WASD to move, mouse to look, left click to fire, right click to aim, Space to jump and hold for wing jets, E to hook, Shift to brake in the air, R to reload, C to slide, F to kick, M for the map. Needs a computer with a keyboard and mouse.",
       "gameUrl": "https://tordam.pages.dev/bu7cxgtbff4g/",
       "category": "action",
@@ -368,6 +411,7 @@
       "slug": "jet-stream-3000",
       "title": "Jet Stream 3000",
       "tagline": "Anti-gravity racing with turbo, blasters and flares.",
+      "pickNote": "Anti-gravity racing with eight pilots, and room for a friend on the same keyboard.",
       "description": "Pick one of eight pilots, each with their own craft, and race flat out through neon cities. Play a championship, a quick race or a time trial, share the keyboard with a friend, or join an online race that starts every minute.\n\nControls: WASD or arrow keys to steer, climb and dive, Shift for turbo, Ctrl to brake, Z and X for the air brakes, Space for the blaster, E for the special weapon, F for flares, C for the cockpit view, P to pause. Works with a gamepad, and every key can be changed.",
       "gameUrl": "https://jetstream3000.magnific-public.com/",
       "category": "racing",
@@ -385,6 +429,7 @@
       "slug": "white-hot",
       "title": "White Hot",
       "tagline": "Man the guns of an AC-130 and stop the convoy from above.",
+      "pickNote": "You see it all through a black-and-white thermal camera. Nothing else on the shelf looks like it.",
       "description": "Circle the target and pick off vehicles through a black-and-white thermal camera. Its missions start with Convoy.\n\nControls: mouse to aim, click to fire, scroll to zoom, 1, 2 and 3 to switch guns. Plays by touch on a phone.",
       "gameUrl": "https://coldbore.alexmichael.net/gunship/?ac130",
       "category": "action",
@@ -399,6 +444,7 @@
       "slug": "no-flat-ground",
       "title": "No Flat Ground",
       "tagline": "A 427 metre bike race down the alleys of Genoa.",
+      "pickNote": "The creator of Beat Saber sends you down 427 metres of Genoa alley on a bike.",
       "description": "Urban downhill seen from the handlebars, dropping 72 metres between stone walls. Pick Manual to work the brakes yourself, or Assisted to have the game brake into turns. Best times go on a worldwide board.\n\nControls: arrow keys or WASD to steer, pedal and brake, R to retry, C for a steadier camera, Esc to pause. Plays by touch on a phone. The download is about 210 MB.",
       "gameUrl": "https://split82.itch.io/no-flat-ground",
       "category": "racing",

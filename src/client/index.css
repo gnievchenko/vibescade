@@ -100,10 +100,40 @@
     color: var(--color-night);
   }
 
+  /* For the sunset footer, where the other buttons would blend in */
+  .btn-night {
+    --btn-shadow: #97195a;
+    background: var(--color-night);
+    color: #fff;
+  }
+
+  .btn-night:hover {
+    color: var(--color-sun);
+  }
+
   .btn-dark {
     --btn-shadow: #6f35ab;
     background: var(--color-panel);
     color: #fff;
+  }
+
+  /* The banner's sunset again, sinking into the night in widening stripes */
+  .footer-sunset {
+    background:
+      linear-gradient(
+          #0000 0 8px,
+          var(--color-ink) 8px 10px,
+          #0000 10px 20px,
+          var(--color-ink) 20px 24px,
+          #0000 24px 33px,
+          var(--color-ink) 33px 40px,
+          #0000 40px 47px,
+          var(--color-ink) 47px 57px,
+          #0000 57px 61px,
+          var(--color-ink) 61px
+        )
+        0 100% / 100% 72px no-repeat,
+      linear-gradient(var(--color-sun), var(--color-peach) 50%, var(--color-hot));
   }
 
   .panel {
@@ -162,7 +192,6 @@
   /* The main choice above the filters: one joined bar, pink where the filters are yellow */
   .view-tabs {
     display: flex;
-    margin-bottom: 14px;
     background: var(--color-panel);
     box-shadow: 4px 4px 0 var(--color-ink);
   }
@@ -248,6 +277,30 @@
     overflow-x: auto;
     scroll-snap-type: x proximity;
     scrollbar-width: none;
+  }
+
+  /* Staff picks: a row that scrolls on phones, and six across on wide screens */
+  .pick-shelf {
+    display: flex;
+    gap: 22px;
+    margin: -14px -1.25rem 0;
+    padding: 14px 1.25rem 0;
+    overflow-x: auto;
+    scroll-padding-inline: 1.25rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .staff-pick {
+    flex: 0 0 156px;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  @media (width >= 64rem) {
+    .staff-pick {
+      flex-basis: calc((100% - 110px) / 6);
+    }
   }
 
   /* A game's VHS box. Sizes inside it are in cqw, so they follow the box's width. */

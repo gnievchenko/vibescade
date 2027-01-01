@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import type { CreatorDetailPayload } from "../../shared/types";
+import { MIN_COUNT_SHOWN, type CreatorDetailPayload } from "../../shared/types";
 import { IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CreatorAvatar } from "../components/CreatorAvatar";
@@ -111,10 +111,13 @@ export const CreatorProfilePage: React.FC = () => {
             <dl className="w-full space-y-3 bg-void p-5 font-pixel text-sm sm:w-80">
               {[
                 { label: "Games", value: creator.gameCount, color: "text-white" },
-                ...(IS_DEMO
-                  ? []
-                  : [{ label: "Plays", value: creator.totalPlays, color: "text-aqua" }]),
-                { label: "Upvotes", value: creator.totalUpvotes, color: "text-sun" },
+                ...[
+                  // The public site adds up upvotes only
+                  ...(IS_DEMO
+                    ? []
+                    : [{ label: "Plays", value: creator.totalPlays, color: "text-aqua" }]),
+                  { label: "Upvotes", value: creator.totalUpvotes, color: "text-sun" },
+                ].filter((stat) => stat.value >= MIN_COUNT_SHOWN),
               ].map((stat) => (
                 <div
                   key={stat.label}

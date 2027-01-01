@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
+import { HAS_SCORES } from "../lib/demoMode";
+import { Footer } from "./Footer";
 import { Logo } from "./Logo";
 import { SearchForm } from "./SearchForm";
 
@@ -10,10 +11,27 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => setMenuOpen(false), [location]);
 
+  // The homepage starts with a large logo, so the small one waits until that has scrolled
+  // under the header. Search results have no large logo.
+  const hasHero = location.pathname === "/" && !new URLSearchParams(location.search).get("q");
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    setPastHero(false);
+    const heroLogo = hasHero && document.getElementById("hero-logo");
+    if (!heroLogo) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => setPastHero(!entry.isIntersecting),
+      { rootMargin: "-60px 0px 0px" },
+    );
+    observer.observe(heroLogo);
+    return () => observer.disconnect();
+  }, [hasHero]);
+
   const links = [
     ["/", "Arcade"],
     ...(HAS_SCORES ? [["/rankings", "Game rankings"]] : []),
     ["/creators", "Creators"],
+    ["/about", "About"],
   ];
 
   const navLinkClass = (path: string) => {
@@ -33,13 +51,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
           <Link
             to="/"
             onClick={() => window.scrollTo(0, 0)}
-            className="mr-auto min-w-0 md:mr-0 md:shrink-0"
+            className={`mr-auto min-w-0 transition-[opacity,visibility] duration-200 motion-reduce:transition-none md:shrink-0 ${
+              hasHero && !pastHero ? "invisible opacity-0" : ""
+            }`}
             aria-label="Vibescade home"
           >
-            <Logo className="block h-auto w-[137px] max-w-full md:h-9 md:w-auto" />
+            <Logo className="block h-auto w-[137px] max-w-full md:h-7 md:w-auto lg:h-9" />
           </Link>
 
-          <nav className="mr-auto hidden items-center gap-5 md:flex">
+          <nav className="mr-auto hidden items-center gap-5 whitespace-nowrap md:flex">
             {links.map(([to, label]) => (
               <Link key={to} to={to} className={navLinkClass(to)}>
                 {label}
@@ -87,28 +107,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       <main className="flex-1">{children}</main>
 
-      <footer className="bg-ink">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-7 gap-y-2 px-5 py-7">
-          <span className="mr-auto">
-            Vibescade, a curated arcade of AI-made web games.
-            {IS_DEMO && " Games open on their creators’ own sites."}
-          </span>
-          {[
-            ...(HAS_SCORES ? [["/rankings", "Game rankings"]] : []),
-            ["/creators", "Creators"],
-            ["/submit", "Submit"],
-            ...(IS_DEMO ? [] : [["/admin", "Admin"]]),
-          ].map(([to, label]) => (
-            <Link
-              key={to}
-              to={to}
-              className="py-2 underline underline-offset-4 hover:text-sun"
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };

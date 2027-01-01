@@ -4,6 +4,7 @@ import { ArrowLeft, Check, ExternalLink, Share2 } from "lucide-react";
 import {
   getCategoryMeta,
   getGameCategories,
+  MIN_COUNT_SHOWN,
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
@@ -13,6 +14,7 @@ import { CategoryIcon, getCategoryColor } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { NotFoundPanel } from "../components/NotFoundPanel";
 import { PlayLink } from "../components/PlayLink";
+import { placeInArcade } from "../components/ScrollToTop";
 import { UpvoteButton } from "../components/UpvoteButton";
 
 export const GameDetailPage: React.FC = () => {
@@ -93,7 +95,7 @@ export const GameDetailPage: React.FC = () => {
   return (
     <div className="mx-auto max-w-[1280px] px-5 py-6">
       <Link
-        to="/"
+        {...placeInArcade()}
         className="inline-flex min-h-11 items-center gap-2 font-semibold hover:text-sun"
       >
         <ArrowLeft aria-hidden="true" className="h-5 w-5" />
@@ -194,15 +196,15 @@ export const GameDetailPage: React.FC = () => {
               </button>
             </div>
 
-            {game.playCount + game.upvoteCount > 0 && (
+            {Math.max(game.playCount, game.upvoteCount) >= MIN_COUNT_SHOWN && (
             <dl className="mt-6 space-y-3 bg-void p-4 font-pixel text-[13px]">
-              {game.playCount > 0 && (
+              {game.playCount >= MIN_COUNT_SHOWN && (
                 <div className="flex justify-between gap-3 text-aqua">
                   <dt>Plays</dt>
                   <dd>{game.playCount.toLocaleString("en-US")}</dd>
                 </div>
               )}
-              {game.upvoteCount > 0 && (
+              {game.upvoteCount >= MIN_COUNT_SHOWN && (
                 <div className="flex justify-between gap-3 text-sun">
                   <dt>Upvotes</dt>
                   <dd>{game.upvoteCount.toLocaleString("en-US")}</dd>

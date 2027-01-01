@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { ThumbsUp } from "lucide-react";
-import { formatCompactNumber, type GameItem } from "../../shared/types";
+import { formatCompactNumber, MIN_COUNT_SHOWN, type GameItem } from "../../shared/types";
 import { api } from "../lib/api";
 
 /** Upvote toggle with an optimistic count that rolls back if the request fails. */
@@ -19,6 +19,8 @@ export const UpvoteButton: React.FC<{
     setUpvoted(Boolean(game.upvotedByMe));
     setUpvoteCount(game.upvoteCount);
   }, [game.slug, game.upvotedByMe, game.upvoteCount]);
+
+  const showCount = upvoteCount >= MIN_COUNT_SHOWN;
 
   const handleUpvote = async () => {
     if (voting) return;
@@ -44,14 +46,14 @@ export const UpvoteButton: React.FC<{
       type="button"
       onClick={handleUpvote}
       aria-pressed={upvoted}
-      aria-label={`Upvote ${game.title}${upvoteCount > 0 ? `, ${upvoteCount} ${upvoteCount === 1 ? "upvote" : "upvotes"}` : ""}`}
+      aria-label={`Upvote ${game.title}${showCount ? `, ${upvoteCount} upvotes` : ""}`}
       className={`btn shrink-0 gap-1.5 px-3 ${
         upvoted ? "btn-hot" : "btn-dark"
       } ${className}`}
     >
       <ThumbsUp aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.5} />
       {labelled && <span>Upvote</span>}
-      {upvoteCount > 0 && <span>{formatCompactNumber(upvoteCount)}</span>}
+      {showCount && <span>{formatCompactNumber(upvoteCount)}</span>}
     </button>
   );
 };
