@@ -33,6 +33,10 @@ npm run dev:demo     # preview it locally
 npm run build:demo   # writes dist-demo/
 ```
 
+### Background music
+
+The cassette button plays `src/client/audio/eyeless.mp3`: ["Eyeless" by Never Sleep](https://opengameart.org/content/eyeless-retrowave), offered under CC BY 4.0, CC BY 3.0 or CC0 and converted to MP3. It is off until someone presses it, loads only then, and pauses while the tab is hidden, which includes playing a game. To change the track, replace the file and update its name and credit in `src/client/lib/music.ts`, `MusicButton.tsx` and the About page.
+
 ### Score counter
 
 `src/scores/index.ts` is a separate Worker with its own D1 database (`scores/`). It counts a play once per browser every ten minutes and an upvote once per browser, and caps what one IP address can add per day. It accepts only games in `catalog/games.json` on `main` and approved submissions, so adding a game needs no redeploy. If it is down, the site still works and the rankings say they are offline.

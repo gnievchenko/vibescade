@@ -72,6 +72,30 @@ export const AboutPage: React.FC = () => {
           </Link>
         </Section>
       )}
+
+      <Section id="music" title="Music">
+        <p>
+          The cassette plays{" "}
+          <a
+            href="https://opengameart.org/content/eyeless-retrowave"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            “Eyeless” by Never Sleep
+          </a>
+          , shared under{" "}
+          <a
+            href="https://creativecommons.org/licenses/by/4.0/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            CC BY 4.0
+          </a>
+          . We converted it to MP3.
+        </p>
+      </Section>
     </div>
   );
 };

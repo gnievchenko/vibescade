@@ -5,6 +5,7 @@ import { HAS_SCORES } from "../lib/demoMode";
 import { EnjoyedPrompt } from "./EnjoyedPrompt";
 import { Footer } from "./Footer";
 import { Logo } from "./Logo";
+import { MusicButton } from "./MusicButton";
 import { SearchForm } from "./SearchForm";
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -48,7 +49,11 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 bg-dusk">
-        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:py-3">
+        <div className="relative mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:py-3">
+          {/* On phones the music button fills the small logo's place while that waits */}
+          {hasHero && !pastHero && (
+            <MusicButton variant="bar" className="absolute left-5 top-2 max-[374px]:[&>span]:hidden md:hidden" />
+          )}
           <Link
             to="/"
             onClick={() => window.scrollTo(0, 0)}
@@ -101,7 +106,8 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 {label}
               </Link>
             ))}
-            <SearchForm className="mt-4" />
+            <MusicButton variant="bar" className="mt-4 self-start" />
+            <SearchForm className="mt-5" />
           </nav>
         )}
       </header>
@@ -109,6 +115,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <main className="flex-1">{children}</main>
 
       <Footer />
+      <MusicButton variant="corner" className="!fixed bottom-4 left-2 z-30 hidden md:inline-flex" />
       <EnjoyedPrompt />
     </div>
   );

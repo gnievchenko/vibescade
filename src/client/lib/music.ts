@@ -1,0 +1,159 @@
+import { useSyncExternalStore } from "react";
+import trackUrl from "../audio/eyeless.mp3";
+
+/**
+ * The background music. It never starts by itself: the first time someone has to press the
+ * cassette. After that the choice is remembered, and the music comes back with their first
+ * click or key press, because browsers keep a page silent until then.
+ */
+
+const VOLUME = 0.45;
+const FADE_S = 0.4;
+
+const STORAGE_KEY = "vibescade-music";
+
+export type MusicStatus = "off" | "loading" | "on" | "failed";
+
+function savedChoice(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "on";
+  } catch {
+    return false;
+  }
+}
+
+/** Whether music should play while this tab is in front. */
+let wanted = savedChoice();
+let failed = false;
+/** Streams the track, so a long one starts quickly and takes little memory. */
+let tape: HTMLAudioElement | null = null;
+/** Only for the fades: phones do not let a page set an audio element's own volume. */
+let context: AudioContext | null = null;
+let volume: GainNode | null = null;
+
+let status: MusicStatus = "off";
+const listeners = new Set<() => void>();
+
+function refreshStatus() {
+  const next = failed
+    ? "failed"
+    : !wanted || !tape || tape.paused
+      ? "off"
+      : tape.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
+        ? "on"
+        : "loading";
+  if (next === status) return;
+  status = next;
+  listeners.forEach((listener) => listener());
+}
+
+function fadeTo(level: number) {
+  if (!context || !volume) return;
+  const now = context.currentTime;
+  volume.gain.cancelScheduledValues(now);
+  volume.gain.setValueAtTime(volume.gain.value, now);
+  volume.gain.linearRampToValueAtTime(level, now + FADE_S);
+}
+
+function onLoadError() {
+  wanted = false;
+  failed = true;
+  tape = null;
+  refreshStatus();
+}
+
+function insertTape() {
+  context ??= new AudioContext();
+  const audio = new Audio(trackUrl);
+  audio.loop = true;
+  volume = context.createGain();
+  volume.gain.value = 0;
+  context.createMediaElementSource(audio).connect(volume).connect(context.destination);
+  audio.addEventListener("error", onLoadError);
+  for (const event of ["play", "playing", "waiting", "canplay"]) {
+    audio.addEventListener(event, refreshStatus);
+  }
+  audio.addEventListener("pause", () => {
+    // Paused from outside the page, such as with a headphone button or by a phone call
+    if (audio.paused && !document.hidden) wanted = false;
+    refreshStatus();
+  });
+  tape = audio;
+}
+
+/** Brings the sound in line with `wanted` and with whether this tab is in front. */
+function follow() {
+  if (tape && context) {
+    if (wanted && !document.hidden) {
+      void context.resume();
+      tape.play().catch(() => {
+        // Still waiting for a click: the next one tries again. Load errors have their own event.
+      });
+      fadeTo(VOLUME);
+    } else if (document.hidden) {
+      tape.pause();
+    } else {
+      fadeTo(0);
+      setTimeout(() => {
+        if (!wanted) tape?.pause();
+      }, FADE_S * 1000);
+    }
+  }
+  refreshStatus();
+}
+
+/** Has to run inside a click or key press, or the browser will not allow sound. */
+function start() {
+  wanted = true;
+  failed = false;
+  if (!tape) insertTape();
+  follow();
+}
+
+function stop() {
+  wanted = false;
+  follow();
+}
+
+export function toggleMusic() {
+  if (status === "on" || status === "loading") stop();
+  else start();
+  try {
+    localStorage.setItem(STORAGE_KEY, wanted ? "on" : "off");
+  } catch {
+    // Private browsing: the choice just lasts until the page closes
+  }
+}
+
+const onGesture = () => {
+  if (wanted && status === "off") start();
+};
+window.addEventListener("click", onGesture);
+window.addEventListener("keydown", onGesture);
+
+// Games open in a new tab, which hides this one. The tape carries on when the visitor is back.
+document.addEventListener("visibilitychange", follow);
+
+// Switched off in another tab
+window.addEventListener("storage", (e) => {
+  if (e.key === STORAGE_KEY && e.newValue === "off") stop();
+});
+
+// A clip with its sound on takes over. The music stays off until the cassette is pressed again.
+const onClipSound = (e: Event) => {
+  const clip = e.target;
+  if (clip instanceof HTMLVideoElement && !clip.paused && !clip.muted && clip.volume > 0) stop();
+};
+document.addEventListener("play", onClipSound, true);
+document.addEventListener("volumechange", onClipSound, true);
+// What happens in a video embedded from X is hidden from this page, apart from the click into it
+window.addEventListener("blur", () => {
+  if (document.activeElement instanceof HTMLIFrameElement) stop();
+});
+
+const subscribe = (listener: () => void) => {
+  listeners.add(listener);
+  return () => void listeners.delete(listener);
+};
+
+export const useMusic = () => useSyncExternalStore(subscribe, () => status);
