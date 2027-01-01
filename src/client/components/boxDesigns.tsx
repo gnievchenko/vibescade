@@ -464,6 +464,41 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // The creator's logo and circuit, over the only two things you do in the game
+  "tapprix-no-steering-just-timing": {
+    spine: "bg-gradient-to-b from-[#8ccbe2] from-50% to-[#f5b07c] to-50% text-[#111317]",
+    front: "bg-[#111317]",
+    art: { top: 29, height: 69, crop: { x: 48.5, y: 11.5, w: 50 } },
+    stickerTop: 31,
+    print: (game) => (
+      <>
+        <Shape area={{ top: 2, left: 4, width: 78, height: 27 }} className="overflow-hidden">
+          <img
+            src={game.thumbnailUrl}
+            alt=""
+            loading="lazy"
+            className="absolute left-0 top-0 h-auto"
+            style={cropStyle({ x: 4.2, y: 11.5, w: 40 })}
+          />
+        </Shape>
+        <Shape area={{ top: 98, width: 35, height: 35.4 }} className="bg-[#8ccbe2]" />
+        <Shape area={{ top: 98, left: 35, width: 51, height: 35.4 }} className="bg-[#f5b07c]" />
+        <Print top={103} left={5} size={6} className="font-bold text-[#111317]">
+          Hold to
+        </Print>
+        <Print top={111} left={5} size={17} className="font-poster text-[#111317]">
+          GO
+        </Print>
+        <Print top={103} left={40} size={6} className="font-bold text-[#111317]">
+          Let go to
+        </Print>
+        <Print top={111} left={40} size={17} className="font-poster text-[#111317]">
+          BRAKE
+        </Print>
+      </>
+    ),
+  },
+
   // Two worlds on one box: turn it over and the other one is the right way up
   "fall-up": {
     spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",
