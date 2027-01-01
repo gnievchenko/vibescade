@@ -6,6 +6,8 @@ import { ejectTape, insertTape, togglePlay, TRACK, useMusic } from "../lib/music
 const DECK = { width: 232, height: 184 };
 const TAPE = { width: 124, height: 80 };
 const IN_WINDOW = { left: 16, top: 42 };
+/** The tape's compartment, with a small margin around the tape. */
+const WINDOW = { left: 8, top: 36, width: TAPE.width + 16, height: TAPE.height + 12 };
 const GAP = 8;
 /** How far outside the player a dropped tape still goes in. */
 const REACH = 20;
@@ -286,19 +288,16 @@ export const CassettePlayer: React.FC = () => {
           </button>
         </div>
 
-        <div
-          className={`deck-window absolute flex items-center justify-center text-center text-[13px] font-semibold leading-tight ${
-            overDeck && !inside ? "!border-hot text-sun" : "text-lilac"
-          }`}
-          style={{ left: 8, top: 36, width: TAPE.width + 16, height: TAPE.height + 12 }}
-        >
-          {!inside && (
-            <span>
-              {overDeck ? "Let go" : "Drag the"}
-              <br />
-              {overDeck ? "to play" : "tape in here"}
-            </span>
-          )}
+        {/* The compartment, with the two spindles that turn the reels */}
+        <div aria-hidden="true" className="deck-window absolute" style={WINDOW}>
+          <svg viewBox="0 0 140 92" className="absolute -left-[3px] -top-[3px] h-[92px] w-[140px]">
+            {[47, 93].map((spindle) => (
+              <g key={spindle}>
+                <circle cx={spindle} cy="51.5" r="7" fill="#3a1766" />
+                <circle cx={spindle} cy="51.5" r="4" fill="#d3c2ec" />
+              </g>
+            ))}
+          </svg>
         </div>
 
         <div aria-hidden="true" className="absolute right-3 top-10 w-[58px]">
@@ -365,13 +364,16 @@ export const CassettePlayer: React.FC = () => {
           <Tape turning={status === "on" && !pull} />
         </button>
 
-        {inside && !pull && (
+        {/* The door is hinged at the bottom. It stands open until there is a tape behind it. */}
+        <div className="pointer-events-none absolute [perspective:900px] [perspective-origin:50%_0]" style={WINDOW}>
           <div
-            aria-hidden="true"
-            className="deck-glass pointer-events-none absolute"
-            style={{ left: 8, top: 36, width: TAPE.width + 16, height: TAPE.height + 12 }}
-          />
-        )}
+            className={`deck-door flex h-full items-end justify-center pb-1.5 text-[12.5px] font-semibold ${
+              inside && !pull ? "" : overDeck ? "deck-door-wide text-sun" : "deck-door-open text-white"
+            }`}
+          >
+            {!inside && (overDeck ? "Let go to play" : "Drag the tape in")}
+          </div>
+        </div>
       </section>
     </div>
   );

@@ -120,9 +120,23 @@
     box-shadow: inset 0 3px 8px #000;
   }
 
-  .deck-glass {
+  .deck-door {
+    transform-origin: bottom;
     border: 3px solid var(--color-ink);
     background: linear-gradient(112deg, #fff5 0 12%, #fff0 30% 60%, #fff3 61% 68%, #fff0 69%);
+  }
+
+  .deck-door-open,
+  .deck-door-wide {
+    border-color: #d3c2ec;
+    background-color: #6f35ab8c;
+    box-shadow: 0 -3px 0 #fff;
+    transform: rotateX(-36deg);
+  }
+
+  .deck-door-wide {
+    border-color: var(--color-hot);
+    transform: rotateX(-46deg);
   }
 
   .deck-key {
@@ -537,6 +551,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .reel-on {
     animation: reel 4s linear infinite;
+  }
+
+  .deck-door {
+    transition: transform 0.25s ease-out 0.08s;
   }
 
   .tape-slides {
