@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
+import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
 import { Flame, LayoutGrid, Smartphone, Sparkles, Star, X } from "lucide-react";
 import {
   GAME_CATEGORIES,
@@ -147,6 +147,16 @@ export const HomePage: React.FC = () => {
       shelf.scrollIntoView();
     }
   }, [filtered, arranged, activeQuery, homeData]);
+
+  // The footer's game links go to the shelf, also when the homepage is already open
+  const { key, state } = useLocation();
+  const navigationType = useNavigationType();
+  const homeLoaded = Boolean(homeData);
+  useEffect(() => {
+    if (homeLoaded && state?.toShelf && navigationType !== "POP") {
+      shelfRef.current?.scrollIntoView();
+    }
+  }, [key, state, navigationType, homeLoaded]);
 
   const matchingGames = phoneOnly
     ? homeData?.hottest.filter(playsOnPhone)

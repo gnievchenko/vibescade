@@ -4,6 +4,7 @@ import { Layout } from "./components/Layout";
 import { NotFoundPanel } from "./components/NotFoundPanel";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { HAS_SCORES, IS_DEMO, TAKES_SUBMISSIONS } from "./lib/demoMode";
+import { AboutPage } from "./pages/AboutPage";
 import { AdminPage } from "./pages/AdminPage";
 import { CreatorProfilePage } from "./pages/CreatorProfilePage";
 import { CreatorsPage } from "./pages/CreatorsPage";
@@ -24,6 +25,7 @@ export const App: React.FC = () => {
       <Layout>
         <Routes>
           <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/creators" element={<CreatorsPage />} />
           <Route path="/creators/:handle" element={<CreatorProfilePage />} />
           <Route path="/games/:slug" element={<GameDetailPage />} />
