@@ -42,6 +42,7 @@ export const MusicButton: React.FC<{
       type="button"
       onClick={toggleMusic}
       aria-label={status === "on" ? "Pause music" : status === "failed" ? "Music did not load, try again" : "Play music"}
+      title="Eyeless by Never Sleep"
       aria-busy={status === "loading"}
       className={`btn btn-dark whitespace-nowrap ${
         corner ? "w-[84px] flex-col gap-1 p-2 text-[13px] leading-tight" : "px-2.5 text-[15px]"

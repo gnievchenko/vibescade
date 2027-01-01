@@ -35,7 +35,7 @@ npm run build:demo   # writes dist-demo/
 
 ### Background music
 
-The cassette button plays `src/client/audio/midnight-rental.mp3`, an original loop made for the site. It is off until someone presses it, loads only then, and pauses while the tab is hidden, which includes playing a game. To change the track, replace the file and update the loop points in `src/client/lib/music.ts`.
+The cassette button plays `src/client/audio/eyeless.mp3`: ["Eyeless" by Never Sleep](https://opengameart.org/content/eyeless-retrowave), offered under CC BY 4.0, CC BY 3.0 or CC0 and converted to MP3. It is off until someone presses it, loads only then, and pauses while the tab is hidden, which includes playing a game. To change the track, replace the file and update its name and credit in `src/client/lib/music.ts`, `MusicButton.tsx` and the About page.
 
 ### Score counter
 

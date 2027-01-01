@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import trackUrl from "../audio/midnight-rental.mp3";
+import trackUrl from "../audio/eyeless.mp3";
 
 /**
  * The background music. It never starts by itself: the first time someone has to press the
@@ -7,9 +7,6 @@ import trackUrl from "../audio/midnight-rental.mp3";
  * click or key press, because browsers keep a page silent until then.
  */
 
-/** The loop inside the file, in seconds. The file has spare audio on both sides to hide the seam. */
-const LOOP_START = 0.5;
-const LOOP_LENGTH = 4130341 / 44100;
 const VOLUME = 0.45;
 const FADE_S = 0.4;
 
@@ -27,11 +24,12 @@ function savedChoice(): boolean {
 
 /** Whether music should play while this tab is in front. */
 let wanted = savedChoice();
-let loading = false;
 let failed = false;
+/** Streams the track, so a long one starts quickly and takes little memory. */
+let tape: HTMLAudioElement | null = null;
+/** Only for the fades: phones do not let a page set an audio element's own volume. */
 let context: AudioContext | null = null;
 let volume: GainNode | null = null;
-let tapeIn = false;
 
 let status: MusicStatus = "off";
 const listeners = new Set<() => void>();
@@ -39,13 +37,11 @@ const listeners = new Set<() => void>();
 function refreshStatus() {
   const next = failed
     ? "failed"
-    : !wanted
+    : !wanted || !tape || tape.paused
       ? "off"
-      : loading
-        ? "loading"
-        : tapeIn && context?.state === "running"
-          ? "on"
-          : "off";
+      : tape.readyState >= HTMLMediaElement.HAVE_FUTURE_DATA
+        ? "on"
+        : "loading";
   if (next === status) return;
   status = next;
   listeners.forEach((listener) => listener());
@@ -59,42 +55,47 @@ function fadeTo(level: number) {
   volume.gain.linearRampToValueAtTime(level, now + FADE_S);
 }
 
-async function loadTape(ctx: AudioContext, output: GainNode) {
-  loading = true;
+function onLoadError() {
+  wanted = false;
+  failed = true;
+  tape = null;
   refreshStatus();
-  try {
-    const response = await fetch(trackUrl);
-    if (!response.ok) throw new Error(`The track answered ${response.status}`);
-    const source = ctx.createBufferSource();
-    source.buffer = await ctx.decodeAudioData(await response.arrayBuffer());
-    source.loop = true;
-    source.loopStart = LOOP_START;
-    source.loopEnd = LOOP_START + LOOP_LENGTH;
-    source.connect(output);
-    source.start(0, LOOP_START);
-    tapeIn = true;
-  } catch {
-    wanted = false;
-    failed = true;
+}
+
+function insertTape() {
+  context ??= new AudioContext();
+  const audio = new Audio(trackUrl);
+  audio.loop = true;
+  volume = context.createGain();
+  volume.gain.value = 0;
+  context.createMediaElementSource(audio).connect(volume).connect(context.destination);
+  audio.addEventListener("error", onLoadError);
+  for (const event of ["play", "playing", "waiting", "canplay"]) {
+    audio.addEventListener(event, refreshStatus);
   }
-  loading = false;
-  follow();
+  audio.addEventListener("pause", () => {
+    // Paused from outside the page, such as with a headphone button or by a phone call
+    if (audio.paused && !document.hidden) wanted = false;
+    refreshStatus();
+  });
+  tape = audio;
 }
 
 /** Brings the sound in line with `wanted` and with whether this tab is in front. */
 function follow() {
-  if (context) {
+  if (tape && context) {
     if (wanted && !document.hidden) {
-      context.resume().catch(() => {
-        // Still waiting for a click: the next one tries again
+      void context.resume();
+      tape.play().catch(() => {
+        // Still waiting for a click: the next one tries again. Load errors have their own event.
       });
-      if (tapeIn) fadeTo(VOLUME);
+      fadeTo(VOLUME);
     } else if (document.hidden) {
-      void context.suspend();
+      tape.pause();
     } else {
       fadeTo(0);
       setTimeout(() => {
-        if (!wanted) void context?.suspend();
+        if (!wanted) tape?.pause();
       }, FADE_S * 1000);
     }
   }
@@ -105,14 +106,7 @@ function follow() {
 function start() {
   wanted = true;
   failed = false;
-  if (!context) {
-    context = new AudioContext();
-    context.onstatechange = refreshStatus;
-    volume = context.createGain();
-    volume.gain.value = 0;
-    volume.connect(context.destination);
-  }
-  if (!tapeIn && !loading) void loadTape(context, volume!);
+  if (!tape) insertTape();
   follow();
 }
 
