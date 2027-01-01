@@ -24,10 +24,10 @@ import { StaffPick } from "../components/StaffPick";
 
 /** How the shelf is arranged, on top of whichever filter is on. The full site has its own sort buttons. */
 const VIEWS = [
-  { id: "discover", label: "Discover", title: "All games", Icon: Compass },
-  { id: "featured", label: "Featured", title: "Featured games", Icon: Star },
-  { id: "hottest", label: "Hottest", title: "Hottest games", Icon: Flame },
-  { id: "newest", label: "Recently added", title: "Recently added", Icon: Sparkles },
+  { id: "discover", label: "Discover", Icon: Compass },
+  { id: "featured", label: "Featured", Icon: Star },
+  { id: "hottest", label: "Hottest", Icon: Flame },
+  { id: "newest", label: "Recently added", Icon: Sparkles },
 ] as const;
 
 type ViewId = (typeof VIEWS)[number]["id"];
@@ -209,13 +209,13 @@ export const HomePage: React.FC = () => {
         : sortGames(games, activeView.id);
   const shelfGames =
     IS_DEMO && matchingGames ? arrangeGames(matchingGames) : matchingGames;
-  const shelfTitle = phoneOnly
-    ? "Plays on your phone"
+  // On the static site the title shares a row with the buttons, so it never changes:
+  // a longer one would push them sideways
+  const shelfTitle = IS_DEMO
+    ? "Games"
     : activeCategory
       ? `${getCategoryMeta(activeCategory).label} games`
-      : IS_DEMO
-        ? activeView.title
-        : "Hottest games";
+      : "Hottest games";
 
   // Only the latest few, so the sticker still says something when many arrive at once
   const newSlugs = new Set(
@@ -463,19 +463,7 @@ export const HomePage: React.FC = () => {
         className="mx-auto max-w-[1280px] scroll-mt-14 px-5 pb-4 pt-4 md:scroll-mt-16"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
-            <h2 className="heading text-[clamp(28px,3vw,38px)]">{shelfTitle}</h2>
-            <span role="status" className="text-lilac">
-              {filtered && shelfGames && !shelfLoading
-                ? `${shelfGames.length} ${shelfGames.length === 1 ? "game" : "games"}`
-                : ""}
-            </span>
-            {IS_DEMO && activeView.id === "hottest" && shelfGames && !scoresReachable && (
-              <span role="status" className="text-lilac">
-                Play counts are not loading right now
-              </span>
-            )}
-          </div>
+          <h2 className="heading text-[clamp(28px,3vw,38px)]">{shelfTitle}</h2>
           <SearchForm className="min-w-[130px] max-w-[280px] flex-1 lg:order-last" />
           {viewTabs}
           {activeCategory
@@ -491,8 +479,17 @@ export const HomePage: React.FC = () => {
         </div>
         {categoryRail}
         {errorBanner}
+        {/* Always there, one line high, so the shelf below stays in place */}
+        <p role="status" className="mt-2 h-6 truncate text-lilac">
+          {shelfGames && !shelfLoading
+            ? `${shelfGames.length} ${shelfGames.length === 1 ? "game" : "games"}`
+            : ""}
+          {IS_DEMO && activeView.id === "hottest" && shelfGames && !scoresReachable
+            ? " · Play counts are not loading"
+            : ""}
+        </p>
         {/* The minimum height keeps the page from jumping when a category has few games */}
-        <div className="mt-4 min-h-[60vh]">
+        <div className="mt-2 min-h-[60vh]">
           {!shelfGames ? (
             loading && <ShelfSkeleton />
           ) : shelfGames.length > 0 ? (
