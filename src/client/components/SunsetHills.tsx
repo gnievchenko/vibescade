@@ -29,9 +29,11 @@ const HILLS = [
   { x: 1130, depth: 0.62, width: 80, length: 0.09, height: 50 },
 ];
 
-/** How much of its height a hill gains and loses as it bobs. */
-const BOB = 0.2;
-/** The bobbing is slow enough to look smooth at 30 frames a second. */
+/** How far the hills drift per second. Crossing the whole banner takes about three minutes. */
+const DRIFT = 8;
+/** A hill that drifts out on the left comes back in on the right after this distance. */
+const LAP = 1480;
+/** The drift is slow enough to look smooth at 30 frames a second. */
 const FRAME_MS = 1000 / 30;
 
 const spread = (depth: number) => 1 + 1.9 * depth ** 1.3;
@@ -52,22 +54,23 @@ const COUNTS = GROUND.map(({ scale }) => 2 * Math.ceil(740 / scale / POINT_GAP /
 const MIDDLE = COUNTS[0];
 const COLUMNS = Array.from({ length: MIDDLE * 2 + 1 }, (_, i) => 680 + (i - MIDDLE) * POINT_GAP);
 
-/** Each hill's shape from side to side, at every point along a row. */
-const ACROSS = HILLS.map((hill) =>
-  COLUMNS.map((x) => hill.height * Math.exp(-(((x - hill.x) / hill.width) ** 2))),
-);
-
 /** Where the ground's points land in the drawing at a given second, row by row. */
 const groundAt = (seconds: number) => {
-  // Each hill takes 20 to 28 seconds to rise and sink, and every other one starts by sinking
-  const swell = HILLS.map(
-    (_, i) => 1 + (i % 2 ? -BOB : BOB) * Math.sin(seconds * (0.225 + 0.01 * ((i * 5) % 9))),
-  );
-  const ripple = Math.cos(seconds * 0.25);
+  const across = HILLS.map((hill, i) => {
+    // Each hill also swells and sinks a little, at its own pace
+    const height = hill.height * (1 + 0.12 * Math.sin(seconds * (0.2 + 0.013 * i)));
+    return COLUMNS.map((x) => {
+      const offset = x - hill.x + seconds * DRIFT;
+      const nearest = offset - LAP * Math.round(offset / LAP);
+      return height * Math.exp(-((nearest / hill.width) ** 2));
+    });
+  });
   return GROUND.map(({ depth, scale, y, lift, hills }) =>
     COLUMNS.map((x, column) => {
-      let height = ripple * (3 * Math.sin(x / 41 + depth * 9) + 2 * Math.sin(x / 23 - depth * 14));
-      for (let i = 0; i < hills.length; i++) height += hills[i] * swell[i] * ACROSS[i][column];
+      let height =
+        3 * Math.sin((x + seconds * DRIFT) / 41 + depth * 9) +
+        2 * Math.sin((x + seconds * DRIFT) / 23 - depth * 14);
+      for (let i = 0; i < hills.length; i++) height += hills[i] * across[i][column];
       return { x: 680 + (x - 680) * scale, y: y - Math.max(0, height) * lift };
     }),
   );
@@ -138,7 +141,7 @@ const draw = (canvas: HTMLCanvasElement, seconds: number) => {
 };
 
 /**
- * Wireframe hills in front of the homepage sunset, bobbing up and down slowly. They rest while
+ * Wireframe hills in front of the homepage sunset, rolling by very slowly. They rest while
  * scrolled out of view, and stay still for visitors who ask their device for less motion.
  */
 export const SunsetHills: React.FC = () => {
