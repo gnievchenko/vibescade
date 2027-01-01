@@ -41,6 +41,7 @@ const upvotes = loadUpvotes();
 
 type Creator = (typeof catalog.creators)[number];
 type ListedGame = Omit<(typeof catalog.games)[number], "creatorId" | "addedAt" | "controls" | "tags" | "pickNote"> & {
+  coverUrl?: string;
   tags?: string[];
   pickNote?: string;
   controls?: string[];
@@ -109,6 +110,7 @@ async function buildGames(): Promise<GameItem[]> {
       tags: game.tags,
       thumbnailUrl: game.thumbnailUrl,
       thumbnailPosition: game.thumbnailPosition,
+      coverUrl: game.coverUrl,
       videoUrl: game.videoUrl,
       xVideoPostId: game.xVideoPostId,
       controls: game.controls as GameControl[] | undefined,

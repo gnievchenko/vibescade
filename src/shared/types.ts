@@ -51,6 +51,8 @@ export interface GameItem {
   thumbnailUrl: string;
   /** CSS object-position that keeps the subject in view when box art is cropped. */
   thumbnailPosition?: string;
+  /** The creator's own art for the whole front of the box. */
+  coverUrl?: string;
   videoUrl: string;
   /** Id of an X post whose video plays on the game page instead of videoUrl. */
   xVideoPostId?: string;
@@ -89,6 +91,8 @@ export interface SubmittedGame {
   category: GameCategoryId;
   moreCategories: GameCategoryId[];
   thumbnailUrl: string;
+  /** Empty when the game gets a plain box. */
+  coverUrl: string;
   videoUrl: string;
   publishedAt: number;
   creator: {
@@ -108,6 +112,8 @@ export interface SubmissionEdit {
   category: GameCategoryId;
   moreCategories: GameCategoryId[];
   thumbnailUrl: string;
+  /** Whether the creator's cover goes on the box. */
+  useCover: boolean;
   handle: string;
   displayName: string;
   socialUrl: string;
@@ -120,12 +126,21 @@ export interface Submission extends SubmissionEdit {
   slug: string | null;
   videoUrl: string;
   avatarUrl: string;
+  /** The cover the creator sent, if any. */
+  coverUrl: string;
+  /** Pictures of the game for making its cover. Only the reviewer sees them. */
+  screenshotUrls: string[];
   createdAt: number;
 }
 
 /** Largest files the submission service stores. */
 export const MAX_CLIP_BYTES = 25_000_000;
 export const MAX_AVATAR_BYTES = 3_000_000;
+export const MAX_PICTURE_BYTES = 10_000_000;
+
+/** Size to ask for a cover in: the front of a box is 86 by 133.3 (see boxDesigns.tsx). */
+export const COVER_WIDTH = 1290;
+export const COVER_HEIGHT = 2000;
 
 /** What the score counter knows about one game. */
 export interface GameScore {

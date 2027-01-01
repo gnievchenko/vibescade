@@ -45,8 +45,8 @@ export const AboutPage: React.FC = () => {
 
       <Section id="submitting" title="How submitting works">
         <p>
-          Send us the link to your game, a short gameplay video and your social link. You don’t
-          need an account. We look at every game before it goes on the shelf.
+          Send us the link to your game, a short gameplay video, two screenshots and your
+          social link. If you have a cover for the box, send that too. You don’t need an account. We look at every game before it goes on the shelf.
         </p>
         <Link to="/submit" className="btn btn-hot mt-2">
           Submit a game
