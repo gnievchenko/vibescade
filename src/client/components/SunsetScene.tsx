@@ -3,7 +3,7 @@ import { SunsetHills } from "./SunsetHills";
 
 /** The hero's two columns: the logo with the sun behind it, then the carousel. */
 export const HERO_GRID =
-  "mx-auto grid max-w-[1280px] gap-x-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)]";
+  "mx-auto grid max-w-[1280px] gap-x-12 px-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] xl:grid-cols-[minmax(0,1fr)_minmax(0,600px)]";
 
 /**
  * Gaps across the sun, which is 470 units tall. They start a quarter of the way down and
@@ -20,11 +20,11 @@ const SUN_GAPS = Array.from({ length: 12 }, (_, i) => ({
  */
 export const SunsetScene: React.FC = () => (
   <div aria-hidden="true" className="absolute inset-0 flex flex-col overflow-hidden">
-    <div className="relative h-[172px] shrink-0 overflow-hidden bg-linear-to-b from-dusk via-[#e83a84] via-55% to-[#ff9a4d] sm:h-[220px] lg:h-[292px]">
+    <div className="relative h-[152px] shrink-0 overflow-hidden bg-linear-to-b from-dusk via-[#e83a84] via-55% to-[#ff9a4d] sm:h-[200px] lg:h-[212px]">
       <div className={`${HERO_GRID} absolute inset-0`}>
         <svg
           viewBox="0 0 470 470"
-          className="mx-auto mt-2 overflow-visible h-[176px] w-[176px] sm:h-[226px] sm:w-[226px] lg:h-[310px] lg:w-[310px]"
+          className="mx-auto mt-1.5 overflow-visible h-[156px] w-[156px] sm:h-[212px] sm:w-[212px] lg:h-[228px] lg:w-[228px]"
         >
           <defs>
             <linearGradient id="sunset-sun" x1="0" y1="0" x2="0" y2="1">
@@ -74,7 +74,7 @@ export const SunsetScene: React.FC = () => (
       <svg
         viewBox="0 0 1360 180"
         preserveAspectRatio="none"
-        className="absolute bottom-0 left-1/2 h-[60px] w-full min-w-[640px] -translate-x-1/2 sm:h-[90px] lg:h-[130px]"
+        className="absolute bottom-0 left-1/2 h-[50px] w-full min-w-[640px] -translate-x-1/2 sm:h-[76px] lg:h-[95px]"
       >
         <path
           d="M0 180l90-70 70 40 110-110 90 90 60-40 110 90zM1360 180l-70-80-80 50-120-120-90 100-70-40-90 90z"

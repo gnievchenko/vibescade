@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ThumbsUp } from "lucide-react";
-import { formatCompactNumber, type CreatorSummary } from "../../shared/types";
+import { formatCompactNumber, MIN_COUNT_SHOWN, type CreatorSummary } from "../../shared/types";
 import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { api } from "../lib/api";
 import { CreatorAvatar } from "../components/CreatorAvatar";
@@ -64,12 +64,12 @@ export const CreatorsPage: React.FC = () => {
                     {creator.gameCount} {creator.gameCount === 1 ? "game" : "games"}
                   </span>
                   {/* Same thumbs up and number as the games' upvote button, but only a total */}
-                  {HAS_SCORES && creator.totalUpvotes > 0 && (
+                  {HAS_SCORES && creator.totalUpvotes >= MIN_COUNT_SHOWN && (
                     <span className="inline-flex items-center gap-1.5 font-semibold">
                       <ThumbsUp aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={2.5} />
                       {formatCompactNumber(creator.totalUpvotes)}
                       <span className="sr-only">
-                        {creator.totalUpvotes === 1 ? "upvote" : "upvotes"}
+                        upvotes
                       </span>
                     </span>
                   )}

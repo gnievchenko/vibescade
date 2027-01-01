@@ -39,6 +39,8 @@ export interface GameItem {
   slug: string;
   title: string;
   tagline: string;
+  /** Why it is a staff pick, in a sentence. Shown under its box on the staff picks shelf. */
+  pickNote?: string;
   description: string;
   gameUrl: string;
   category: GameCategoryId;
@@ -136,7 +138,7 @@ export interface GameScore {
 export interface HomePayload {
   /** Hand-picked games for the carousel at the top of the homepage, in order. */
   curated: GameItem[];
-  /** Themed shelves below the main one. Only the static site has them. */
+  /** Themed shelves, the one for this week first. Only the static site has them. */
   collections?: { title: string; games: GameItem[] }[];
   hottest: GameItem[];
   mostPlayed: GameItem[];
@@ -201,8 +203,8 @@ export function getControlsLabel(game: Pick<GameItem, "controls">): string {
   return label.charAt(0).toUpperCase() + label.slice(1);
 }
 
-/** Below this, a play count says more about the site's age than about the game. */
-export const MIN_PLAYS_SHOWN = 10;
+/** Below this, a count of plays or upvotes says more about the site's age than about the game. */
+export const MIN_COUNT_SHOWN = 10;
 
 export function formatCompactNumber(value: number): string {
   if (value >= 1_000_000) {
