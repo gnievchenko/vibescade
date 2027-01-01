@@ -1,5 +1,5 @@
 {
-  "curated": ["low-sun", "white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000"],
+  "curated": ["rave34", "low-sun", "white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000"],
   "collections": [
     { "title": "The Cold Bore campaign", "games": ["cold-bore", "hot-run", "backwater", "danger-close", "white-hot"] },
     { "title": "Feet off the ground", "games": ["thirty-floors-up", "alpine-viper", "jet-stream-3000", "danger-close", "white-hot"] },
@@ -178,6 +178,15 @@
       "socialUrl": "https://x.com/brandongalang",
       "websiteUrl": "https://brandongalang.com/",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2069828344649043968/LQLQqQxG_400x400.jpg"
+    },
+    {
+      "id": "kamenev72",
+      "handle": "kamenev.72",
+      "displayName": "Roman Kamenev",
+      "bio": "Made RAVE34, a winter night drive in an old BMW, on their own in under two weeks.",
+      "socialUrl": "https://www.instagram.com/kamenev.72/",
+      "websiteUrl": "",
+      "avatarUrl": ""
     }
   ],
   "games": [
@@ -261,6 +270,24 @@
       "landscape": true,
       "addedAt": "2026-12-30",
       "xVideoPostId": "2137504162640499110"
+    },
+    {
+      "slug": "rave34",
+      "title": "RAVE34",
+      "tagline": "Slide an old BMW through a blizzard on an empty forest road.",
+      "pickNote": "An old BMW, a blizzard and a forest road at night, made by one person in under two weeks.",
+      "description": "It is night, the snow is coming in sideways, and you are at the wheel of a BMW. Endless rally has no finish line, and the six stages are against the clock with a shared leaderboard. Drift points open up more cars, and short driving lessons teach you to catch a slide.\n\nControls: hold E to start the engine, W and S or the up and down arrows for gas and brake, A and D or the left and right arrows to steer, Space for the handbrake, B for high beams, Z for the wipers, R to go back to the start, Esc to pause. With a manual gearbox, C and V shift and Shift is the clutch. Plays by touch or tilt on a phone, and works with a gamepad or a racing wheel.",
+      "gameUrl": "https://rave34.com/",
+      "category": "racing",
+      "moreCategories": ["simulation"],
+      "tags": ["car", "driving", "drift", "drifting", "BMW", "rally", "snow", "winter", "night", "blizzard", "forest", "steering wheel"],
+      "creatorId": "kamenev72",
+      "thumbnailUrl": "thumbnails/rave34.jpg",
+      "thumbnailPosition": "50% 60%",
+      "videoUrl": "",
+      "xVideoPostId": "2138981773254209810",
+      "controls": ["keyboard", "mouse", "touch", "gamepad"],
+      "addedAt": "2027-01-01T16:30:00Z"
     },
     {
       "slug": "low-sun",
