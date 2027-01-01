@@ -100,10 +100,40 @@
     color: var(--color-night);
   }
 
+  /* For the sunset footer, where the other buttons would blend in */
+  .btn-night {
+    --btn-shadow: #97195a;
+    background: var(--color-night);
+    color: #fff;
+  }
+
+  .btn-night:hover {
+    color: var(--color-sun);
+  }
+
   .btn-dark {
     --btn-shadow: #6f35ab;
     background: var(--color-panel);
     color: #fff;
+  }
+
+  /* The banner's sunset again, sinking into the night in widening stripes */
+  .footer-sunset {
+    background:
+      linear-gradient(
+          #0000 0 8px,
+          var(--color-ink) 8px 10px,
+          #0000 10px 20px,
+          var(--color-ink) 20px 24px,
+          #0000 24px 33px,
+          var(--color-ink) 33px 40px,
+          #0000 40px 47px,
+          var(--color-ink) 47px 57px,
+          #0000 57px 61px,
+          var(--color-ink) 61px
+        )
+        0 100% / 100% 72px no-repeat,
+      linear-gradient(var(--color-sun), var(--color-peach) 50%, var(--color-hot));
   }
 
   .panel {

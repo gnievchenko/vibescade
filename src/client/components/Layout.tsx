@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Menu, Search, X } from "lucide-react";
-import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
+import { HAS_SCORES } from "../lib/demoMode";
+import { Footer } from "./Footer";
 import { Logo } from "./Logo";
 
 export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -162,28 +163,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
       <main className="flex-1">{children}</main>
 
-      <footer className="bg-ink">
-        <div className="mx-auto flex max-w-[1280px] flex-wrap items-center gap-x-7 gap-y-2 px-5 py-7">
-          <span className="mr-auto">
-            Vibescade, a curated arcade of AI-made web games.
-            {IS_DEMO && " Games open on their creators’ own sites."}
-          </span>
-          {[
-            ...(HAS_SCORES ? [["/rankings", "Game rankings"]] : []),
-            ["/creators", "Creators"],
-            ["/submit", "Submit"],
-            ...(IS_DEMO ? [] : [["/admin", "Admin"]]),
-          ].map(([to, label]) => (
-            <Link
-              key={to}
-              to={to}
-              className="py-2 underline underline-offset-4 hover:text-sun"
-            >
-              {label}
-            </Link>
-          ))}
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
