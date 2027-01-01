@@ -17,11 +17,11 @@ import { scoresReachable } from "../lib/scores";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { HeroCarousel } from "../components/HeroCarousel";
+import { PickShelf } from "../components/PickShelf";
 import { RankingsPanel } from "../components/RankingsPanel";
 import { MiniShelf } from "../components/MiniShelf";
 import { hasSavedPlace } from "../components/ScrollToTop";
 import { SearchForm } from "../components/SearchForm";
-import { StaffPick } from "../components/StaffPick";
 
 /** How the shelf is arranged, on top of whichever filter is on. The full site has its own sort buttons. */
 const VIEWS = [
@@ -464,11 +464,7 @@ export const HomePage: React.FC = () => {
               Surprise me
             </button>
           </div>
-          <div className="pick-shelf">
-            {picks.map((game) => (
-              <StaffPick key={game.id} game={game} isNew={newSlugs.has(game.slug)} />
-            ))}
-          </div>
+          <PickShelf games={picks} newSlugs={newSlugs} />
         </section>
       )}
 
