@@ -8,6 +8,7 @@ import {
   type GameItem,
 } from "../../shared/types";
 import { api } from "../lib/api";
+import { Comments } from "../components/Comments";
 import { ControlsNote } from "../components/ControlsNote";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { CategoryIcon, getCategoryColor } from "../components/CategoryIcon";
@@ -266,6 +267,7 @@ export const GameDetailPage: React.FC = () => {
           <p className="mt-3 max-w-[70ch] whitespace-pre-line text-[17px] leading-relaxed text-lilac">
             {game.description || game.tagline}
           </p>
+          <Comments key={game.slug} slug={game.slug} title={game.title} />
         </section>
       </div>
 

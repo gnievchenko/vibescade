@@ -1,0 +1,30 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  // Sign-in, starred games and comments for the static site. Separate from the full site in ../wrangler.jsonc.
+  // Needs GOOGLE_CLIENT_ID below and one secret, GOOGLE_CLIENT_SECRET, both from Google Cloud.
+  "name": "vibescade-accounts",
+  "main": "../src/accounts/index.ts",
+  "compatibility_date": "2026-04-01",
+  // Keeps variables that were set in the Cloudflare dashboard when this is deployed.
+  "keep_vars": true,
+  "workers_dev": false,
+  "routes": [{ "pattern": "accounts.vibescade.com", "custom_domain": true }],
+  "observability": { "enabled": true },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vibescade-accounts",
+      // Filled in when the database is created
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // Checks the review sign-in, so the review password stays in one place.
+  "services": [{ "binding": "SUBMISSIONS", "service": "vibescade-submissions" }],
+  "vars": {
+    "SITE_URL": "https://vibescade.com",
+    "ALLOWED_ORIGINS": "https://vibescade.com",
+    // Only games listed here can get comments, the same lists the score counter uses.
+    "CATALOG_URLS": "https://raw.githubusercontent.com/gnievchenko/vibescade/main/catalog/games.json,https://submissions.vibescade.com/games"
+  }
+}

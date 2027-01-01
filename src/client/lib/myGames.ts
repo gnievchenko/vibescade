@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-/** A visitor's own games. They live in this browser only, so no account is needed. */
+/** A visitor's own games. They live in this browser, and the favourites also in their account if they have one. */
 interface MyGames {
   /** Slugs, last played first. */
   recent: string[];
@@ -8,13 +8,15 @@ interface MyGames {
   favourites: string[];
   /** Games "Did you enjoy it?" was already asked about. */
   asked: string[];
+  /** Whether these favourites are in the account this browser is signed in to. */
+  synced: boolean;
 }
 
 const STORAGE_KEY = "vibescade-my-games";
 const RECENT_KEPT = 12;
 
 function load(): MyGames {
-  const empty: MyGames = { recent: [], favourites: [], asked: [] };
+  const empty: MyGames = { recent: [], favourites: [], asked: [], synced: false };
   try {
     return { ...empty, ...JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "{}") };
   } catch {
@@ -70,10 +72,15 @@ export function takeGameToAskAbout(minAwayMs: number): string | null {
   return slug;
 }
 
-export function toggleFavourite(slug: string) {
+export const getMyGames = () => current;
+
+export function setFavourite(slug: string, on: boolean) {
   update(({ favourites }) => ({
-    favourites: favourites.includes(slug)
-      ? favourites.filter((item) => item !== slug)
-      : [slug, ...favourites],
+    favourites: on
+      ? [slug, ...favourites.filter((item) => item !== slug)]
+      : favourites.filter((item) => item !== slug),
   }));
 }
+
+export const replaceFavourites = (favourites: string[], synced: boolean) =>
+  update(() => ({ favourites, synced }));

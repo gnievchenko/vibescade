@@ -18,6 +18,7 @@ import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { HeroCarousel } from "../components/HeroCarousel";
 import { RankingsPanel } from "../components/RankingsPanel";
+import { KeepFavouritesNote } from "../components/SignIn";
 import { MiniShelf } from "../components/MiniShelf";
 import { hasSavedPlace } from "../components/ScrollToTop";
 import { SearchForm } from "../components/SearchForm";
@@ -456,7 +457,12 @@ export const HomePage: React.FC = () => {
       {recentGames.length + favouriteGames.length > 0 && (
         <section className="mx-auto grid max-w-[1280px] gap-x-11 gap-y-7 px-5 pb-7 lg:grid-cols-2">
           {recentGames.length > 0 && <MiniShelf title="Recently played" games={recentGames} />}
-          {favouriteGames.length > 0 && <MiniShelf title="Your favourites" games={favouriteGames} />}
+          {favouriteGames.length > 0 && (
+            <div className="min-w-0">
+              <MiniShelf title="Your favourites" games={favouriteGames} />
+              <KeepFavouritesNote />
+            </div>
+          )}
         </section>
       )}
 

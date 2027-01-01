@@ -119,7 +119,8 @@ export async function signIn(password: string): Promise<void> {
   localStorage.setItem(TOKEN_KEY, token);
 }
 
-const authorization = () => ({ Authorization: `Bearer ${getToken()}` });
+/** Proves the review sign-in. The accounts service accepts it too, for comments. */
+export const authorization = () => ({ Authorization: `Bearer ${getToken()}` });
 
 export const fetchSubmissions = () =>
   request<{ submissions: Submission[] }>("/review/submissions", {

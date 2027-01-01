@@ -3,13 +3,16 @@ import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router
 import { Layout } from "./components/Layout";
 import { NotFoundPanel } from "./components/NotFoundPanel";
 import { ScrollToTop } from "./components/ScrollToTop";
+import { ACCOUNTS_URL } from "./lib/account";
 import { HAS_SCORES, IS_DEMO, TAKES_SUBMISSIONS } from "./lib/demoMode";
 import { AboutPage } from "./pages/AboutPage";
+import { AccountPage } from "./pages/AccountPage";
 import { AdminPage } from "./pages/AdminPage";
 import { CreatorProfilePage } from "./pages/CreatorProfilePage";
 import { CreatorsPage } from "./pages/CreatorsPage";
 import { GameDetailPage } from "./pages/GameDetailPage";
 import { HomePage } from "./pages/HomePage";
+import { PrivacyPage } from "./pages/PrivacyPage";
 import { RankingsPage } from "./pages/RankingsPage";
 import { ReviewPage } from "./pages/ReviewPage";
 import { SendGamePage } from "./pages/SendGamePage";
@@ -26,6 +29,12 @@ export const App: React.FC = () => {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
+          {ACCOUNTS_URL && (
+            <>
+              <Route path="/account" element={<AccountPage />} />
+              <Route path="/privacy" element={<PrivacyPage />} />
+            </>
+          )}
           <Route path="/creators" element={<CreatorsPage />} />
           <Route path="/creators/:handle" element={<CreatorProfilePage />} />
           <Route path="/games/:slug" element={<GameDetailPage />} />
