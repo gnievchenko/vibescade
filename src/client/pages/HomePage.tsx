@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
-import { Flame, LayoutGrid, Smartphone, Sparkles, Star, X } from "lucide-react";
+import { Compass, Flame, LayoutGrid, Smartphone, Sparkles, Star, X } from "lucide-react";
 import {
   GAME_CATEGORIES,
   getCategoryMeta,
@@ -24,7 +24,8 @@ import { StaffPick } from "../components/StaffPick";
 
 /** How the shelf is arranged, on top of whichever filter is on. The full site has its own sort buttons. */
 const VIEWS = [
-  { id: "featured", label: "Featured", title: "All games", Icon: Star },
+  { id: "discover", label: "Discover", title: "All games", Icon: Compass },
+  { id: "featured", label: "Featured", title: "Featured games", Icon: Star },
   { id: "hottest", label: "Hottest", title: "Hottest games", Icon: Flame },
   { id: "newest", label: "Recently added", title: "Recently added", Icon: Sparkles },
 ] as const;
@@ -32,10 +33,25 @@ const VIEWS = [
 type ViewId = (typeof VIEWS)[number]["id"];
 
 /** Featured opens with the staff picks in carousel order, and keeps the catalog's order after them. */
-function arrangeGames(games: GameItem[], view: ViewId, picks: GameItem[]): GameItem[] {
-  if (view !== "featured") return sortGames(games, view);
+function featuredFirst(games: GameItem[], picks: GameItem[]): GameItem[] {
   const place = new Map(picks.map((game, index) => [game.slug, index]));
   const placeOf = (game: GameItem) => place.get(game.slug) ?? picks.length;
+  return [...games].sort((a, b) => placeOf(a) - placeOf(b));
+}
+
+/**
+ * Discover opens with the games no shelf above has shown, in the catalog's order.
+ * Then come the small shelves' games, and last the staff picks, which are shown biggest.
+ */
+function unseenFirst(
+  games: GameItem[],
+  picks: GameItem[],
+  smallShelves: GameItem[],
+): GameItem[] {
+  const pickSlugs = new Set(picks.map((game) => game.slug));
+  const smallSlugs = new Set(smallShelves.map((game) => game.slug));
+  const placeOf = ({ slug }: GameItem) =>
+    pickSlugs.has(slug) ? 2 : smallSlugs.has(slug) ? 1 : 0;
   return [...games].sort((a, b) => placeOf(a) - placeOf(b));
 }
 
@@ -55,7 +71,7 @@ export const HomePage: React.FC = () => {
     VIEWS.find(
       ({ id }) => id === (activeShow === "new" ? "newest" : searchParams.get("sort")),
     ) ?? VIEWS[0];
-  const arranged = IS_DEMO && activeView.id !== "featured";
+  const arranged = IS_DEMO && activeView.id !== "discover";
   const activeQuery = searchParams.get("q") || "";
   const activeSort =
     (searchParams.get("sort") as "hottest" | "most-played" | "newest") ||
@@ -168,6 +184,15 @@ export const HomePage: React.FC = () => {
     }
   }, [key, state, navigationType, homeLoaded]);
 
+  const picks = homeData?.curated ?? [];
+  const pickSlugs = new Set(picks.map((game) => game.slug));
+  const justIn = IS_DEMO
+    ? sortGames(homeData?.hottest ?? [], "newest")
+        .filter((game) => !pickSlugs.has(game.slug))
+        .slice(0, 5)
+    : [];
+  const [themeOfTheWeek, ...otherThemes] = homeData?.collections ?? [];
+
   const matchingGames = phoneOnly
     ? homeData?.hottest.filter(playsOnPhone)
     : !activeCategory
@@ -176,10 +201,14 @@ export const HomePage: React.FC = () => {
         homeData?.hottest.filter((game) =>
           getGameCategories(game).some((id) => id === activeCategory),
         ));
+  const arrangeGames = (games: GameItem[]) =>
+    activeView.id === "discover"
+      ? unseenFirst(games, picks, [...justIn, ...(themeOfTheWeek?.games ?? [])])
+      : activeView.id === "featured"
+        ? featuredFirst(games, picks)
+        : sortGames(games, activeView.id);
   const shelfGames =
-    IS_DEMO && matchingGames
-      ? arrangeGames(matchingGames, activeView.id, homeData?.curated ?? [])
-      : matchingGames;
+    IS_DEMO && matchingGames ? arrangeGames(matchingGames) : matchingGames;
   const shelfTitle = phoneOnly
     ? "Plays on your phone"
     : activeCategory
@@ -195,15 +224,6 @@ export const HomePage: React.FC = () => {
       .slice(0, 4)
       .map((game) => game.slug),
   );
-
-  const picks = homeData?.curated ?? [];
-  const pickSlugs = new Set(picks.map((game) => game.slug));
-  const justIn = IS_DEMO
-    ? sortGames(homeData?.hottest ?? [], "newest")
-        .filter((game) => !pickSlugs.has(game.slug))
-        .slice(0, 5)
-    : [];
-  const [themeOfTheWeek, ...otherThemes] = homeData?.collections ?? [];
 
   // The static site knows every game, so it can leave out categories with nothing in them
   const categories = GAME_CATEGORIES.filter(
@@ -245,7 +265,7 @@ export const HomePage: React.FC = () => {
 
   const selectView = (id: ViewId) => {
     const next = currentParams();
-    if (id === "featured") next.delete("sort");
+    if (id === "discover") next.delete("sort");
     else next.set("sort", id);
     setSearchParams(next);
   };
@@ -307,7 +327,7 @@ export const HomePage: React.FC = () => {
           aria-pressed={activeView.id === id}
           className={`view-tab ${activeView.id === id ? "view-tab-on" : ""}`}
         >
-          <Icon aria-hidden="true" className="h-5 w-5 sm:h-6 sm:w-6" />
+          <Icon aria-hidden="true" className="h-5 w-5 md:h-6 md:w-6" />
           {label}
         </button>
       ))}
