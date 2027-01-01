@@ -61,7 +61,8 @@ export const Footer: React.FC = () => {
             <Logo className="-ml-[2%] block h-auto w-full max-w-[480px]" />
           </Link>
           <p className="mt-6 max-w-[26em] text-[19px] font-medium">
-            Vibecoded games you can play in your browser. Pick a box off the shelf and press play.
+            A library of free, browser-based games coded with AI. Developers can submit their games to
+            be featured.
           </p>
           <Link
             to="/submit"

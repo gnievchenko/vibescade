@@ -28,7 +28,7 @@ export const AboutPage: React.FC = () => {
     <div className="mx-auto max-w-3xl space-y-10 px-5 py-10">
       <PageHeader
         title="What is Vibescade?"
-        intro="A shelf of vibecoded games you can play in your browser. Pick a box, press play, and the game opens."
+        intro="Vibescade is a library of free, browser-based games coded with AI. Developers can submit their games to be featured."
       />
 
       <Section id="makers" title="Who makes the games">
