@@ -66,12 +66,13 @@ export async function sendSubmission(
     socialUrl: string;
     website: string;
     video: File;
+    cover: File | null;
     screenshots: File[];
     avatar: File | null;
   },
   onProgress: (percent: number) => void,
 ): Promise<void> {
-  const { gameUrl, socialUrl, website, video, screenshots, avatar } = form;
+  const { gameUrl, socialUrl, website, video, cover, screenshots, avatar } = form;
   const { id, uploadToken } = await request<{ id: string; uploadToken: string }>(
     "/submissions",
     {
@@ -83,6 +84,7 @@ export async function sendSubmission(
   // The clip goes last: its arrival puts the game in the review queue
   const files: [string, File][] = [
     ...(avatar ? [["avatar", avatar] as [string, File]] : []),
+    ...(cover ? [["cover", cover] as [string, File]] : []),
     ...screenshots.map((file, i): [string, File] => [`screenshot${i + 1}`, file]),
     ["video", video],
   ];

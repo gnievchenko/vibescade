@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Film, Image, Loader2, Send, UserRound } from "lucide-react";
-import { MAX_AVATAR_BYTES, MAX_CLIP_BYTES, MAX_SCREENSHOT_BYTES } from "../../shared/types";
+import {
+  COVER_HEIGHT,
+  COVER_WIDTH,
+  MAX_AVATAR_BYTES,
+  MAX_CLIP_BYTES,
+  MAX_PICTURE_BYTES,
+} from "../../shared/types";
+import { GameBox } from "../components/GameBox";
 import { PageHeader } from "../components/PageHeader";
 import { sendSubmission } from "../lib/submissions";
 
@@ -75,11 +82,112 @@ const ScreenshotPicker: React.FC<{
   );
 };
 
+/** Shows the cover on a box, cut exactly as the shelf cuts it. */
+const CoverPicker: React.FC<{
+  file: File | null;
+  onPick: (file: File | undefined) => void;
+  onRemove: () => void;
+}> = ({ file, onPick, onRemove }) => {
+  const preview = usePreview(file);
+  const [size, setSize] = useState<{ width: number; height: number } | null>(null);
+
+  useEffect(() => {
+    setSize(null);
+    if (!preview) return;
+    const image = new window.Image();
+    image.onload = () => setSize({ width: image.naturalWidth, height: image.naturalHeight });
+    image.src = preview;
+  }, [preview]);
+
+  const shape = size ? size.width / size.height / (COVER_WIDTH / COVER_HEIGHT) : 1;
+  const warning =
+    size &&
+    (Math.abs(shape - 1) > 0.02
+      ? `Yours is ${size.width} × ${size.height}, so the box cuts off the ${shape > 1 ? "sides" : "top and bottom"}.`
+      : size.width < COVER_WIDTH / 2
+        ? `Yours is ${size.width} × ${size.height}, which may look blurry.`
+        : "");
+
+  return (
+    <div>
+      <span id="cover-label" className="label">
+        Cover for the box (optional)
+      </span>
+      <div className="mt-1.5 flex flex-wrap items-start gap-x-6 gap-y-4">
+        <div className="w-[190px] shrink-0">
+          {preview ? (
+            <GameBox
+              game={{
+                slug: "",
+                title: "Your cover on a box",
+                category: "arcade",
+                thumbnailUrl: "",
+                coverUrl: preview,
+              }}
+            />
+          ) : (
+            <span className="game-box">
+              <span className="box-spine bg-hot text-night" />
+              <span className="box-front flex flex-col items-center justify-center border-2 border-dashed border-[#8d63bd] bg-night text-center">
+                <Image aria-hidden="true" className="h-7 w-7 text-aqua" />
+                <span className="mt-2 font-semibold">Your cover</span>
+                <span className="text-lilac">
+                  {COVER_WIDTH} × {COVER_HEIGHT}
+                </span>
+              </span>
+            </span>
+          )}
+        </div>
+        <div className="min-w-0 flex-[1_1_240px]">
+          <p id="cover-tips" className="text-lilac">
+            <strong className="font-semibold text-white">
+              Make it {COVER_WIDTH} × {COVER_HEIGHT} pixels, upright.
+            </strong>{" "}
+            It fills the front of the box, so put the game’s title on it. We add the spine. Keep the
+            top right corner free, because stickers go there. PNG, JPG or WebP, up to 10 MB.
+          </p>
+          {warning && (
+            <p role="status" className="mt-2 font-semibold text-sun">
+              {warning}
+            </p>
+          )}
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <label className="btn btn-dark cursor-pointer focus-within:outline-3 focus-within:outline-aqua">
+              {file ? "Change cover" : "Choose a cover"}
+              <input
+                type="file"
+                accept={IMAGE_TYPES.join(",")}
+                aria-labelledby="cover-label"
+                aria-describedby="cover-tips"
+                className="sr-only"
+                onChange={(e) => {
+                  onPick(e.target.files?.[0]);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            {file && (
+              <button
+                type="button"
+                onClick={onRemove}
+                className="min-h-11 underline underline-offset-4 hover:text-sun"
+              >
+                Remove
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 /** The static site's submit form. A submission shows up only after it is approved. */
 export const SendGamePage: React.FC = () => {
   const [gameUrl, setGameUrl] = useState("");
   const [socialUrl, setSocialUrl] = useState("");
   const [video, setVideo] = useState<File | null>(null);
+  const [cover, setCover] = useState<File | null>(null);
   const [screenshots, setScreenshots] = useState<(File | null)[]>([null, null]);
   const [avatar, setAvatar] = useState<File | null>(null);
   const [website, setWebsite] = useState(""); // honeypot
@@ -118,6 +226,18 @@ export const SendGamePage: React.FC = () => {
     }
   };
 
+  const pickCover = (file: File | undefined) => {
+    if (!file) return;
+    setCover(null);
+    try {
+      checkImage(file, "The cover", MAX_PICTURE_BYTES);
+      setError("");
+      setCover(file);
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  };
+
   const setScreenshot = (index: number, file: File | null) =>
     setScreenshots((now) => now.map((old, i) => (i === index ? file : old)));
 
@@ -125,7 +245,7 @@ export const SendGamePage: React.FC = () => {
     if (!file) return;
     setScreenshot(index, null);
     try {
-      checkImage(file, "The screenshot", MAX_SCREENSHOT_BYTES);
+      checkImage(file, "The screenshot", MAX_PICTURE_BYTES);
       setError("");
       setScreenshot(index, file);
     } catch (err) {
@@ -147,7 +267,7 @@ export const SendGamePage: React.FC = () => {
       if (shots.length < 2) throw new Error("Add two screenshots of the game first.");
       setProgress(0);
       await sendSubmission(
-        { ...links, website, video, screenshots: shots, avatar },
+        { ...links, website, video, cover, screenshots: shots, avatar },
         setProgress,
       );
       setSent(true);
@@ -179,6 +299,7 @@ export const SendGamePage: React.FC = () => {
                 setSent(false);
                 setGameUrl("");
                 setVideo(null);
+                setCover(null);
                 setScreenshots([null, null]);
               }}
             >
@@ -272,6 +393,8 @@ export const SendGamePage: React.FC = () => {
           </p>
         </div>
 
+        <CoverPicker file={cover} onPick={pickCover} onRemove={() => setCover(null)} />
+
         <fieldset aria-describedby="screenshot-tips">
           <legend className="label">Two screenshots</legend>
           <div className="mt-1.5 grid grid-cols-2 gap-3 sm:gap-5">
@@ -285,7 +408,7 @@ export const SendGamePage: React.FC = () => {
             ))}
           </div>
           <p id="screenshot-tips" className="mt-2 text-lilac">
-            We use these to make the cover of your game’s box. Pick two different moments that show
+            We use these to make a cover if you don’t send one. Pick two different moments that show
             the game at its best, as large as you have them. PNG, JPG or WebP, up to 10 MB each.
           </p>
         </fieldset>

@@ -1,7 +1,7 @@
 import {
   MAX_AVATAR_BYTES,
   MAX_CLIP_BYTES,
-  MAX_SCREENSHOT_BYTES,
+  MAX_PICTURE_BYTES,
   VALID_CATEGORY_IDS,
   type GameCategoryId,
   type GameStatus,
@@ -26,7 +26,7 @@ import { readGamePage } from "./gamePage";
  * GET    /media/:key                 their clips and pictures
  * POST   /submissions                { gameUrl, socialUrl }, returns { id, uploadToken }
  * PUT    /submissions/:id/avatar     the file itself, with the upload token
- * PUT    /submissions/:id/screenshot1, /screenshot2   the same
+ * PUT    /submissions/:id/cover, /screenshot1, /screenshot2   the same
  * PUT    /submissions/:id/video      the same; the submission enters the queue once this is in
  *
  * With the review password only:
@@ -54,6 +54,8 @@ interface Row {
   social_url: string;
   video_key: string;
   avatar_key: string;
+  cover_key: string;
+  use_cover: number;
   screenshot1_key: string;
   screenshot2_key: string;
   slug: string | null;
@@ -77,12 +79,13 @@ const LOGINS_PER_HOUR = 10;
 const MIN_PASSWORD_LENGTH = 12;
 /** Cloudflare's free plan stores 1 GB. */
 const MAX_STORED_BYTES = 900_000_000;
-const MAX_SUBMISSION_BYTES = MAX_CLIP_BYTES + MAX_AVATAR_BYTES + 2 * MAX_SCREENSHOT_BYTES;
+const MAX_SUBMISSION_BYTES = MAX_CLIP_BYTES + MAX_AVATAR_BYTES + 3 * MAX_PICTURE_BYTES;
 /** Pictures that come in before the clip, and the largest size of each. */
 const PICTURES = {
   avatar: MAX_AVATAR_BYTES,
-  screenshot1: MAX_SCREENSHOT_BYTES,
-  screenshot2: MAX_SCREENSHOT_BYTES,
+  cover: MAX_PICTURE_BYTES,
+  screenshot1: MAX_PICTURE_BYTES,
+  screenshot2: MAX_PICTURE_BYTES,
 };
 type Picture = keyof typeof PICTURES;
 const isPicture = (kind: string): kind is Picture => Object.hasOwn(PICTURES, kind);
@@ -239,6 +242,8 @@ function toSubmission(row: Row, origin: string): Submission {
       : row.thumbnail_url,
     videoUrl: mediaUrl(origin, row.video_key),
     avatarUrl: mediaUrl(origin, row.avatar_key),
+    coverUrl: mediaUrl(origin, row.cover_key),
+    useCover: row.use_cover === 1,
     screenshotUrls: [row.screenshot1_key, row.screenshot2_key]
       .filter(Boolean)
       .map((key) => mediaUrl(origin, key)),
@@ -263,6 +268,7 @@ function toGame(row: Row, origin: string): SubmittedGame {
     category: rest.category,
     moreCategories: rest.moreCategories,
     thumbnailUrl: rest.thumbnailUrl,
+    coverUrl: rest.useCover ? rest.coverUrl : "",
     videoUrl: rest.videoUrl,
     publishedAt: row.published_at!,
     creator: { handle, displayName, socialUrl, avatarUrl },
@@ -284,10 +290,10 @@ async function createSubmission(
   const now = Date.now();
   const stale = await env.DB.prepare(
     `DELETE FROM submissions WHERE status = 'uploading' AND created_at < ?
-     RETURNING avatar_key, screenshot1_key, screenshot2_key`,
+     RETURNING avatar_key, cover_key, screenshot1_key, screenshot2_key`,
   )
     .bind(now - HOUR)
-    .all<Pick<Row, "avatar_key" | "screenshot1_key" | "screenshot2_key">>();
+    .all<Pick<Row, "avatar_key" | "cover_key" | "screenshot1_key" | "screenshot2_key">>();
   ctx.waitUntil(deleteFiles(env, stale.results.flatMap((row) => Object.values(row))));
 
   const { allowed } = await checkRateLimit(env.DB, "submit", ip, SUBMISSIONS_PER_DAY, DAY);
@@ -297,7 +303,7 @@ async function createSubmission(
   // Submissions still on their way count at full size
   const stored = await env.DB.prepare(
     `SELECT COALESCE(SUM(CASE WHEN status = 'uploading' THEN ? ELSE video_bytes + avatar_bytes
-       + screenshot1_bytes + screenshot2_bytes + thumbnail_bytes END), 0) AS bytes FROM submissions`,
+       + cover_bytes + screenshot1_bytes + screenshot2_bytes + thumbnail_bytes END), 0) AS bytes FROM submissions`,
   )
     .bind(MAX_SUBMISSION_BYTES)
     .first<{ bytes: number }>();
@@ -398,7 +404,7 @@ async function updateSubmission(
   if (!handle) throw new RequestError(400, "The handle needs 2 to 32 letters or numbers.");
   const gameUrl = readUrl(next.gameUrl, "The game link");
   const socialUrl = readUrl(next.socialUrl, "The social link");
-  const { category, moreCategories, status } = next as Record<string, unknown>;
+  const { category, moreCategories, status, useCover } = next as Record<string, unknown>;
   if (typeof category !== "string" || !VALID_CATEGORY_IDS.has(category)) {
     throw new RequestError(400, "Unknown category.");
   }
@@ -438,7 +444,7 @@ async function updateSubmission(
     `UPDATE submissions SET status = ?, slug = ?, published_at = ?, title = ?, tagline = ?,
        description = ?, game_url = ?, category = ?, more_categories = ?, thumbnail_url = ?,
        thumbnail_key = ?, thumbnail_bytes = CASE WHEN ? THEN thumbnail_bytes ELSE 0 END,
-       handle = ?, display_name = ?, social_url = ?
+       use_cover = ?, handle = ?, display_name = ?, social_url = ?
      WHERE id = ? RETURNING *`,
   )
     .bind(
@@ -454,6 +460,7 @@ async function updateSubmission(
       thumbnailUrl,
       keepsUpload ? row.thumbnail_key : "",
       keepsUpload ? 1 : 0,
+      useCover === false ? 0 : 1,
       handle,
       displayName,
       socialUrl,
@@ -537,6 +544,7 @@ async function handleReview(
     await deleteFiles(env, [
       row.video_key,
       row.avatar_key,
+      row.cover_key,
       row.screenshot1_key,
       row.screenshot2_key,
       row.thumbnail_key,

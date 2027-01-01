@@ -12,6 +12,18 @@ import type { GameItem } from "../../shared/types";
  * leave it out, and where one is whole the design does not print the title again.
  */
 
+/** What a box needs to know about its game. */
+export type BoxedGame = Pick<
+  GameItem,
+  | "slug"
+  | "title"
+  | "category"
+  | "moreCategories"
+  | "thumbnailUrl"
+  | "thumbnailPosition"
+  | "coverUrl"
+>;
+
 /** Part of a picture to show: left edge, top edge and width, in % of the picture. */
 export interface Crop {
   x: number;
@@ -36,7 +48,7 @@ export interface BoxDesign {
   /** Top of the stickers in cqw. */
   stickerTop?: number;
   /** Everything printed around and over the art. */
-  print: (game: GameItem) => React.ReactNode;
+  print: (game: BoxedGame) => React.ReactNode;
 }
 
 export const FRONT_WIDTH = 86;

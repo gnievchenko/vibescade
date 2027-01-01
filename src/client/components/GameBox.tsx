@@ -1,10 +1,10 @@
 import React from "react";
-import { getCategoryLabels, type GameItem } from "../../shared/types";
-import { areaStyle, BOX_DESIGNS, cropStyle } from "./boxDesigns";
+import { getCategoryLabels } from "../../shared/types";
+import { areaStyle, BOX_DESIGNS, cropStyle, type BoxedGame } from "./boxDesigns";
 import { getCategoryColor } from "./CategoryIcon";
 
 interface GameBoxProps {
-  game: GameItem;
+  game: BoxedGame;
   rank?: number;
   /** Laid over the art, such as the gameplay clip. */
   overArt?: React.ReactNode;
@@ -12,8 +12,8 @@ interface GameBoxProps {
 }
 
 /**
- * The box a game comes in: its own design from boxDesigns.tsx, or the plain house
- * box in its category's colour. Fills the width it is given.
+ * The box a game comes in: its own design from boxDesigns.tsx, the cover its creator
+ * sent, or the plain house box in its category's colour. Fills the width it is given.
  */
 export const GameBox: React.FC<GameBoxProps> = ({ game, rank, overArt, stickers }) => {
   const design = BOX_DESIGNS[game.slug];
@@ -47,6 +47,17 @@ export const GameBox: React.FC<GameBoxProps> = ({ game, rank, overArt, stickers 
             </span>
             <span aria-hidden="true">{design.print(game)}</span>
           </>
+        ) : game.coverUrl ? (
+          <>
+            <span className="sr-only">{game.title}</span>
+            <img
+              src={game.coverUrl}
+              alt=""
+              loading="lazy"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+            {overArt}
+          </>
         ) : (
           <span className="flex h-full flex-col">
             <strong className="heading line-clamp-3 shrink-0 px-[5cqw] pb-[5cqw] pt-[4.5cqw] text-[10.5cqw]">
@@ -67,7 +78,7 @@ export const GameBox: React.FC<GameBoxProps> = ({ game, rank, overArt, stickers 
         {stickers && (
           <span
             className="absolute right-2 flex flex-col items-end gap-1.5 text-[13px] font-bold leading-none text-night"
-            style={{ top: `${design?.stickerTop ?? (design ? 4 : 22)}cqw` }}
+            style={{ top: `${design?.stickerTop ?? (design || game.coverUrl ? 4 : 22)}cqw` }}
           >
             {stickers}
           </span>

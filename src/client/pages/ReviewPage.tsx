@@ -8,6 +8,7 @@ import {
   type SubmissionEdit,
 } from "../../shared/types";
 import { CreatorAvatar } from "../components/CreatorAvatar";
+import { GameBox } from "../components/GameBox";
 import { PageHeader } from "../components/PageHeader";
 import { api } from "../lib/api";
 import {
@@ -247,11 +248,11 @@ const ReviewCard: React.FC<{
     run(async () => {
       const {
         title, tagline, description, gameUrl, category,
-        moreCategories, thumbnailUrl, handle, displayName, socialUrl,
+        moreCategories, thumbnailUrl, useCover, handle, displayName, socialUrl,
       } = edit;
       const saved = await updateSubmission(id, {
         title, tagline, description, gameUrl, category,
-        moreCategories, thumbnailUrl, handle, displayName, socialUrl,
+        moreCategories, thumbnailUrl, useCover, handle, displayName, socialUrl,
         status: nextStatus,
       });
       setEdit(saved);
@@ -334,16 +335,16 @@ const ReviewCard: React.FC<{
           />
         </div>
         <div>
-          <span className="label">Cover picture</span>
+          <span className="label">Main picture</span>
           {edit.thumbnailUrl ? (
             <img
               src={edit.thumbnailUrl}
-              alt="Cover"
+              alt="Main picture"
               className="mt-1.5 aspect-video w-full bg-void object-cover"
             />
           ) : (
             <p className="mt-1.5 flex aspect-video items-center justify-center bg-night p-5 text-center text-lilac">
-              No cover yet. Use a screenshot below, or pause the video on a good moment.
+              No picture yet. Use a screenshot below, or pause the video on a good moment.
             </p>
           )}
           <button type="button" disabled={busy} onClick={captureCover} className="btn btn-dark mt-3">
@@ -354,7 +355,51 @@ const ReviewCard: React.FC<{
       </div>
 
       <div>
-        <span className="label">Screenshots for the cover</span>
+        <span className="label">On the shelf</span>
+        <div className="mt-1.5 flex flex-wrap items-start gap-x-6 gap-y-4">
+          <div className="w-[190px] shrink-0">
+            <GameBox
+              game={{
+                ...edit,
+                slug: submission.slug ?? "",
+                title: name,
+                coverUrl: edit.useCover ? submission.coverUrl : "",
+              }}
+            />
+          </div>
+          <div className="min-w-0 flex-[1_1_240px]">
+            {submission.coverUrl ? (
+              <>
+                <p className="text-lilac">
+                  The creator sent a cover.{" "}
+                  <a
+                    href={submission.coverUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4 hover:text-sun"
+                  >
+                    Open it full size
+                  </a>
+                </p>
+                <button
+                  type="button"
+                  onClick={() => set("useCover", !edit.useCover)}
+                  className="btn btn-dark mt-3"
+                >
+                  {edit.useCover ? "Use the plain box instead" : "Use the creator’s cover"}
+                </button>
+              </>
+            ) : (
+              <p className="text-lilac">
+                No cover came with this game, so it gets the plain box with the main picture.
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <span className="label">Screenshots for making a cover</span>
         {submission.screenshotUrls.length === 0 ? (
           <p className="mt-1.5 text-lilac">None came with this game.</p>
         ) : (
@@ -374,7 +419,7 @@ const ReviewCard: React.FC<{
                   onClick={() => set("thumbnailUrl", url)}
                   className="btn btn-dark mt-3"
                 >
-                  {edit.thumbnailUrl === url ? "This is the cover" : "Use as the cover"}
+                  {edit.thumbnailUrl === url ? "This is the main picture" : "Use as the main picture"}
                 </button>
               </div>
             ))}
