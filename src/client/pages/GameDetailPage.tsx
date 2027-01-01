@@ -259,12 +259,14 @@ export const GameDetailPage: React.FC = () => {
           </div>
         </aside>
 
-        <section className="min-w-0 lg:col-span-8">
-          <h2 className="heading text-3xl">About this game</h2>
-          <p className="mt-3 max-w-[70ch] whitespace-pre-line text-[17px] leading-relaxed text-lilac">
-            {game.description || game.tagline}
-          </p>
-        </section>
+        {game.description && (
+          <section className="min-w-0 lg:col-span-8">
+            <h2 className="heading text-3xl">About this game</h2>
+            <p className="mt-3 max-w-[70ch] whitespace-pre-line text-[17px] leading-relaxed text-lilac">
+              {game.description}
+            </p>
+          </section>
+        )}
       </div>
 
       {related.length > 0 && (

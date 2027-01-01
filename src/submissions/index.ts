@@ -1,9 +1,12 @@
 import {
   MAX_AVATAR_BYTES,
   MAX_CLIP_BYTES,
+  MAX_DESCRIPTION_LENGTH,
   MAX_PICTURE_BYTES,
   VALID_CATEGORY_IDS,
+  VALID_CONTROL_IDS,
   type GameCategoryId,
+  type GameControl,
   type GameStatus,
   type Submission,
   type SubmittedGame,
@@ -24,7 +27,8 @@ import { readGamePage } from "./gamePage";
  *
  * GET    /games                      approved games
  * GET    /media/:key                 their clips and pictures
- * POST   /submissions                { gameUrl, socialUrl }, returns { id, uploadToken }
+ * POST   /submissions                { gameUrl, socialUrl, description, controls, landscape },
+ *                                    returns { id, uploadToken }
  * PUT    /submissions/:id/avatar     the file itself, with the upload token
  * PUT    /submissions/:id/cover, /screenshot1, /screenshot2   the same
  * PUT    /submissions/:id/video      the same; the submission enters the queue once this is in
@@ -64,6 +68,8 @@ interface Row {
   description: string;
   category: string;
   more_categories: string;
+  controls: string;
+  landscape: number;
   thumbnail_url: string;
   thumbnail_key: string;
   handle: string;
@@ -134,6 +140,16 @@ function readText(value: unknown, name: string, max: number): string {
     throw new RequestError(400, `${name} can be ${max} characters at most.`);
   }
   return text;
+}
+
+function readControls(value: unknown): GameControl[] {
+  if (
+    !Array.isArray(value) ||
+    !value.every((id) => typeof id === "string" && VALID_CONTROL_IDS.has(id))
+  ) {
+    throw new RequestError(400, "Unknown controls.");
+  }
+  return [...new Set(value)];
 }
 
 /** x.com/name, github.com/name, linkedin.com/in/name and so on; otherwise the site's name. */
@@ -237,6 +253,8 @@ function toSubmission(row: Row, origin: string): Submission {
     gameUrl: row.game_url,
     category: row.category as GameCategoryId,
     moreCategories: JSON.parse(row.more_categories),
+    controls: JSON.parse(row.controls),
+    landscape: row.landscape === 1,
     thumbnailUrl: row.thumbnail_key
       ? mediaUrl(origin, row.thumbnail_key)
       : row.thumbnail_url,
@@ -267,6 +285,8 @@ function toGame(row: Row, origin: string): SubmittedGame {
     gameUrl: rest.gameUrl,
     category: rest.category,
     moreCategories: rest.moreCategories,
+    controls: rest.controls,
+    landscape: rest.landscape,
     thumbnailUrl: rest.thumbnailUrl,
     coverUrl: rest.useCover ? rest.coverUrl : "",
     videoUrl: rest.videoUrl,
@@ -286,6 +306,10 @@ async function createSubmission(
   if (body.website) throw new RequestError(400, "Invalid request");
   const gameUrl = readUrl(body.gameUrl, "The game link");
   const socialUrl = readUrl(body.socialUrl, "The social link");
+  // Missing when the form was opened before it asked for these
+  const description = readText(body.description ?? "", "The description", MAX_DESCRIPTION_LENGTH);
+  const controls = readControls(body.controls ?? []);
+  const landscape = body.landscape === true && controls.includes("touch");
 
   const now = Date.now();
   const stale = await env.DB.prepare(
@@ -315,10 +339,22 @@ async function createSubmission(
   const uploadToken = crypto.randomUUID();
   const handle = guessHandle(socialUrl);
   await env.DB.prepare(
-    `INSERT INTO submissions (id, upload_token, game_url, social_url, handle, display_name, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO submissions (id, upload_token, game_url, social_url, handle, display_name,
+       description, controls, landscape, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
   )
-    .bind(id, uploadToken, gameUrl, socialUrl, handle, handle, now)
+    .bind(
+      id,
+      uploadToken,
+      gameUrl,
+      socialUrl,
+      handle,
+      handle,
+      description,
+      JSON.stringify(controls),
+      landscape ? 1 : 0,
+      now,
+    )
     .run();
   // Saves the reviewer typing; the submission is fine without it
   ctx.waitUntil(
@@ -398,12 +434,14 @@ async function updateSubmission(
 
   const title = readText(next.title, "The title", 80);
   const tagline = readText(next.tagline, "The one-line description", 140);
-  const description = readText(next.description, "The description", 2000);
+  const description = readText(next.description, "The description", MAX_DESCRIPTION_LENGTH);
   const displayName = readText(next.displayName, "The creator’s name", 60);
   const handle = normalizeHandle(readText(next.handle, "The handle", 64));
   if (!handle) throw new RequestError(400, "The handle needs 2 to 32 letters or numbers.");
   const gameUrl = readUrl(next.gameUrl, "The game link");
   const socialUrl = readUrl(next.socialUrl, "The social link");
+  const controls = readControls(next.controls);
+  const landscape = next.landscape === true && controls.includes("touch");
   const { category, moreCategories, status, useCover } = next as Record<string, unknown>;
   if (typeof category !== "string" || !VALID_CATEGORY_IDS.has(category)) {
     throw new RequestError(400, "Unknown category.");
@@ -442,7 +480,8 @@ async function updateSubmission(
 
   const updated = await env.DB.prepare(
     `UPDATE submissions SET status = ?, slug = ?, published_at = ?, title = ?, tagline = ?,
-       description = ?, game_url = ?, category = ?, more_categories = ?, thumbnail_url = ?,
+       description = ?, game_url = ?, category = ?, more_categories = ?, controls = ?, landscape = ?,
+       thumbnail_url = ?,
        thumbnail_key = ?, thumbnail_bytes = CASE WHEN ? THEN thumbnail_bytes ELSE 0 END,
        use_cover = ?, handle = ?, display_name = ?, social_url = ?
      WHERE id = ? RETURNING *`,
@@ -457,6 +496,8 @@ async function updateSubmission(
       gameUrl,
       category,
       JSON.stringify([...new Set(moreCategories)].filter((id) => id !== category)),
+      JSON.stringify(controls),
+      landscape ? 1 : 0,
       thumbnailUrl,
       keepsUpload ? row.thumbnail_key : "",
       keepsUpload ? 1 : 0,

@@ -310,6 +310,31 @@
     }
   }
 
+  .pick-shelf-frame {
+    container-type: inline-size;
+    position: relative;
+  }
+
+  /* Halfway down the boxes, which are 4/3 as tall as they are wide */
+  .pick-arrow {
+    --box-width: 156px;
+    display: none;
+    position: absolute;
+    top: calc(var(--box-width) * 2 / 3 - 22px);
+  }
+
+  @media (width >= 40rem) {
+    .pick-arrow {
+      display: inline-flex;
+    }
+  }
+
+  @media (width >= 64rem) {
+    .pick-arrow {
+      --box-width: calc((100cqw - 110px) / 6);
+    }
+  }
+
   /* A game's VHS box. Sizes inside it are in cqw, so they follow the box's width. */
   .game-box {
     container-type: inline-size;
