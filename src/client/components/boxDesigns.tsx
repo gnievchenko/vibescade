@@ -404,6 +404,32 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // Our own drawing: the game's author asks for permission before its pictures are copied
+  rave34: {
+    spine: "bg-gradient-to-b from-[#dfe6ec] to-[#8fa0ae] text-[#10151b]",
+    front: "bg-[#10151b] text-white",
+    art: { top: 0, height: 86.5, crop: { x: 24, y: 0, w: 52 } },
+    print: () => (
+      <>
+        <svg
+          viewBox="0 0 86 46.9"
+          className="absolute left-0"
+          style={areaStyle({ top: 86.5, height: 46.9 })}
+        >
+          <path d="M0 0H86V46.9H0Z" fill="#dfe6ec" />
+          <g fill="none" stroke="#a9b7c3" strokeWidth="4.5">
+            <path d="M8 -4C12 22 44 24 52 60" />
+            <path d="M30 -4C34 16 66 22 76 60" />
+          </g>
+        </svg>
+        <Shape area={{ top: 86.5, height: 1.2 }} className="bg-[#ff5240]" />
+        <Print top={95.5} left={6} size={27} className="font-poster text-[#10151b]">
+          RAVE<span className="text-[#e8311f]">34</span>
+        </Print>
+      </>
+    ),
+  },
+
   // Two worlds on one box: turn it over and the other one is the right way up
   "fall-up": {
     spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",
