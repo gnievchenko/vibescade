@@ -1,6 +1,7 @@
 import {
   MAX_AVATAR_BYTES,
   MAX_CLIP_BYTES,
+  MAX_SCREENSHOT_BYTES,
   VALID_CATEGORY_IDS,
   type GameCategoryId,
   type GameStatus,
@@ -25,6 +26,7 @@ import { readGamePage } from "./gamePage";
  * GET    /media/:key                 their clips and pictures
  * POST   /submissions                { gameUrl, socialUrl }, returns { id, uploadToken }
  * PUT    /submissions/:id/avatar     the file itself, with the upload token
+ * PUT    /submissions/:id/screenshot1, /screenshot2   the same
  * PUT    /submissions/:id/video      the same; the submission enters the queue once this is in
  *
  * With the review password only:
@@ -52,6 +54,8 @@ interface Row {
   social_url: string;
   video_key: string;
   avatar_key: string;
+  screenshot1_key: string;
+  screenshot2_key: string;
   slug: string | null;
   title: string;
   tagline: string;
@@ -73,6 +77,15 @@ const LOGINS_PER_HOUR = 10;
 const MIN_PASSWORD_LENGTH = 12;
 /** Cloudflare's free plan stores 1 GB. */
 const MAX_STORED_BYTES = 900_000_000;
+const MAX_SUBMISSION_BYTES = MAX_CLIP_BYTES + MAX_AVATAR_BYTES + 2 * MAX_SCREENSHOT_BYTES;
+/** Pictures that come in before the clip, and the largest size of each. */
+const PICTURES = {
+  avatar: MAX_AVATAR_BYTES,
+  screenshot1: MAX_SCREENSHOT_BYTES,
+  screenshot2: MAX_SCREENSHOT_BYTES,
+};
+type Picture = keyof typeof PICTURES;
+const isPicture = (kind: string): kind is Picture => Object.hasOwn(PICTURES, kind);
 
 const IMAGE_TYPES: Record<string, string> = {
   "image/jpeg": "image/jpeg",
@@ -226,6 +239,9 @@ function toSubmission(row: Row, origin: string): Submission {
       : row.thumbnail_url,
     videoUrl: mediaUrl(origin, row.video_key),
     avatarUrl: mediaUrl(origin, row.avatar_key),
+    screenshotUrls: [row.screenshot1_key, row.screenshot2_key]
+      .filter(Boolean)
+      .map((key) => mediaUrl(origin, key)),
     handle: row.handle,
     displayName: row.display_name,
     socialUrl: row.social_url,
@@ -267,24 +283,25 @@ async function createSubmission(
 
   const now = Date.now();
   const stale = await env.DB.prepare(
-    "DELETE FROM submissions WHERE status = 'uploading' AND created_at < ? RETURNING avatar_key",
+    `DELETE FROM submissions WHERE status = 'uploading' AND created_at < ?
+     RETURNING avatar_key, screenshot1_key, screenshot2_key`,
   )
     .bind(now - HOUR)
-    .all<{ avatar_key: string }>();
-  ctx.waitUntil(deleteFiles(env, stale.results.map((row) => row.avatar_key)));
+    .all<Pick<Row, "avatar_key" | "screenshot1_key" | "screenshot2_key">>();
+  ctx.waitUntil(deleteFiles(env, stale.results.flatMap((row) => Object.values(row))));
 
   const { allowed } = await checkRateLimit(env.DB, "submit", ip, SUBMISSIONS_PER_DAY, DAY);
   if (!allowed) {
     throw new RequestError(429, "That is a lot of games for one day. Please try again tomorrow.");
   }
-  // Clips still on their way count at full size
+  // Submissions still on their way count at full size
   const stored = await env.DB.prepare(
-    `SELECT COALESCE(SUM(CASE WHEN status = 'uploading' THEN ? ELSE video_bytes END
-       + avatar_bytes + thumbnail_bytes), 0) AS bytes FROM submissions`,
+    `SELECT COALESCE(SUM(CASE WHEN status = 'uploading' THEN ? ELSE video_bytes + avatar_bytes
+       + screenshot1_bytes + screenshot2_bytes + thumbnail_bytes END), 0) AS bytes FROM submissions`,
   )
-    .bind(MAX_CLIP_BYTES)
+    .bind(MAX_SUBMISSION_BYTES)
     .first<{ bytes: number }>();
-  if (stored!.bytes + MAX_CLIP_BYTES + MAX_AVATAR_BYTES > MAX_STORED_BYTES) {
+  if (stored!.bytes + MAX_SUBMISSION_BYTES > MAX_STORED_BYTES) {
     throw new RequestError(503, "We have more games than we can store right now. Please try again in a few days.");
   }
 
@@ -325,10 +342,12 @@ async function receiveUpload(
     .first<Row>();
   if (!row) throw new RequestError(404, "This upload has expired. Please send the form again.");
 
-  if (kind === "avatar") {
-    if (row.avatar_key) throw new RequestError(409, "The picture is already here.");
-    const file = await storeFile(request, env, IMAGE_TYPES, MAX_AVATAR_BYTES);
-    await env.DB.prepare("UPDATE submissions SET avatar_key = ?, avatar_bytes = ? WHERE id = ?")
+  if (isPicture(kind)) {
+    if (row[`${kind}_key`]) throw new RequestError(409, "The picture is already here.");
+    const file = await storeFile(request, env, IMAGE_TYPES, PICTURES[kind]);
+    await env.DB.prepare(
+      `UPDATE submissions SET ${kind}_key = ?, ${kind}_bytes = ? WHERE id = ?`,
+    )
       .bind(file.key, file.bytes, id)
       .run();
   } else {
@@ -396,7 +415,11 @@ async function updateSubmission(
   // The uploaded picture stays unless the reviewer typed another address over it
   const keepsUpload = row.thumbnail_key !== "" && next.thumbnailUrl === current.thumbnailUrl;
   const thumbnailUrl =
-    keepsUpload || !next.thumbnailUrl ? "" : readUrl(next.thumbnailUrl, "The cover picture");
+    keepsUpload || !next.thumbnailUrl
+      ? ""
+      : current.screenshotUrls.includes(next.thumbnailUrl)
+        ? next.thumbnailUrl
+        : readUrl(next.thumbnailUrl, "The cover picture");
 
   let { slug, published_at: publishedAt } = row;
   if (status === "published") {
@@ -511,7 +534,13 @@ async function handleReview(
   }
   if (method === "DELETE" && !action) {
     await env.DB.prepare("DELETE FROM submissions WHERE id = ?").bind(row.id).run();
-    await deleteFiles(env, [row.video_key, row.avatar_key, row.thumbnail_key]);
+    await deleteFiles(env, [
+      row.video_key,
+      row.avatar_key,
+      row.screenshot1_key,
+      row.screenshot2_key,
+      row.thumbnail_key,
+    ]);
     return Response.json({ ok: true });
   }
   throw new RequestError(404, "Not found");
@@ -554,7 +583,7 @@ async function handle(
   if (resource === "submissions") {
     const [id, kind] = rest;
     if (method === "POST" && !id) return createSubmission(request, env, ctx, ip);
-    if (method === "PUT" && (kind === "avatar" || kind === "video")) {
+    if (method === "PUT" && (kind === "video" || isPicture(kind ?? ""))) {
       return receiveUpload(request, env, id, kind);
     }
   }

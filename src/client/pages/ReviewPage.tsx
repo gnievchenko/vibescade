@@ -343,7 +343,7 @@ const ReviewCard: React.FC<{
             />
           ) : (
             <p className="mt-1.5 flex aspect-video items-center justify-center bg-night p-5 text-center text-lilac">
-              No cover yet. Pause the video on a good moment and use it.
+              No cover yet. Use a screenshot below, or pause the video on a good moment.
             </p>
           )}
           <button type="button" disabled={busy} onClick={captureCover} className="btn btn-dark mt-3">
@@ -351,6 +351,35 @@ const ReviewCard: React.FC<{
             Use this moment of the video
           </button>
         </div>
+      </div>
+
+      <div>
+        <span className="label">Screenshots for the cover</span>
+        {submission.screenshotUrls.length === 0 ? (
+          <p className="mt-1.5 text-lilac">None came with this game.</p>
+        ) : (
+          <div className="mt-1.5 grid gap-5 sm:grid-cols-2">
+            {submission.screenshotUrls.map((url, i) => (
+              <div key={url}>
+                <a href={url} target="_blank" rel="noopener noreferrer" title="Open full size">
+                  <img
+                    src={url}
+                    alt={`Screenshot ${i + 1}, opens full size`}
+                    className="aspect-video w-full bg-void object-contain"
+                  />
+                </a>
+                <button
+                  type="button"
+                  disabled={busy || edit.thumbnailUrl === url}
+                  onClick={() => set("thumbnailUrl", url)}
+                  className="btn btn-dark mt-3"
+                >
+                  {edit.thumbnailUrl === url ? "This is the cover" : "Use as the cover"}
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
 
       {textField("title", "Title", 80)}

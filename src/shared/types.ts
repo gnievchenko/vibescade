@@ -118,12 +118,15 @@ export interface Submission extends SubmissionEdit {
   slug: string | null;
   videoUrl: string;
   avatarUrl: string;
+  /** Pictures of the game for making its cover. Only the reviewer sees them. */
+  screenshotUrls: string[];
   createdAt: number;
 }
 
 /** Largest files the submission service stores. */
 export const MAX_CLIP_BYTES = 25_000_000;
 export const MAX_AVATAR_BYTES = 3_000_000;
+export const MAX_SCREENSHOT_BYTES = 10_000_000;
 
 /** What the score counter knows about one game. */
 export interface GameScore {

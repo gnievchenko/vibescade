@@ -492,7 +492,7 @@ export const HomePage: React.FC = () => {
               {!TAKES_SUBMISSIONS
                 ? "Submissions open soon. We are starting with a hand-picked shelf."
                 : IS_DEMO
-                  ? "Send us the link and a gameplay video. No account needed."
+                  ? "Send us the link, a gameplay video and two screenshots. No account needed."
                   : "Send your link, a thumbnail and a short clip. No account needed, reviewed daily."}
             </p>
             <Link to="/submit" className="btn btn-hot mt-6 px-8 text-[22px]">

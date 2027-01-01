@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Film, Loader2, Send, UserRound } from "lucide-react";
-import { MAX_AVATAR_BYTES, MAX_CLIP_BYTES } from "../../shared/types";
+import { Film, Image, Loader2, Send, UserRound } from "lucide-react";
+import { MAX_AVATAR_BYTES, MAX_CLIP_BYTES, MAX_SCREENSHOT_BYTES } from "../../shared/types";
 import { PageHeader } from "../components/PageHeader";
 import { sendSubmission } from "../lib/submissions";
 
@@ -22,6 +22,15 @@ function checkLink(raw: string, name: string): string {
   return link;
 }
 
+function checkImage(file: File, name: string, maxBytes: number) {
+  if (!IMAGE_TYPES.includes(file.type)) {
+    throw new Error(`${name} needs to be a PNG, JPG or WebP file.`);
+  }
+  if (file.size > maxBytes) {
+    throw new Error(`${name} can be ${maxBytes / 1_000_000} MB at most.`);
+  }
+}
+
 function usePreview(file: File | null): string {
   const [url, setUrl] = useState("");
   useEffect(() => {
@@ -33,11 +42,45 @@ function usePreview(file: File | null): string {
   return url;
 }
 
+const ScreenshotPicker: React.FC<{
+  name: string;
+  file: File | null;
+  onPick: (file: File | undefined) => void;
+}> = ({ name, file, onPick }) => {
+  const preview = usePreview(file);
+  return (
+    <label className="relative flex aspect-video cursor-pointer flex-col items-center justify-center border-2 border-dashed border-[#8d63bd] bg-night p-2 text-center focus-within:border-aqua hover:border-sun">
+      {preview ? (
+        <>
+          <img src={preview} alt="" className="absolute inset-0 h-full w-full object-contain" />
+          <span className="absolute inset-x-0 bottom-0 bg-ink/85 py-1 font-semibold">Change</span>
+        </>
+      ) : (
+        <>
+          <Image aria-hidden="true" className="h-7 w-7 text-aqua" />
+          <span className="mt-1 font-semibold">{name.split(" ")[0]}</span>
+        </>
+      )}
+      <input
+        type="file"
+        accept={IMAGE_TYPES.join(",")}
+        aria-label={name}
+        className="sr-only"
+        onChange={(e) => {
+          onPick(e.target.files?.[0]);
+          e.target.value = "";
+        }}
+      />
+    </label>
+  );
+};
+
 /** The static site's submit form. A submission shows up only after it is approved. */
 export const SendGamePage: React.FC = () => {
   const [gameUrl, setGameUrl] = useState("");
   const [socialUrl, setSocialUrl] = useState("");
   const [video, setVideo] = useState<File | null>(null);
+  const [screenshots, setScreenshots] = useState<(File | null)[]>([null, null]);
   const [avatar, setAvatar] = useState<File | null>(null);
   const [website, setWebsite] = useState(""); // honeypot
   const [progress, setProgress] = useState<number | null>(null);
@@ -66,14 +109,28 @@ export const SendGamePage: React.FC = () => {
   const pickAvatar = (file: File | undefined) => {
     if (!file) return;
     setAvatar(null);
-    if (!IMAGE_TYPES.includes(file.type)) {
-      return setError("The profile picture needs to be a PNG, JPG or WebP file.");
+    try {
+      checkImage(file, "The profile picture", MAX_AVATAR_BYTES);
+      setError("");
+      setAvatar(file);
+    } catch (err) {
+      setError((err as Error).message);
     }
-    if (file.size > MAX_AVATAR_BYTES) {
-      return setError("The profile picture can be 3 MB at most.");
+  };
+
+  const setScreenshot = (index: number, file: File | null) =>
+    setScreenshots((now) => now.map((old, i) => (i === index ? file : old)));
+
+  const pickScreenshot = (index: number, file: File | undefined) => {
+    if (!file) return;
+    setScreenshot(index, null);
+    try {
+      checkImage(file, "The screenshot", MAX_SCREENSHOT_BYTES);
+      setError("");
+      setScreenshot(index, file);
+    } catch (err) {
+      setError((err as Error).message);
     }
-    setError("");
-    setAvatar(file);
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -86,8 +143,13 @@ export const SendGamePage: React.FC = () => {
         socialUrl: checkLink(socialUrl, "Your social link"),
       };
       if (!video) throw new Error("Add a gameplay video first.");
+      const shots = screenshots.filter((file) => file !== null);
+      if (shots.length < 2) throw new Error("Add two screenshots of the game first.");
       setProgress(0);
-      await sendSubmission({ ...links, website, video, avatar }, setProgress);
+      await sendSubmission(
+        { ...links, website, video, screenshots: shots, avatar },
+        setProgress,
+      );
       setSent(true);
       window.scrollTo(0, 0);
     } catch (err) {
@@ -117,6 +179,7 @@ export const SendGamePage: React.FC = () => {
                 setSent(false);
                 setGameUrl("");
                 setVideo(null);
+                setScreenshots([null, null]);
               }}
             >
               Send another game
@@ -209,6 +272,24 @@ export const SendGamePage: React.FC = () => {
           </p>
         </div>
 
+        <fieldset aria-describedby="screenshot-tips">
+          <legend className="label">Two screenshots</legend>
+          <div className="mt-1.5 grid grid-cols-2 gap-3 sm:gap-5">
+            {screenshots.map((file, i) => (
+              <ScreenshotPicker
+                key={i}
+                name={i === 0 ? "First screenshot" : "Second screenshot"}
+                file={file}
+                onPick={(picked) => pickScreenshot(i, picked)}
+              />
+            ))}
+          </div>
+          <p id="screenshot-tips" className="mt-2 text-lilac">
+            We use these to make the cover of your game’s box. Pick two different moments that show
+            the game at its best, as large as you have them. PNG, JPG or WebP, up to 10 MB each.
+          </p>
+        </fieldset>
+
         <div>
           <label htmlFor="social-link" className="label">
             Your social link
@@ -272,7 +353,8 @@ export const SendGamePage: React.FC = () => {
 
         <div className="space-y-4">
           <p className="text-lilac">
-            By sending this in, you agree that we can show the video and picture on Vibescade.
+            By sending this in, you agree that we can show the video and pictures on Vibescade
+            and use them to make your game’s cover.
           </p>
           <button type="submit" disabled={sending} className="btn btn-hot min-h-[50px] px-7 text-[20px]">
             {sending ? (

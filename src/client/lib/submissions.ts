@@ -37,14 +37,14 @@ function upload(
   path: string,
   file: File,
   uploadToken: string,
-  onProgress?: (percent: number) => void,
+  onProgress: (sentBytes: number) => void,
 ): Promise<void> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", `${SUBMISSIONS_URL}${path}`);
     xhr.setRequestHeader("Content-Type", file.type);
     xhr.setRequestHeader("X-Upload-Token", uploadToken);
-    xhr.upload.onprogress = (e) => onProgress?.(Math.round((e.loaded / e.total) * 100));
+    xhr.upload.onprogress = (e) => onProgress(Math.min(e.loaded, file.size));
     xhr.onerror = () => reject(new Error(OFFLINE));
     xhr.onload = () => {
       if (xhr.status < 300) return resolve();
@@ -66,11 +66,12 @@ export async function sendSubmission(
     socialUrl: string;
     website: string;
     video: File;
+    screenshots: File[];
     avatar: File | null;
   },
   onProgress: (percent: number) => void,
 ): Promise<void> {
-  const { gameUrl, socialUrl, website, video, avatar } = form;
+  const { gameUrl, socialUrl, website, video, screenshots, avatar } = form;
   const { id, uploadToken } = await request<{ id: string; uploadToken: string }>(
     "/submissions",
     {
@@ -79,9 +80,20 @@ export async function sendSubmission(
       body: JSON.stringify({ gameUrl, socialUrl, website }),
     },
   );
-  if (avatar) await upload(`/submissions/${id}/avatar`, avatar, uploadToken);
   // The clip goes last: its arrival puts the game in the review queue
-  await upload(`/submissions/${id}/video`, video, uploadToken, onProgress);
+  const files: [string, File][] = [
+    ...(avatar ? [["avatar", avatar] as [string, File]] : []),
+    ...screenshots.map((file, i): [string, File] => [`screenshot${i + 1}`, file]),
+    ["video", video],
+  ];
+  const total = files.reduce((sum, [, file]) => sum + file.size, 0);
+  let done = 0;
+  for (const [kind, file] of files) {
+    await upload(`/submissions/${id}/${kind}`, file, uploadToken, (sent) =>
+      onProgress(Math.round(((done + sent) / total) * 100)),
+    );
+    done += file.size;
+  }
 }
 
 function getToken(): string {
