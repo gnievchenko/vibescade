@@ -30,7 +30,7 @@ const HILLS = [
 ];
 
 /** How much of its height a hill gains and loses as it bobs. */
-const BOB = 0.4;
+const BOB = 0.2;
 /** The bobbing is slow enough to look smooth at 30 frames a second. */
 const FRAME_MS = 1000 / 30;
 
@@ -59,11 +59,11 @@ const ACROSS = HILLS.map((hill) =>
 
 /** Where the ground's points land in the drawing at a given second, row by row. */
 const groundAt = (seconds: number) => {
-  // Each hill takes 10 to 14 seconds to rise and sink, and every other one starts by sinking
+  // Each hill takes 20 to 28 seconds to rise and sink, and every other one starts by sinking
   const swell = HILLS.map(
-    (_, i) => 1 + (i % 2 ? -BOB : BOB) * Math.sin(seconds * (0.45 + 0.02 * ((i * 5) % 9))),
+    (_, i) => 1 + (i % 2 ? -BOB : BOB) * Math.sin(seconds * (0.225 + 0.01 * ((i * 5) % 9))),
   );
-  const ripple = Math.cos(seconds * 0.5);
+  const ripple = Math.cos(seconds * 0.25);
   return GROUND.map(({ depth, scale, y, lift, hills }) =>
     COLUMNS.map((x, column) => {
       let height = ripple * (3 * Math.sin(x / 41 + depth * 9) + 2 * Math.sin(x / 23 - depth * 14));
