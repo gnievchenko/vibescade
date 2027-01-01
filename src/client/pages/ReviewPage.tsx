@@ -7,9 +7,11 @@ import {
   type Submission,
   type SubmissionEdit,
 } from "../../shared/types";
+import { CommentReview } from "../components/CommentReview";
 import { CreatorAvatar } from "../components/CreatorAvatar";
 import { GameBox } from "../components/GameBox";
 import { PageHeader } from "../components/PageHeader";
+import { ACCOUNTS_URL } from "../lib/account";
 import { api } from "../lib/api";
 import {
   deleteSubmission,
@@ -32,7 +34,7 @@ const TABS: { status: GameStatus; label: string; empty: string }[] = [
 export const ReviewPage: React.FC = () => {
   const [signedIn, setSignedIn] = useState(isSignedIn);
   const [submissions, setSubmissions] = useState<Submission[] | null>(null);
-  const [tab, setTab] = useState<GameStatus>("pending");
+  const [tab, setTab] = useState<GameStatus | "comments">("pending");
   const [message, setMessage] = useState("");
 
   const handleError = useCallback((err: unknown) => {
@@ -64,7 +66,7 @@ export const ReviewPage: React.FC = () => {
 
   return (
     <div className="mx-auto max-w-[1000px] space-y-7 px-5 py-10">
-      <PageHeader title="Review games" intro="Only games you approve show up on the site.">
+      <PageHeader title="Review" intro="Only games you approve show up on the site. Comments show right away.">
         <button
           type="button"
           className="btn btn-dark"
@@ -95,6 +97,19 @@ export const ReviewPage: React.FC = () => {
             <span>{submissions?.filter((item) => item.status === status).length ?? ""}</span>
           </button>
         ))}
+        {ACCOUNTS_URL && (
+          <button
+            type="button"
+            aria-pressed={tab === "comments"}
+            onClick={() => {
+              setTab("comments");
+              setMessage("");
+            }}
+            className={`chip ${tab === "comments" ? "chip-on" : ""}`}
+          >
+            Comments
+          </button>
+        )}
       </div>
 
       {message && (
@@ -103,7 +118,9 @@ export const ReviewPage: React.FC = () => {
         </p>
       )}
 
-      {!submissions ? (
+      {tab === "comments" ? (
+        <CommentReview onError={handleError} />
+      ) : !submissions ? (
         !message && <Loader2 aria-label="Loading" className="h-7 w-7 animate-spin text-aqua" />
       ) : shown.length === 0 ? (
         <p className="panel p-10 text-center text-lilac">

@@ -2,6 +2,7 @@ import React from "react";
 import { ExternalLink } from "lucide-react";
 import type { GameItem } from "../../shared/types";
 import { getPlayUrl, IS_DEMO } from "../lib/demoMode";
+import { recordLaunch } from "../lib/myGames";
 import { countPlay } from "../lib/scores";
 
 /** Opens the game in a new tab and counts the play. The full site counts it in the redirect. */
@@ -14,6 +15,7 @@ export const PlayLink: React.FC<{
 }> = ({ game, onPlay, children, ...rest }) => {
   const handlePlay = () => {
     if (IS_DEMO) countPlay(game.slug);
+    recordLaunch(game.slug);
     onPlay?.();
   };
   return (

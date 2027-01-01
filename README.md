@@ -24,7 +24,7 @@ Local admin passphrase (configured in `.dev.vars`): `vibescade-admin`
 
 ## Public Site (GitHub Pages)
 
-A static version that links out to games hosted by their creators. Two small services on Cloudflare stand in for a server: a score counter, which feeds the rankings, and a submission service (both below).
+A static version that links out to games hosted by their creators. Three small services on Cloudflare stand in for a server: a score counter, which feeds the rankings, a submission service, and an accounts service for sign-in and comments (all below).
 
 To add a game, add an entry to `catalog/games.json`. `curated` at the top of the file lists, by `slug` and in order, the games in the carousel at the top of the homepage; put a new one first. The Featured view opens with them in the same order. `thumbnailUrl` can point at the creator's own preview image, or at a file in `catalog/public/`. `videoUrl` can be empty. `category` is the main category, and `moreCategories` (optional) lists any others the game should also show up under. A creator's `websiteUrl` is their own site, never the game's; leave it empty if they have none. `avatarUrl` is their public profile picture; initials show if it stops loading. `xVideoPostId` (optional) plays the video from that X post on the game page. `tags` (optional) lists words people might search for that the text does not say, such as "military" or "sled"; categories and common themes like army, shooter or snow are matched in `src/shared/search.ts`. `pickNote` (optional) says in one sentence why a game is a staff pick, and shows under its box on the staff picks shelf. `collections` names the themed shelves and the games on each, five to a shelf. One of them sits above the full catalogue and the rest below it; the next one in the list moves up every Monday. `controls` (optional) lists what a game plays with (`keyboard`, `mouse`, `touch`, `gamepad`); only games with `touch` show under "Mobile-friendly". `landscape` (optional) marks games that need a phone held sideways. `thumbnailPosition` (optional) picks which part of a wide image shows on the box art. A new game comes in the plain house box; to give it packaging of its own, add a design under its `slug` in `src/client/components/boxDesigns.tsx`.
 
@@ -58,6 +58,23 @@ VITE_SUBMISSIONS_URL=http://localhost:8789 npm run dev:demo      # site that use
 To deploy a change: `npx wrangler d1 migrations apply vibescade-submissions --remote -c submissions/wrangler.jsonc` if there is a new migration, then `npm run deploy:submissions`. Set the password with `npx wrangler secret put REVIEW_PASSWORD -c submissions/wrangler.jsonc`.
 
 `.github/workflows/demo.yml` deploys it on every push to `main` once **Settings > Pages > Source** is set to **GitHub Actions**. Pages needs a public repository on the GitHub Free plan.
+
+### Accounts and comments
+
+`src/accounts/index.ts` is a fourth Worker, with its own D1 database (`accounts/`). People can sign in with Google to keep their favourites on every device and to comment. It asks Google for nothing but an account ID and stores a hash of it, so there are no names or email addresses. Comments show right away; the Comments tab at `/#/review` lists reported ones first, and can delete a comment or block its writer. It checks the review sign-in with the submissions service, so the review password stays there.
+
+Recently played games and favourites work without an account, in the visitor's browser (`src/client/lib/myGames.ts`). Signing in adds the browser's favourites to the account. If the service is down, sign-in and comments are hidden and the rest of the site still works. `/#/privacy` says what is stored: update it when that changes.
+
+```bash
+npm run dev:submissions                                          # needed for the review page only
+npm run dev:accounts                                             # service on http://localhost:8790, with a stand-in for Google
+VITE_ACCOUNTS_URL=http://localhost:8790 VITE_SUBMISSIONS_URL=http://localhost:8789 npm run dev:demo
+```
+
+To set it up: create the database with `npx wrangler d1 create vibescade-accounts` and put its id in `accounts/wrangler.jsonc`. In Google Cloud, create an OAuth client of type "Web application" with the redirect address `https://accounts.vibescade.com/callback`. Put its client ID in `vars` as `GOOGLE_CLIENT_ID`, and set the secret with `npx wrangler secret put GOOGLE_CLIENT_SECRET -c accounts/wrangler.jsonc`.
+
+To deploy a change: `npx wrangler d1 migrations apply vibescade-accounts --remote -c accounts/wrangler.jsonc` if there is a new migration, then `npm run deploy:accounts`.
+
 
 `demo/data.json` holds invented sample games for local development of the full site (`npm run seed:local`).
 

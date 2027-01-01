@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "react-router-dom";
+import { ACCOUNTS_URL } from "../lib/account";
 import { HAS_SCORES, IS_DEMO } from "../lib/demoMode";
 import { Logo } from "./Logo";
 
@@ -41,6 +42,7 @@ const SECTIONS: { title: string; links: FooterLink[] }[] = [
       { to: "/about", label: "What is Vibescade?" },
       { to: "/about#makers", label: "Who makes the games" },
       ...(HAS_SCORES ? [{ to: "/about#rankings", label: "How rankings work" }] : []),
+      ...(ACCOUNTS_URL ? [{ to: "/privacy", label: "Privacy" }] : []),
     ],
   },
 ];

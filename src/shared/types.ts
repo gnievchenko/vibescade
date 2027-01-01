@@ -230,3 +230,23 @@ export function formatCompactNumber(value: number): string {
   }
   return String(value);
 }
+
+/** A comment on a game's page. */
+export interface GameComment {
+  id: string;
+  nickname: string;
+  body: string;
+  createdAt: number;
+  /** Written by the visitor who is looking. */
+  mine: boolean;
+}
+
+/** A comment as the review page shows it. */
+export interface ReviewComment {
+  id: string;
+  slug: string;
+  nickname: string;
+  body: string;
+  createdAt: number;
+  reports: number;
+}

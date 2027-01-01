@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { PageHeader } from "../components/PageHeader";
+import { ACCOUNTS_URL } from "../lib/account";
 import { HAS_SCORES } from "../lib/demoMode";
 
 const LINK = "font-semibold underline underline-offset-4 hover:text-sun";
@@ -52,6 +53,23 @@ export const AboutPage: React.FC = () => {
           Submit a game
         </Link>
       </Section>
+
+      {ACCOUNTS_URL && (
+        <Section id="accounts" title="Accounts and comments">
+          <p>
+            You can play, upvote and star games without an account. Sign in with Google to find your
+            starred games on any device, and to comment.
+          </p>
+          <p>
+            Comments show right away. If one is unkind or spam, press Report under it and we will
+            look at it. The{" "}
+            <Link to="/privacy" className={LINK}>
+              privacy page
+            </Link>{" "}
+            says what we keep.
+          </p>
+        </Section>
+      )}
 
       {HAS_SCORES && (
         <Section id="rankings" title="How rankings work">

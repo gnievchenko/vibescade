@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigationType, useSearchParams } from "react-router-dom";
-import { Compass, Flame, LayoutGrid, Smartphone, Sparkles, Star, X } from "lucide-react";
+import { Link, useLocation, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
+import { Compass, Dices, Flame, LayoutGrid, Smartphone, Sparkles, Star, X } from "lucide-react";
 import {
   GAME_CATEGORIES,
   getCategoryMeta,
@@ -12,11 +12,13 @@ import {
 import { HAS_SCORES, IS_DEMO, TAKES_SUBMISSIONS } from "../lib/demoMode";
 import { sortGames } from "../../shared/ranking";
 import { api } from "../lib/api";
+import { useMyGames } from "../lib/myGames";
 import { scoresReachable } from "../lib/scores";
 import { CategoryIcon } from "../components/CategoryIcon";
 import { GameCard } from "../components/GameCard";
 import { HeroCarousel } from "../components/HeroCarousel";
 import { RankingsPanel } from "../components/RankingsPanel";
+import { KeepFavouritesNote } from "../components/SignIn";
 import { MiniShelf } from "../components/MiniShelf";
 import { hasSavedPlace } from "../components/ScrollToTop";
 import { SearchForm } from "../components/SearchForm";
@@ -224,6 +226,23 @@ export const HomePage: React.FC = () => {
       .slice(0, 4)
       .map((game) => game.slug),
   );
+
+  const myGames = useMyGames();
+  const findGames = (slugs: string[]) =>
+    slugs.flatMap((slug) => homeData?.hottest.find((game) => game.slug === slug) ?? []);
+  const recentGames = findGames(myGames.recent).slice(0, 5);
+  const favouriteGames = findGames(myGames.favourites);
+
+  const navigate = useNavigate();
+  /** Opens the page of a random game: one not played lately, and on a phone one that works there. */
+  const surprise = () => {
+    const all = homeData?.hottest ?? [];
+    const onTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    const playable = onTouch ? all.filter(playsOnPhone) : all;
+    const fresh = playable.filter((game) => !myGames.recent.includes(game.slug));
+    const pool = [fresh, playable, all].find((games) => games.length > 0);
+    if (pool) navigate(`/games/${pool[Math.floor(Math.random() * pool.length)].slug}`);
+  };
 
   // The static site knows every game, so it can leave out categories with nothing in them
   const categories = GAME_CATEGORIES.filter(
@@ -433,14 +452,18 @@ export const HomePage: React.FC = () => {
 
       {picks.length > 0 && (
         <section className="mx-auto max-w-[1280px] px-5 pb-7 pt-4">
-          <div className="mb-3 flex items-baseline justify-between gap-4">
-            <h2 className="heading text-[clamp(26px,2.6vw,34px)]">Our picks</h2>
+          <div className="mb-3 flex items-center gap-6">
+            <h2 className="heading mr-auto text-[clamp(26px,2.6vw,34px)]">Our picks</h2>
             <button
               type="button"
               onClick={() => shelfRef.current?.scrollIntoView()}
-              className="-my-2 min-h-11 font-semibold underline underline-offset-4 hover:text-sun"
+              className="hidden min-h-11 font-semibold underline underline-offset-4 hover:text-sun sm:block"
             >
               See all games
+            </button>
+            <button type="button" onClick={surprise} className="btn btn-sun px-4">
+              <Dices aria-hidden="true" className="h-5 w-5" />
+              Surprise me
             </button>
           </div>
           <div className="pick-shelf">
@@ -448,6 +471,18 @@ export const HomePage: React.FC = () => {
               <StaffPick key={game.id} game={game} isNew={newSlugs.has(game.slug)} />
             ))}
           </div>
+        </section>
+      )}
+
+      {recentGames.length + favouriteGames.length > 0 && (
+        <section className="mx-auto grid max-w-[1280px] gap-x-11 gap-y-7 px-5 pb-7 lg:grid-cols-2">
+          {recentGames.length > 0 && <MiniShelf title="Recently played" games={recentGames} />}
+          {favouriteGames.length > 0 && (
+            <div className="min-w-0">
+              <MiniShelf title="Your favourites" games={favouriteGames} />
+              <KeepFavouritesNote />
+            </div>
+          )}
         </section>
       )}
 

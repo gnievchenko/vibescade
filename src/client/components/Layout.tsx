@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { CircleUserRound, Menu, X } from "lucide-react";
+import { useAccount } from "../lib/account";
 import { HAS_SCORES } from "../lib/demoMode";
+import { EnjoyedPrompt } from "./EnjoyedPrompt";
 import { Footer } from "./Footer";
 import { Logo } from "./Logo";
 import { SearchForm } from "./SearchForm";
@@ -33,6 +35,9 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     ["/creators", "Creators"],
     ["/about", "About"],
   ];
+
+  const account = useAccount().state;
+  const accountLabel = account === "in" ? "Your account" : account === "out" ? "Sign in" : "";
 
   const navLinkClass = (path: string) => {
     const active =
@@ -67,12 +72,24 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             ))}
           </nav>
 
-          <Link
-            to="/submit"
-            className="btn btn-hot shrink-0 whitespace-nowrap px-3 text-[15px] md:justify-self-end md:px-5 md:text-base"
-          >
-            Submit a game
-          </Link>
+          <div className="flex shrink-0 items-center gap-4 md:justify-self-end">
+            {accountLabel && (
+              <Link
+                to="/account"
+                aria-label={accountLabel}
+                className="hidden min-h-11 items-center gap-2 whitespace-nowrap font-semibold hover:text-sun md:flex"
+              >
+                <CircleUserRound aria-hidden="true" className="h-6 w-6" />
+                {account === "out" && <span className="hidden lg:inline">Sign in</span>}
+              </Link>
+            )}
+            <Link
+              to="/submit"
+              className="btn btn-hot whitespace-nowrap px-3 text-[15px] md:px-5 md:text-base"
+            >
+              Submit a game
+            </Link>
+          </div>
 
           <button
             type="button"
@@ -100,6 +117,15 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 {label}
               </Link>
             ))}
+            {accountLabel && (
+              <Link
+                to="/account"
+                onClick={() => setMenuOpen(false)}
+                className={navLinkClass("/account")}
+              >
+                {accountLabel}
+              </Link>
+            )}
             <SearchForm className="mt-4" />
           </nav>
         )}
@@ -108,6 +134,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <main className="flex-1">{children}</main>
 
       <Footer />
+      <EnjoyedPrompt />
     </div>
   );
 };

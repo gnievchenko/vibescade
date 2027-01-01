@@ -18,7 +18,9 @@
     "dev:scores": "wrangler d1 migrations apply vibescade-scores --local -c scores/wrangler.jsonc && wrangler dev -c scores/wrangler.jsonc --port 8788 --var ALLOWED_ORIGINS:http://localhost:5173",
     "deploy:scores": "wrangler deploy -c scores/wrangler.jsonc",
     "dev:submissions": "wrangler d1 migrations apply vibescade-submissions --local -c submissions/wrangler.jsonc && wrangler dev -c submissions/wrangler.jsonc --port 8789 --local-upstream localhost:8789 --upstream-protocol http --var ALLOWED_ORIGINS:http://localhost:5173 --var REVIEW_PASSWORD:vibescade-review",
-    "deploy:submissions": "wrangler deploy -c submissions/wrangler.jsonc"
+    "deploy:submissions": "wrangler deploy -c submissions/wrangler.jsonc",
+    "dev:accounts": "wrangler d1 migrations apply vibescade-accounts --local -c accounts/wrangler.jsonc && (node scripts/fake-google.mjs & wrangler dev -c accounts/wrangler.jsonc --port 8790 --local-upstream localhost:8790 --upstream-protocol http --var SITE_URL:http://localhost:5173 --var ALLOWED_ORIGINS:http://localhost:5173 --var GOOGLE_CLIENT_ID:local --var GOOGLE_CLIENT_SECRET:local --var FAKE_GOOGLE_URL:http://localhost:8791 --var CATALOG_URLS:http://localhost:8791/games.json; kill %1)",
+    "deploy:accounts": "wrangler deploy -c accounts/wrangler.jsonc"
   },
   "dependencies": {
     "hono": "^4.7.0",
