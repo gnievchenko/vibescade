@@ -430,6 +430,28 @@ export const BOX_DESIGNS: Record<string, BoxDesign> = {
     ),
   },
 
+  // The creator's team picture and logo, over the logo's own stripes
+  "gruby-na-bramke": {
+    spine: "bg-gradient-to-b from-[#e5484a] via-[#e39a2d] to-[#4fb8a5] text-[#3b262e]",
+    front: "bg-[#f6e9c0]",
+    art: { top: 0, height: 85, crop: { x: 35.5, y: 8, w: 52.5 } },
+    print: () => (
+      <>
+        <Shape area={{ top: 85, height: 1.6 }} className="bg-[#3b262e]" />
+        <Shape area={{ top: 86.6, height: 1.6 }} className="bg-[#e5484a]" />
+        <Shape area={{ top: 88.2, height: 1.6 }} className="bg-[#e39a2d]" />
+        <Shape area={{ top: 89.8, height: 1.6 }} className="bg-[#4fb8a5]" />
+        <img
+          src="thumbnails/gruby-na-bramke-logo.webp"
+          alt=""
+          loading="lazy"
+          className="absolute max-w-none"
+          style={areaStyle({ top: 83, left: 14, width: 59, height: 48.4 })}
+        />
+      </>
+    ),
+  },
+
   // Two worlds on one box: turn it over and the other one is the right way up
   "fall-up": {
     spine: "bg-gradient-to-b from-[#2ee6e6] to-[#ff6ad5] text-night",

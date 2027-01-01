@@ -1,5 +1,5 @@
 {
-  "curated": ["rave34", "low-sun", "white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000"],
+  "curated": ["gruby-na-bramke", "rave34", "low-sun", "white-hot", "sanki-90", "no-flat-ground", "tordam", "jet-stream-3000"],
   "collections": [
     { "title": "The Cold Bore campaign", "games": ["cold-bore", "hot-run", "backwater", "danger-close", "white-hot"] },
     { "title": "Feet off the ground", "games": ["thirty-floors-up", "alpine-viper", "jet-stream-3000", "danger-close", "white-hot"] },
@@ -21,7 +21,7 @@
       "id": "wyzga",
       "handle": "wyzga",
       "displayName": "Dariusz Wyżga",
-      "bio": "Made Sanki ’90, a sledding game set among the Polish apartment blocks of the 1990s.",
+      "bio": "Made Sanki ’90 and Gruby na bramkę, games set among the Polish apartment blocks of the 1990s and 2000s.",
       "socialUrl": "https://x.com/wyzga",
       "websiteUrl": "https://wyzga.com/",
       "avatarUrl": "https://pbs.twimg.com/profile_images/2079272166147727360/mlP1uJBg_400x400.jpg"
@@ -270,6 +270,22 @@
       "landscape": true,
       "addedAt": "2026-12-30",
       "xVideoPostId": "2137504162640499110"
+    },
+    {
+      "slug": "gruby-na-bramke",
+      "title": "Gruby na bramkę",
+      "tagline": "Three-a-side football on a Polish housing estate, around the year 2000.",
+      "pickNote": "Backyard football between Polish tower blocks, by the maker of Sanki ’90. The goal can be two backpacks.",
+      "description": "Six kids, a dog and a worn-out pitch between the blocks. Play three-a-side with keepers, a one-goal free-for-all, free kicks, a one on one against Rudy, or three matches in a row that get tougher. You choose the pitch, the goals and the weather, or skip the football and just walk around the estate.\n\nControls: arrow keys to run, E to sprint, S to pass, A for a lofted pass, W for a through ball, hold D to shoot, Space to jump, V to switch between the side and first-person camera, Esc to pause. Skill moves are on I, J, K and L. Works with a gamepad, and plays by touch on a phone. In English and Polish.",
+      "gameUrl": "https://grubynabramke.com/",
+      "category": "sports",
+      "tags": ["football", "soccer", "gruby na bramke", "goal", "goalkeeper", "kids", "backyard", "street football", "three-a-side", "Poland", "Polish", "90s", "2000s", "retro", "nostalgia"],
+      "creatorId": "wyzga",
+      "thumbnailUrl": "thumbnails/gruby-na-bramke.jpg",
+      "thumbnailPosition": "68% 50%",
+      "videoUrl": "",
+      "controls": ["keyboard", "touch", "gamepad"],
+      "addedAt": "2027-01-01T19:11:00Z"
     },
     {
       "slug": "rave34",
