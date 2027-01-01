@@ -47,7 +47,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   return (
     <div className="flex min-h-screen flex-col">
       <header className="sticky top-0 z-40 bg-dusk">
-        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-2 md:gap-6 md:py-3">
+        <div className="mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:py-3">
           <Link
             to="/"
             onClick={() => window.scrollTo(0, 0)}
@@ -59,7 +59,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             <Logo className="block h-auto w-[137px] max-w-full md:h-7 md:w-auto lg:h-9" />
           </Link>
 
-          <nav className="mr-auto hidden items-center gap-5 whitespace-nowrap md:flex">
+          <nav className="hidden items-center gap-5 whitespace-nowrap md:flex">
             {links.map(([to, label]) => (
               <Link key={to} to={to} className={navLinkClass(to)}>
                 {label}
@@ -69,7 +69,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
 
           <Link
             to="/submit"
-            className="btn btn-hot shrink-0 whitespace-nowrap px-3 text-[15px] md:px-5 md:text-base"
+            className="btn btn-hot shrink-0 whitespace-nowrap px-3 text-[15px] md:justify-self-end md:px-5 md:text-base"
           >
             Submit a game
           </Link>
