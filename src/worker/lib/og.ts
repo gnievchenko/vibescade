@@ -56,6 +56,12 @@ export async function renderSpaWithOg(
         el.setInnerContent(meta.title);
       },
     })
+    // The homepage's own preview tags would otherwise come first and win
+    .on('meta[property^="og:"], meta[name^="twitter:"]', {
+      element(el) {
+        el.remove();
+      },
+    })
     .on("head", {
       element(el) {
         el.append(`\n    ${ogTags}\n`, { html: true });
