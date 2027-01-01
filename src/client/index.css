@@ -100,7 +100,69 @@
     color: var(--color-night);
   }
 
-  /* The music button's cassette */
+  /* The cassette player: a pocket player in the colours of the banner's sunset */
+  .deck {
+    background: linear-gradient(#efe7fb, #b9a6d8 60%, #a08bc4);
+    border: 2px solid var(--color-ink);
+    box-shadow:
+      inset 0 2px 0 #fff,
+      inset 0 -4px 0 #7d679f,
+      6px 6px 0 #150527cc;
+  }
+
+  .deck-grille {
+    background: radial-gradient(circle, var(--color-ink) 1.6px, #0000 2px) 0 0 / 7px 7px;
+  }
+
+  .deck-window {
+    border: 3px solid var(--color-ink);
+    background: #0b0418;
+    box-shadow: inset 0 3px 8px #000;
+  }
+
+  .deck-glass {
+    border: 3px solid var(--color-ink);
+    background: linear-gradient(112deg, #fff5 0 12%, #fff0 30% 60%, #fff3 61% 68%, #fff0 69%);
+  }
+
+  .deck-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    height: 40px;
+    border: 2px solid var(--color-ink);
+    background: var(--color-panel);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 0 var(--color-ink);
+  }
+
+  .deck-key:hover:not(:disabled) {
+    color: var(--color-sun);
+  }
+
+  .deck-key:active:not(:disabled),
+  .deck-key-down {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--color-ink);
+  }
+
+  .deck-key:disabled {
+    color: #b9a3d6;
+  }
+
+  .deck-key-play:not(:disabled) {
+    background: var(--color-hot);
+    color: var(--color-night);
+  }
+
+  .deck-key-play:hover:not(:disabled) {
+    color: var(--color-night);
+    filter: brightness(1.12);
+  }
+
   .reel {
     transform-box: fill-box;
     transform-origin: center;
@@ -475,6 +537,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .reel-on {
     animation: reel 4s linear infinite;
+  }
+
+  .tape-slides {
+    transition:
+      left 0.22s ease-out,
+      top 0.22s ease-out,
+      translate 0.22s ease-out;
   }
 
   .vhs {

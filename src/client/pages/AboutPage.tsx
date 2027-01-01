@@ -75,7 +75,7 @@ export const AboutPage: React.FC = () => {
 
       <Section id="music" title="Music">
         <p>
-          The cassette plays{" "}
+          The cassette player plays{" "}
           <a
             href="https://opengameart.org/content/eyeless-retrowave"
             target="_blank"
