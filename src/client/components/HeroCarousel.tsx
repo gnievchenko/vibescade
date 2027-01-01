@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import type { GameItem } from "../../shared/types";
+import { HERO_WORDMARK_ID } from "../lib/useTravelingLogo";
 import { ControlsNote } from "./ControlsNote";
-import { Logo } from "./Logo";
+import { Logo, LogoTagline } from "./Logo";
 import { PlayLink } from "./PlayLink";
 import { HERO_GRID, SunsetScene } from "./SunsetScene";
 
@@ -15,15 +16,22 @@ const prefersReducedMotion = () =>
 
 /** The banner at the top of the homepage: the logo, and the hand-picked games in a carousel. */
 export const HeroCarousel: React.FC<{ games: GameItem[] }> = ({ games }) => (
-  <section className="relative overflow-hidden bg-dusk">
+  <section className="relative overflow-x-clip bg-dusk">
     <SunsetScene />
 
     <div className={`${HERO_GRID} relative items-center gap-y-5 pb-4 pt-[43px] sm:pt-14 lg:py-4`}>
-      <h1 id="hero-logo" className="lg:-mt-[5px]">
-        <Logo
-          tagline="the internet’s weirdest little arcade"
-          className="mx-auto block w-full max-w-[270px] sm:max-w-[400px] lg:max-w-[416px]"
-        />
+      <h1 className="lg:-mt-[5px]">
+        <div className="relative mx-auto w-full max-w-[270px] sm:max-w-[400px] lg:max-w-[416px]">
+          {/* Where the wordmark sits above the tagline, as shares of the tagline's box */}
+          <div className="absolute left-[3%] top-[4.65%] w-[94%]">
+            <div id={HERO_WORDMARK_ID} className="pointer-events-none relative">
+              <Logo className="block h-auto w-full" />
+            </div>
+          </div>
+          <LogoTagline className="relative block w-full">
+            the internet’s weirdest little arcade
+          </LogoTagline>
+        </div>
       </h1>
 
       {games.length > 0 && <Carousel games={games} />}

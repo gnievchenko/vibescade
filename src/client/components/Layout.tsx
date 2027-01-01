@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { HAS_SCORES } from "../lib/demoMode";
+import { useTravelingLogo } from "../lib/useTravelingLogo";
 import { EnjoyedPrompt } from "./EnjoyedPrompt";
 import { Footer } from "./Footer";
 import { Logo } from "./Logo";
@@ -13,21 +14,10 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
   const [menuOpen, setMenuOpen] = useState(false);
   useEffect(() => setMenuOpen(false), [location]);
 
-  // The homepage starts with a large logo, so the small one waits until that has scrolled
-  // under the header. Search results have no large logo.
+  // The homepage starts with a large logo, which travels into the small one's place as the
+  // page scrolls. Search results have no large logo.
   const hasHero = location.pathname === "/" && !new URLSearchParams(location.search).get("q");
-  const [pastHero, setPastHero] = useState(false);
-  useEffect(() => {
-    setPastHero(false);
-    const heroLogo = hasHero && document.getElementById("hero-logo");
-    if (!heroLogo) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setPastHero(!entry.isIntersecting),
-      { rootMargin: "-60px 0px 0px" },
-    );
-    observer.observe(heroLogo);
-    return () => observer.disconnect();
-  }, [hasHero]);
+  const { slotRef, arriving } = useTravelingLogo(hasHero, menuOpen);
 
   const links = [
     ["/", "Arcade"],
@@ -51,15 +41,14 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
       <header className="sticky top-0 z-40 bg-dusk">
         <div className="relative mx-auto flex max-w-[1280px] items-center gap-3 px-5 py-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-6 md:py-3">
           {/* On phones the music button fills the small logo's place while that waits */}
-          {hasHero && !pastHero && (
+          {hasHero && !arriving && (
             <MusicButton variant="bar" className="absolute left-5 top-2 max-[374px]:[&>span]:hidden md:hidden" />
           )}
           <Link
+            ref={slotRef}
             to="/"
             onClick={() => window.scrollTo(0, 0)}
-            className={`mr-auto min-w-0 transition-[opacity,visibility] duration-200 motion-reduce:transition-none md:shrink-0 ${
-              hasHero && !pastHero ? "invisible opacity-0" : ""
-            }`}
+            className="mr-auto min-w-0 md:shrink-0"
             aria-label="Vibescade home"
           >
             <Logo className="block h-auto w-[137px] max-w-full md:h-7 md:w-auto lg:h-9" />
