@@ -7,7 +7,9 @@ import {
   MAX_AVATAR_BYTES,
   MAX_CLIP_BYTES,
   MAX_PICTURE_BYTES,
+  type GameControl,
 } from "../../shared/types";
+import { ControlsPicker } from "../components/ControlsPicker";
 import { GameBox } from "../components/GameBox";
 import { PageHeader } from "../components/PageHeader";
 import { sendSubmission } from "../lib/submissions";
@@ -185,6 +187,9 @@ const CoverPicker: React.FC<{
 /** The static site's submit form. A submission shows up only after it is approved. */
 export const SendGamePage: React.FC = () => {
   const [gameUrl, setGameUrl] = useState("");
+  const [about, setAbout] = useState("");
+  const [play, setPlay] = useState({ controls: [] as GameControl[], landscape: false });
+  const [howToPlay, setHowToPlay] = useState("");
   const [socialUrl, setSocialUrl] = useState("");
   const [video, setVideo] = useState<File | null>(null);
   const [cover, setCover] = useState<File | null>(null);
@@ -262,12 +267,27 @@ export const SendGamePage: React.FC = () => {
         gameUrl: checkLink(gameUrl, "The game link"),
         socialUrl: checkLink(socialUrl, "Your social link"),
       };
+      if (!about.trim() || !howToPlay.trim()) {
+        throw new Error("Tell players about the game and how to play it first.");
+      }
+      if (play.controls.length === 0) {
+        throw new Error("Pick what people can play the game with first.");
+      }
       if (!video) throw new Error("Add a gameplay video first.");
       const shots = screenshots.filter((file) => file !== null);
       if (shots.length < 2) throw new Error("Add two screenshots of the game first.");
       setProgress(0);
       await sendSubmission(
-        { ...links, website, video, cover, screenshots: shots, avatar },
+        {
+          ...links,
+          ...play,
+          description: `${about.trim()}\n\nControls: ${howToPlay.trim().replace(/^controls:\s*/i, "")}`,
+          website,
+          video,
+          cover,
+          screenshots: shots,
+          avatar,
+        },
         setProgress,
       );
       setSent(true);
@@ -298,6 +318,9 @@ export const SendGamePage: React.FC = () => {
               onClick={() => {
                 setSent(false);
                 setGameUrl("");
+                setAbout("");
+                setPlay({ controls: [], landscape: false });
+                setHowToPlay("");
                 setVideo(null);
                 setCover(null);
                 setScreenshots([null, null]);
@@ -345,6 +368,49 @@ export const SendGamePage: React.FC = () => {
             value={gameUrl}
             onChange={(e) => setGameUrl(e.target.value)}
             placeholder="https://your-game.com"
+            className="field mt-1.5"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="about-game" className="label">
+            About the game
+          </label>
+          <textarea
+            id="about-game"
+            required
+            rows={4}
+            maxLength={1400}
+            aria-describedby="about-tips"
+            value={about}
+            onChange={(e) => setAbout(e.target.value)}
+            className="field mt-1.5"
+          />
+          <p id="about-tips" className="mt-1.5 text-lilac">
+            Two to four sentences: what you do in it, and what there is to unlock, beat or explore.
+            We show this below your site’s one-line description, so please don’t repeat that line.
+          </p>
+        </div>
+
+        <ControlsPicker value={play} onChange={setPlay}>
+          <p className="mt-2 text-lilac">
+            Pick everything that works for the whole game. Games with touch are listed as
+            mobile-friendly.
+          </p>
+        </ControlsPicker>
+
+        <div>
+          <label htmlFor="how-to-play" className="label">
+            How do you play it?
+          </label>
+          <textarea
+            id="how-to-play"
+            required
+            rows={2}
+            maxLength={500}
+            value={howToPlay}
+            onChange={(e) => setHowToPlay(e.target.value)}
+            placeholder="Arrow keys to steer, Space to jump. On a phone, drag to steer."
             className="field mt-1.5"
           />
         </div>

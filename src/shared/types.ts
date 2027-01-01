@@ -17,7 +17,16 @@ export const VALID_CATEGORY_IDS = new Set<string>(
   GAME_CATEGORIES.map((c) => c.id),
 );
 
-export type GameControl = "keyboard" | "mouse" | "touch" | "gamepad";
+export const GAME_CONTROLS = [
+  { id: "keyboard", label: "Keyboard" },
+  { id: "mouse", label: "Mouse or trackpad" },
+  { id: "touch", label: "Touch, on a phone" },
+  { id: "gamepad", label: "Gamepad" },
+] as const;
+
+export type GameControl = (typeof GAME_CONTROLS)[number]["id"];
+
+export const VALID_CONTROL_IDS = new Set<string>(GAME_CONTROLS.map((c) => c.id));
 
 export type GameStatus = "pending" | "published" | "rejected";
 
@@ -90,6 +99,9 @@ export interface SubmittedGame {
   gameUrl: string;
   category: GameCategoryId;
   moreCategories: GameCategoryId[];
+  /** Empty when nobody has said. */
+  controls: GameControl[];
+  landscape: boolean;
   thumbnailUrl: string;
   /** Empty when the game gets a plain box. */
   coverUrl: string;
@@ -111,6 +123,8 @@ export interface SubmissionEdit {
   gameUrl: string;
   category: GameCategoryId;
   moreCategories: GameCategoryId[];
+  controls: GameControl[];
+  landscape: boolean;
   thumbnailUrl: string;
   /** Whether the creator's cover goes on the box. */
   useCover: boolean;
@@ -137,6 +151,8 @@ export interface Submission extends SubmissionEdit {
 export const MAX_CLIP_BYTES = 25_000_000;
 export const MAX_AVATAR_BYTES = 3_000_000;
 export const MAX_PICTURE_BYTES = 10_000_000;
+
+export const MAX_DESCRIPTION_LENGTH = 2000;
 
 /** Size to ask for a cover in: the front of a box is 86 by 133.3 (see boxDesigns.tsx). */
 export const COVER_WIDTH = 1290;
@@ -212,7 +228,7 @@ export const playsOnPhone = (game: Pick<GameItem, "controls">): boolean =>
 export function getControlsLabel(game: Pick<GameItem, "controls">): string {
   const controls = game.controls ?? [];
   if (controls.includes("touch")) return "Phone or computer";
-  const label = controls.includes("gamepad")
+  const label = controls.length > 1 && controls.includes("gamepad")
     ? [controls.slice(0, -1).join(", "), controls.at(-1)].join(" or ")
     : controls.join(" and ");
   return label.charAt(0).toUpperCase() + label.slice(1);
