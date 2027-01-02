@@ -1,6 +1,6 @@
 import React, { useRef, useState, useSyncExternalStore } from "react";
 import { Minus, Pause, Play } from "lucide-react";
-import { ejectTape, insertTape, togglePlay, TRACK, useMusic } from "../lib/music";
+import { ejectTape, insertTape, soundDeck, togglePlay, TRACK, useMusic } from "../lib/music";
 
 /** Sizes in pixels. The tape is placed by hand, both in the window and next to the player. */
 const DECK = { width: 232, height: 184 };
@@ -186,6 +186,8 @@ export const CassettePlayer: React.FC = () => {
     if (!grip) return;
     const moved = { x: e.clientX - grip.x, y: e.clientY - grip.y };
     if (!dragged.current && Math.hypot(moved.x, moved.y) < PRESS_PX) return;
+    // The door opens as soon as the tape is pulled
+    if (!dragged.current && inside) soundDeck("eject");
     dragged.current = true;
     setPull(moved);
     setOverDeck(reachesDeck());
@@ -198,6 +200,7 @@ export const CassettePlayer: React.FC = () => {
     if (!dragged.current) return;
     const dropIn = reachesDeck();
     if (dropIn && !inside) insertTape();
+    if (dropIn && inside) soundDeck("insert");
     if (!dropIn && inside) ejectTape();
   };
   const onTapeCancel = () => {
@@ -329,7 +332,10 @@ export const CassettePlayer: React.FC = () => {
             type="button"
             data-key
             disabled={!inside}
-            onClick={ejectTape}
+            onClick={() => {
+              soundDeck("eject");
+              ejectTape();
+            }}
             className="deck-key w-[88px]"
           >
             <svg viewBox="0 0 16 16" aria-hidden="true" className="h-3.5 w-3.5" fill="currentColor">

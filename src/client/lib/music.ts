@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import trackUrl from "../audio/eyeless.mp3";
+import { INSERT_S, playDeckSound, type DeckSound } from "./deckSounds";
 
 /** What is on the tape. The label shows it, and the About page credits it. */
 export const TRACK = { title: "Eyeless", artist: "Never Sleep" };
@@ -36,7 +37,7 @@ let wanted = savedChoice() === "on";
 let failed = false;
 /** Streams the track, so a long one starts quickly and takes little memory. */
 let audio: HTMLAudioElement | null = null;
-/** Only for the fades: phones do not let a page set an audio element's own volume. */
+/** For the player's own sounds, and for fades: phones ignore an audio element's own volume. */
 let context: AudioContext | null = null;
 let volume: GainNode | null = null;
 
@@ -58,12 +59,12 @@ function refreshStatus() {
   listeners.forEach((listener) => listener());
 }
 
-function fadeTo(level: number) {
+function fadeTo(level: number, delay = 0) {
   if (!context || !volume) return;
   const now = context.currentTime;
   volume.gain.cancelScheduledValues(now);
-  volume.gain.setValueAtTime(volume.gain.value, now);
-  volume.gain.linearRampToValueAtTime(level, now + FADE_S);
+  volume.gain.setValueAtTime(volume.gain.value, now + delay);
+  volume.gain.linearRampToValueAtTime(level, now + delay + FADE_S);
 }
 
 function onLoadError() {
@@ -135,10 +136,21 @@ function saveChoice() {
   }
 }
 
-/** Puts the tape in, which starts it. */
+/** Plays one of the player's own sounds. It is skipped if the browser does not allow sound yet. */
+export function soundDeck(sound: DeckSound) {
+  const deck = (context ??= new AudioContext());
+  const asked = performance.now();
+  void deck.resume().then(() => {
+    if (performance.now() - asked < 250) playDeckSound(deck, sound);
+  });
+}
+
+/** Puts the tape in, which starts it once the door has closed. */
 export function insertTape() {
   inserted = true;
+  soundDeck("insert");
   start();
+  fadeTo(VOLUME, INSERT_S);
   saveChoice();
 }
 
