@@ -1,6 +1,7 @@
-import React, { useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Minus, Pause, Play } from "lucide-react";
 import { ejectTape, insertTape, soundDeck, togglePlay, TRACK, useMusic } from "../lib/music";
+import { loadDeckSounds } from "../lib/deckSounds";
 
 /** Sizes in pixels. The tape is placed by hand, both in the window and next to the player. */
 const DECK = { width: 232, height: 184 };
@@ -148,6 +149,10 @@ export const CassettePlayer: React.FC = () => {
   const tapeGrip = useRef<{ x: number; y: number } | null>(null);
   const deckGrip = useRef<{ x: number; y: number; left: number; top: number } | null>(null);
   const dragged = useRef(false);
+
+  useEffect(() => {
+    if (open) loadDeckSounds();
+  }, [open]);
 
   if (!open) {
     return <MusicButton className="!fixed bottom-4 left-2 z-30 hidden md:inline-flex" />;

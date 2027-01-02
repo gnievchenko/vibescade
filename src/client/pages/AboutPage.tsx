@@ -93,7 +93,16 @@ export const AboutPage: React.FC = () => {
           >
             CC BY 4.0
           </a>
-          . We converted it to MP3.
+          . We converted it to MP3. Its clicks and clunks are cut from{" "}
+          <a
+            href="https://freesound.org/people/cognito%20perceptu/sounds/98330/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={LINK}
+          >
+            a recording by cognito perceptu
+          </a>
+          .
         </p>
       </Section>
     </div>
