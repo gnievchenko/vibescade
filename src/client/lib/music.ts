@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 import trackUrl from "../audio/eyeless.mp3";
-import { INSERT_S, playDeckSound, type DeckSound } from "./deckSounds";
+import { DOOR_SHUT_S, playDeckSound, type DeckSound } from "./deckSounds";
 
 /** What is on the tape. The label shows it, and the About page credits it. */
 export const TRACK = { title: "Eyeless", artist: "Never Sleep" };
@@ -150,7 +150,7 @@ export function insertTape() {
   inserted = true;
   soundDeck("insert");
   start();
-  fadeTo(VOLUME, INSERT_S);
+  fadeTo(VOLUME, DOOR_SHUT_S);
   saveChoice();
 }
 

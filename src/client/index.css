@@ -556,7 +556,13 @@
     animation: reel 4s linear infinite;
   }
 
+  /* Falls shut with the clunk in the recording, and opens with the press of Eject */
   .deck-door {
+    transition: transform 0.2s ease-in 0.3s;
+  }
+
+  .deck-door-open,
+  .deck-door-wide {
     transition: transform 0.25s ease-out 0.08s;
   }
 
