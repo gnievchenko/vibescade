@@ -35,7 +35,7 @@ npm run build:demo   # writes dist-demo/
 
 ### Background music
 
-The cassette player (`src/client/components/CassettePlayer.tsx`) plays `src/client/audio/eyeless.mp3`: ["Eyeless" by Never Sleep](https://opengameart.org/content/eyeless-retrowave), offered under CC BY 4.0, CC BY 3.0 or CC0 and converted to MP3. Visitors drag the tape into the player to start it, and can move the player around the page. The track loads only then, and pauses while the tab is hidden, which includes playing a game. To change the track, replace the file and update its name in `src/client/lib/music.ts` and its credit on the About page.
+The cassette player (`src/client/components/CassettePlayer.tsx`) plays `src/client/audio/eyeless.mp3`: ["Eyeless" by Never Sleep](https://opengameart.org/content/eyeless-retrowave), offered under CC BY 4.0, CC BY 3.0 or CC0 and converted to MP3. Visitors drag the tape into the player to start it, and can move the player around the page. The sounds of the tape going in and out are made in `src/client/lib/deckSounds.ts`. The track loads only then, and pauses while the tab is hidden, which includes playing a game. To change the track, replace the file and update its name in `src/client/lib/music.ts` and its credit on the About page.
 
 ### Score counter
 
